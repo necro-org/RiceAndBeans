@@ -1,7 +1,7 @@
-import QueryClientProvider from "./modules/configuration/react-query/providers/QueryClientProvider";
-import RouterProvider from "./modules/configuration/routing/providers/RouterProvider";
+import QueryClientProvider from "@providers/QueryClientProvider";
+import RouterProvider from "@providers/RouterProvider";
 
-export function App() {
+export default function App() {
   return (
     <QueryClientProvider>
       <RouterProvider />
