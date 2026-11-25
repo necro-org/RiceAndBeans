@@ -1,0 +1,16 @@
+export const paths = {
+  login: () => "/",
+  register: () => "/register",
+  forgotPassword: () => "/forgot-password",
+  painel: () => "/painel",
+  loja: () => "/loja",
+  perfil: () => "/perfil",
+  categorias: () => "/categorias",
+  categoriasOrdenar: () => "/categorias/ordenar",
+  categoriasForm: (categoryId?: string) =>
+    categoryId ? `/categorias/${categoryId}` : "/categorias/novo",
+  produtos: () => "/produtos",
+  produtosOrdenar: () => "/produtos/ordenar",
+  produtosForm: (productId?: string) =>
+    productId ? `/produtos/${productId}` : "/produtos/novo",
+};

@@ -1,60 +1,92 @@
-import Swal, { SweetAlertIcon } from "sweetalert2";
+import Swal, { type SweetAlertIcon } from "sweetalert2";
 
 import { AxiosError, HttpStatusCode } from "axios";
 
-interface ProblemDetails {
-  type: string;
-  title: string;
-  status: HttpStatusCode;
-  traceId?: string;
-  errors?: {
-    [key: string]: string[];
-  };
-  errorCodes?: string[];
-  detail?: string;
+interface ResponseData {
+  status?: HttpStatusCode;
+  title?: string;
+  detail?: string | string[];
+  errors?: Record<string, string[]>;
 }
 
-export function extractError(err: unknown) {
-  let title = "Oops...";
-  let text = "Algo deu errado!";
-  let icon: SweetAlertIcon = "error";
+interface ExtractedError {
+  title: string;
+  messages: string[];
+  icon: SweetAlertIcon;
+}
 
+const defaultTitle = "Oops...";
+const defaultMessage = "Algo deu errado!";
+
+function toMessages(data: ResponseData) {
+  const details = Array.isArray(data.detail)
+    ? data.detail
+    : data.detail
+      ? [data.detail]
+      : [];
+
+  const validationErrors = Object.values(data.errors ?? {}).flat();
+
+  return [...details, ...validationErrors].filter(Boolean);
+}
+
+export function extractError(err: unknown): ExtractedError {
   if (err instanceof AxiosError) {
-    const responseData: ProblemDetails | undefined = err?.response?.data;
-    if (responseData) {
-      title = responseData.status + " " + responseData.title;
-      text = "";
-      if (responseData.errors) {
-        const allErrors = Object.values(responseData.errors);
-        if (allErrors.length > 0 && allErrors[0].length > 0) {
-          text += " " + allErrors[0][0];
-        }
-      }
-      if (responseData.errorCodes) {
-        responseData.errorCodes.forEach((err) => (text += " " + err));
-      }
-      if (responseData.detail) {
-        text = responseData.detail;
-      }
-      text.trim();
-      icon =
-        responseData.status === HttpStatusCode.BadRequest ||
-        responseData.status === HttpStatusCode.Conflict
-          ? "warning"
-          : "error";
-    }
+    const data: ResponseData | undefined = err.response?.data;
+    const status = data?.status ?? err.response?.status;
+    const messages = data ? toMessages(data) : [];
+
+    return {
+      title: data?.title || defaultTitle,
+      messages: messages.length > 0 ? messages : [defaultMessage],
+      icon: status === HttpStatusCode.BadRequest ? "warning" : "error",
+    };
   }
 
-  return { title, text, icon };
+  if (err instanceof Error && err.message) {
+    return { title: defaultTitle, messages: [err.message], icon: "error" };
+  }
+
+  return { title: defaultTitle, messages: [defaultMessage], icon: "error" };
+}
+
+function escapeHtml(value: string) {
+  const element = document.createElement("div");
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+function buildMessagesHtml(messages: string[]) {
+  const style =
+    "margin:0;font-size:1.1rem;font-weight:600;color:inherit;line-height:1.5";
+
+  if (messages.length === 1) {
+    return `<p style="${style}">${escapeHtml(messages[0])}</p>`;
+  }
+
+  const items = messages
+    .map((message) => `<li>${escapeHtml(message)}</li>`)
+    .join("");
+
+  return `<ul style="${style};text-align:left;padding-left:1.25rem">${items}</ul>`;
+}
+
+function isUnauthorized(err: unknown) {
+  return (
+    err instanceof AxiosError &&
+    err.response?.status === HttpStatusCode.Unauthorized
+  );
 }
 
 export function fireError(err: unknown) {
-  const { icon, title, text } = extractError(err);
+  if (isUnauthorized(err)) return;
+
+  const { icon, title, messages } = extractError(err);
 
   Swal.fire({
     icon,
     title,
-    text,
+    html: buildMessagesHtml(messages),
     confirmButtonText: "Beleza!",
     showCloseButton: true,
   });

@@ -5,20 +5,13 @@ interface ToastProviderProps {
   children: React.ReactNode;
 }
 
-const ToastProvider = (props: ToastProviderProps) => {
+export default function ToastProvider(props: ToastProviderProps) {
   const { children } = props;
 
   return (
     <div>
       {children}
-      <ToastContainer
-        position="bottom-right"
-        autoClose={1500}
-        closeOnClick
-        theme="colored"
-      />
+      <ToastContainer position="bottom-right" autoClose={2000} closeOnClick />
     </div>
   );
-};
-
-export default ToastProvider;
+}

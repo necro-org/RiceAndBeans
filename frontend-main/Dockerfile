@@ -2,9 +2,9 @@ FROM node:24.13.1 AS build
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json package-lock.json .npmrc ./
 
-RUN npm install
+RUN npm ci
 
 COPY . .
 

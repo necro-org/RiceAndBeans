@@ -1,10 +1,23 @@
 import {
+  MutationCache,
+  QueryCache,
   QueryClient,
-  QueryClientProvider as QueryClientProviderMain,
+  QueryClientProvider as QueryClientProviderLib,
 } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
-const queryClient = new QueryClient();
+import { fireError } from "@libs/alert";
+
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 1 } },
+  queryCache: new QueryCache({ onError: fireError }),
+  mutationCache: new MutationCache({
+    onError: (error, _variables, _context, mutation) => {
+      if (mutation.meta?.skipGlobalErrorHandler) return;
+      fireError(error);
+    },
+  }),
+});
 
 interface QueryClientProviderProps {
   children: React.ReactNode;
@@ -14,9 +27,9 @@ export default function QueryClientProvider({
   children,
 }: QueryClientProviderProps) {
   return (
-    <QueryClientProviderMain client={queryClient}>
+    <QueryClientProviderLib client={queryClient}>
       {children}
       <ReactQueryDevtools initialIsOpen={false} />
-    </QueryClientProviderMain>
+    </QueryClientProviderLib>
   );
 }

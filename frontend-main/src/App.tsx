@@ -1,23 +1,22 @@
-import "@libs/zodConfig";
+import CssBaseline from "@mui/material/CssBaseline";
 
 import QueryClientProvider from "@providers/QueryClientProvider";
 import ThemeProvider from "@providers/ThemeProvider";
-import RouterProvider from "@modules/routing/@providers/RouterProvider";
+import RouterProvider from "@providers/RouterProvider";
 import ToastProvider from "@providers/ToastProvider";
 import AuthProvider from "@providers/AuthProvider";
 
-function App() {
+export default function App() {
   return (
-    <AuthProvider>
-      <QueryClientProvider>
-        <ThemeProvider>
-          <ToastProvider>
+    <QueryClientProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <CssBaseline />
+          <AuthProvider>
             <RouterProvider />
-          </ToastProvider>
-        </ThemeProvider>
-      </QueryClientProvider>
-    </AuthProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }
-
-export default App;
