@@ -1,0 +1,146 @@
+name: rice-and-beans
+
+services:
+  rice-and-beans-db:
+    image: postgres:18.1
+    container_name: rice-and-beans-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: rice-and-beans
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - rice-and-beans-db-data:/var/lib/postgresql/data
+
+  rice-and-beans-mailpit:
+    image: axllent/mailpit:v1.27.4
+    container_name: rice-and-beans-mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  rice-and-beans-seq:
+    image: datalust/seq:2025.2
+    container_name: rice-and-beans-seq
+    ports:
+      - "8081:80"
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_FIRSTRUN_ADMINPASSWORD: admin
+
+  rice-and-beans-minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: rice-and-beans-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: 12345678
+    volumes:
+      - rice-and-beans-minio-data:/data
+    command: server /data --console-address :9001
+
+  rice-and-beans-api:
+    container_name: rice-and-beans-api
+    pull_policy: build
+    build:
+      context: ./backend
+      dockerfile: src/Api/Dockerfile.dev
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      DOTNET_WATCH_RESTART_ON_RUDE_EDIT: "true"
+      FrontendSettings__ConfirmEmailUrl: http://localhost:5173/confirm-email
+      FrontendSettings__PasswordRecoveryUrl: http://localhost:5173/recover-password
+    depends_on:
+      - rice-and-beans-db
+      - rice-and-beans-mailpit
+      - rice-and-beans-seq
+      - rice-and-beans-minio
+    develop:
+      watch:
+        - action: sync
+          path: ./backend
+          target: /src
+          ignore:
+            - "**/bin/"
+            - "**/obj/"
+            - "**/*.csproj"
+        - action: rebuild
+          path: ./backend/Directory.Build.props
+        - action: rebuild
+          path: ./backend/src/Api/Api.csproj
+        - action: rebuild
+          path: ./backend/src/Application/Application.csproj
+        - action: rebuild
+          path: ./backend/src/Contracts/Contracts.csproj
+        - action: rebuild
+          path: ./backend/src/Domain/Domain.csproj
+        - action: rebuild
+          path: ./backend/src/Infrastructure/Infrastructure.csproj
+
+  rice-and-beans-main-web:
+    container_name: rice-and-beans-main-web
+    pull_policy: build
+    build:
+      context: ./frontend-main
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_BASE_URL: http://localhost:5000
+    depends_on:
+      - rice-and-beans-api
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend-main
+          target: /app
+          ignore:
+            - node_modules/
+            - dist/
+            - package.json
+            - package-lock.json
+        - action: rebuild
+          path: ./frontend-main/package.json
+        - action: rebuild
+          path: ./frontend-main/package-lock.json
+
+  rice-and-beans-store-web:
+    container_name: rice-and-beans-store-web
+    pull_policy: build
+    build:
+      context: ./frontend-store
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5174:5173"
+    environment:
+      VITE_BASE_URL: http://localhost:5000
+      VITE_URL_REDIRECT_REGISTER: http://localhost:5173/register
+    depends_on:
+      - rice-and-beans-api
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend-store
+          target: /app
+          ignore:
+            - node_modules/
+            - dist/
+            - package.json
+            - package-lock.json
+        - action: rebuild
+          path: ./frontend-store/package.json
+        - action: rebuild
+          path: ./frontend-store/package-lock.json
+
+volumes:
+  rice-and-beans-db-data:
+    name: rice-and-beans-db-data
+  rice-and-beans-minio-data:
+    name: rice-and-beans-minio-data
