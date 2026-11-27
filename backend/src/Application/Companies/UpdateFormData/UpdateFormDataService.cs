@@ -2,14 +2,12 @@
 using Contracts.Services.Authentication;
 using Domain.Common.Errors;
 using Contracts.Repositories;
-using Contracts.Works;
 using ErrorOr;
 
 namespace Application.Companies.UpdateFormData;
 
 public class UpdateFormDataService(
     IUserAuthenticated userAuthenticated,
-    IUnitOfWork unitOfWork,
     ICompanyRepository companyRepository)
     : IServiceHandler<UpdateFormDataRequest, ErrorOr<Success>>
 {
@@ -22,8 +20,6 @@ public class UpdateFormDataService(
         if (company is null) return Errors.Company.CompanyNotFound;
 
         company.UpdateFormFields(request.Name, request.Description, request.Path);
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

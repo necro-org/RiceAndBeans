@@ -2,7 +2,6 @@ using Application.Common.ServiceHandler;
 using Application.Picturies.RemovePicture;
 using Contracts.Repositories;
 using Contracts.Services.Authentication;
-using Contracts.Works;
 using Domain.Common.Errors;
 using Domain.Companies;
 using Domain.Users;
@@ -13,7 +12,6 @@ namespace Application.Users.RemoveAccount;
 public class RemoveAccountService(
     IPasswordHasher passwordHasher,
     IUserAuthenticated userAuthenticated,
-    IUnitOfWork unitOfWork,
     IUserRepository userRepository,
     IRemovePictureService removePictureService)
     : IServiceHandler<RemoveAccountRequest, ErrorOr<Success>>
@@ -44,8 +42,6 @@ public class RemoveAccountService(
         if (resultRemovePictureCompany.IsError) return resultRemovePictureCompany.Errors;
 
         userRepository.Remove(user);
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

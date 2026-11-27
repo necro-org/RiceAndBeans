@@ -22,6 +22,7 @@ public static class DependencyInjection
             .WithScopedLifetime());
         services.Decorate(typeof(IServiceHandler<,>), typeof(ServiceHandlerDecorator<,>));
         services.AddScoped(typeof(IChangePositionService<>), typeof(ChangePositionService<>));
+        services.Decorate(typeof(IChangePositionService<>), typeof(ChangePositionServiceDecorator<>));
         services.AddScoped<ICreatePictureService, CreatePictureService>();
         services.AddScoped<IRemovePictureService, RemovePictureService>();
         services.AddScoped<IGetPictureUrlService, GetPictureUrlService>();

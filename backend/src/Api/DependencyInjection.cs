@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Api.Configurations.ApiProblemDetails;
 using Api.Configurations.Audit;
 using Api.Configurations.Cors;
@@ -12,7 +13,8 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddPresentation(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddControllers();
+        services.AddControllers()
+            .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         services.AddSingleton<ProblemDetailsFactory, ApiProblemDetailsFactory>();
         services.AddEndpointsApiExplorer();
         services.AddHttpContextAccessor();

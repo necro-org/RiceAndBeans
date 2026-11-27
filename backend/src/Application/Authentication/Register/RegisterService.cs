@@ -6,7 +6,6 @@ using Contracts.Services.Email.Templates;
 using Contracts.Services.Frontend;
 using Domain.Common.Errors;
 using Contracts.Repositories;
-using Contracts.Works;
 using Domain.Companies;
 using Domain.Users;
 using ErrorOr;
@@ -16,7 +15,6 @@ namespace Application.Authentication.Register;
 public class RegisterService(
     IJwtTokenGenerator jwtTokenGenerator,
     IPasswordHasher passwordHasher,
-    IUnitOfWork unitOfWork,
     IUserRepository userRepository,
     IEmailService emailService,
     IFrontendSettings frontendSettings,
@@ -43,8 +41,6 @@ public class RegisterService(
 
         await userRepository.Add(user);
 
-        await unitOfWork.SaveChangesAsync();
-
         var link = $"{frontendSettings.ConfirmEmailUrl}?token={user.TokenEmailConfirmation}";
 
         var body = confirmPasswordEmailTemplate.Generate(user.Name, link);
@@ -53,6 +49,6 @@ public class RegisterService(
 
         var token = jwtTokenGenerator.GenerateToken(user);
 
-        return new AuthenticationResponse(user.Id, user.Name, user.Email, token);
+        return AuthenticationResponse.From(user, token);
     }
 }

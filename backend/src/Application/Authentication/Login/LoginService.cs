@@ -34,6 +34,6 @@ public class LoginService(
 
         var token = jwtTokenGenerator.GenerateToken(user);
 
-        return new AuthenticationResponse(user.Id, user.Name, user.Email, token);
+        return AuthenticationResponse.From(user, token);
     }
 }

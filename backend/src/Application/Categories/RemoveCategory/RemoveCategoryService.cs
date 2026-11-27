@@ -1,14 +1,12 @@
 ﻿using Application.Common.ServiceHandler;
 using Contracts.Repositories;
-using Contracts.Works;
 using Domain.Common.Errors;
 using ErrorOr;
 
 namespace Application.Categories.RemoveCategory;
 
 public class RemoveCategoryService(
-    ICategoryRepository categoryRepository,
-    IUnitOfWork unitOfWork) : IServiceHandler<RemoveCategoryRequest, ErrorOr<Success>>
+    ICategoryRepository categoryRepository) : IServiceHandler<RemoveCategoryRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(RemoveCategoryRequest request)
     {
@@ -17,8 +15,6 @@ public class RemoveCategoryService(
         if (category is null) return Errors.Category.CategoryNotFound;
 
         categoryRepository.Remove(category);
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

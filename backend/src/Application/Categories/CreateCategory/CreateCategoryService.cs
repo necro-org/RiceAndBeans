@@ -2,15 +2,13 @@
 using Contracts.Services.Authentication;
 using Domain.Categories;
 using Contracts.Repositories;
-using Contracts.Works;
 using ErrorOr;
 
 namespace Application.Categories.CreateCategory;
 
 public class CreateCategoryService(
     IUserAuthenticated userAuthenticated,
-    ICategoryRepository categoryRepository,
-    IUnitOfWork unitOfWork) : IServiceHandler<CreateCategoryRequest, ErrorOr<Success>>
+    ICategoryRepository categoryRepository) : IServiceHandler<CreateCategoryRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(CreateCategoryRequest request)
     {
@@ -23,8 +21,6 @@ public class CreateCategoryService(
         var category = new Category(companyId, request.Name, currentPosition);
 
         await categoryRepository.Add(category);
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

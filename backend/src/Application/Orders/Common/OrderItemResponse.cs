@@ -1,0 +1,23 @@
+using Domain.Orders;
+
+namespace Application.Orders.Common;
+
+public record OrderItemResponse(
+    Guid Id,
+    string ProductName,
+    decimal UnitPrice,
+    int Quantity,
+    string? Note,
+    decimal Subtotal)
+{
+    public static OrderItemResponse From(OrderItem item)
+    {
+        return new OrderItemResponse(
+            item.Id,
+            item.ProductName,
+            item.UnitPrice,
+            item.Quantity,
+            item.Note,
+            item.Subtotal);
+    }
+}

@@ -24,6 +24,6 @@ public class GetFormDataService(
 
         var urlImage = await getPictureUrlService.Handler(nameof(Company), companyId);
 
-        return new FormDataResponse(company.Name, company.Description, company.Path, urlImage);
+        return FormDataResponse.From(company, urlImage);
     }
 }

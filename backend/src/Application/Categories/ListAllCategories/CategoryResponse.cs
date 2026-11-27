@@ -1,3 +1,11 @@
-﻿namespace Application.Categories.ListAllCategories;
+﻿using Domain.Categories;
 
-public record CategoryResponse(Guid Id, string Name);
+namespace Application.Categories.ListAllCategories;
+
+public record CategoryResponse(Guid Id, string Name)
+{
+    public static CategoryResponse From(Category category)
+    {
+        return new CategoryResponse(category.Id, category.Name);
+    }
+}

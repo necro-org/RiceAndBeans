@@ -27,7 +27,7 @@ public class GetStoresService(
                 .Select(x => x.GetUrl(fileManagerSettings.BaseUrl))
                 .FirstOrDefault();
 
-            data.Add(new StoreData(company.Id, company.Name, company.Path, companyPicture));
+            data.Add(StoreData.From(company, companyPicture));
         }
 
         return data;

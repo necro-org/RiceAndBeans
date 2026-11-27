@@ -30,23 +30,14 @@ public class GetStoreDataService(
 
         foreach (var product in products)
         {
-            productsResponse.Add(new GetStoreProductResponse(
-                product.Id,
-                product.Name,
-                product.Description,
-                productsPictures
-                    .Where(x => x.EntityId == product.Id)
-                    .Select(x => x.GetUrl(fileManagerSettings.BaseUrl))
-                    .FirstOrDefault(),
-                product.Price,
-                product.Category!.Name));
+            var productUrlImage = productsPictures
+                .Where(x => x.EntityId == product.Id)
+                .Select(x => x.GetUrl(fileManagerSettings.BaseUrl))
+                .FirstOrDefault();
+
+            productsResponse.Add(GetStoreProductResponse.From(product, productUrlImage));
         }
 
-        return new GetStoreDataResponse(
-            company.Id,
-            company.Name,
-            company.Description,
-            urlImage,
-            productsResponse);
+        return GetStoreDataResponse.From(company, urlImage, productsResponse);
     }
 }

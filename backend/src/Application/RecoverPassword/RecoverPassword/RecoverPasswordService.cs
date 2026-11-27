@@ -3,7 +3,6 @@ using Contracts.Services.Email;
 using Contracts.Services.Email.Templates;
 using Contracts.Services.Frontend;
 using Contracts.Repositories;
-using Contracts.Works;
 using ErrorOr;
 
 namespace Application.RecoverPassword.RecoverPassword;
@@ -11,7 +10,6 @@ namespace Application.RecoverPassword.RecoverPassword;
 public class RecoverPasswordService(
     IEmailService emailService,
     IUserRepository userRepository,
-    IUnitOfWork unitOfWork,
     IFrontendSettings frontendSettings,
     IPasswordRecoveryEmailTemplate passwordRecoveryEmailTemplate)
     : IServiceHandler<RecoverPasswordRequest, ErrorOr<Success>>
@@ -32,8 +30,6 @@ public class RecoverPasswordService(
         var body = passwordRecoveryEmailTemplate.Generate(link);
 
         await emailService.SendEmailAsync(request.Email, "Recuperação de senha", body);
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

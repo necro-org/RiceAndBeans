@@ -14,6 +14,10 @@ public static class RepositoryConfiguration
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped(typeof(IChangePositionRepository<>), typeof(ChangePositionRepository<>));
         services.AddScoped<IPictureRepository, PictureRepository>();
+        services.AddScoped<ICustomerRepository, CustomerRepository>();
+        services.AddScoped<ICartItemRepository, CartItemRepository>();
+        services.AddScoped<ITabRepository, TabRepository>();
+        services.AddScoped<IOrderRepository, OrderRepository>();
 
         return services;
     }

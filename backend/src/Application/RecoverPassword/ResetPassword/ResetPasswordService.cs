@@ -2,15 +2,13 @@
 using Contracts.Services.Authentication;
 using Domain.Common.Errors;
 using Contracts.Repositories;
-using Contracts.Works;
 using ErrorOr;
 
 namespace Application.RecoverPassword.ResetPassword;
 
 public class ResetPasswordService(
     IUserRepository userRepository,
-    IPasswordHasher passwordHasher,
-    IUnitOfWork unitOfWork)
+    IPasswordHasher passwordHasher)
     : IServiceHandler<ResetPasswordRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(ResetPasswordRequest request)
@@ -25,8 +23,6 @@ public class ResetPasswordService(
 
         var newPasswordHashed = passwordHasher.HashPassword(request.NewPassword);
         user.ResetRecoverPassword(newPasswordHashed);
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

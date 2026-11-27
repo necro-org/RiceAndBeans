@@ -1,14 +1,12 @@
 ﻿using Application.Common.ServiceHandler;
 using Domain.Common.Errors;
 using Contracts.Repositories;
-using Contracts.Works;
 using ErrorOr;
 
 namespace Application.Authentication.ConfirmEmail;
 
 public class ConfirmEmailService(
-    IUserRepository userRepository,
-    IUnitOfWork unitOfWork)
+    IUserRepository userRepository)
     : IServiceHandler<ConfirmEmailRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(ConfirmEmailRequest request)
@@ -19,8 +17,6 @@ public class ConfirmEmailService(
             return Errors.ConfirmEmail.InvalidToken;
 
         user.ConfirmEmail();
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

@@ -19,12 +19,6 @@ public class GetProductService(
 
         var urlImage = await getPictureUrlService.Handler(nameof(Product), product.Id);
 
-        return new GetProductResponse(
-            product.Id,
-            product.Name,
-            product.Description,
-            urlImage,
-            product.Price,
-            product.CategoryId);
+        return GetProductResponse.From(product, urlImage);
     }
 }

@@ -25,6 +25,6 @@ public class GetGeneralDataService(
 
         var urlImage = await getPictureUrlService.Handler(nameof(User), userId);
 
-        return new GeneralDataResponse(user.Name, urlImage);
+        return GeneralDataResponse.From(user, urlImage);
     }
 }

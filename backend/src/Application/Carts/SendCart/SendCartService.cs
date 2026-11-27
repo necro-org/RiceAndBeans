@@ -1,0 +1,54 @@
+using Application.Common.ServiceHandler;
+using Contracts.Repositories;
+using Contracts.Services.Time;
+using Domain.Common.Errors;
+using Domain.Orders;
+using Domain.Tabs;
+using ErrorOr;
+
+namespace Application.Carts.SendCart;
+
+public class SendCartService(
+    ICustomerRepository customerRepository,
+    ICartItemRepository cartItemRepository,
+    ITabRepository tabRepository,
+    IOrderRepository orderRepository,
+    IDateTimeProvider dateTimeProvider) : IServiceHandler<SendCartRequest, ErrorOr<Success>>
+{
+    public async Task<ErrorOr<Success>> Handler(SendCartRequest request)
+    {
+        var customer = await customerRepository.GetByIdUntracked(request.CustomerId);
+
+        if (customer is null) return Errors.Customer.CustomerNotFound;
+
+        var cartItems = await cartItemRepository.GetAllWithProductByCustomerId(customer.Id);
+
+        if (cartItems.Count == 0) return Errors.Cart.CartIsEmpty;
+
+        var now = dateTimeProvider.UtcNow;
+
+        var tab = await tabRepository.GetOpenByCustomerIdUntracked(customer.Id);
+
+        if (tab is null)
+        {
+            var lastNumber = await tabRepository.GetLastNumberByCompanyIdUntracked(customer.CompanyId);
+
+            tab = new Tab(customer.CompanyId, customer.Id, lastNumber + 1, now);
+
+            await tabRepository.Add(tab);
+        }
+
+        var order = new Order(tab.Id, now);
+
+        foreach (var cartItem in cartItems)
+        {
+            order.AddItem(cartItem.Product!, cartItem.Quantity, cartItem.Note);
+        }
+
+        await orderRepository.Add(order);
+
+        cartItemRepository.RemoveRange(cartItems);
+
+        return Result.Success;
+    }
+}

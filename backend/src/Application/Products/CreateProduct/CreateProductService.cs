@@ -1,7 +1,6 @@
 ﻿using Application.Common.ServiceHandler;
 using Contracts.Repositories;
 using Contracts.Services.Authentication;
-using Contracts.Works;
 using Domain.Products;
 using ErrorOr;
 
@@ -9,8 +8,7 @@ namespace Application.Products.CreateProduct;
 
 public class CreateProductService(
     IUserAuthenticated userAuthenticated,
-    IProductRepository productRepository,
-    IUnitOfWork unitOfWork) : IServiceHandler<CreateProductRequest, ErrorOr<Success>>
+    IProductRepository productRepository) : IServiceHandler<CreateProductRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(CreateProductRequest request)
     {
@@ -29,8 +27,6 @@ public class CreateProductService(
             request.Price);
 
         await productRepository.Add(product);
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }

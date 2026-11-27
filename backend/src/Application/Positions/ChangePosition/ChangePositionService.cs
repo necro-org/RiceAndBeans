@@ -1,5 +1,4 @@
 ﻿using Contracts.Repositories;
-using Contracts.Works;
 using Domain.Common.Entities;
 using Domain.Common.Positions;
 using ErrorOr;
@@ -9,7 +8,6 @@ namespace Application.Positions.ChangePosition;
 
 public class ChangePositionService<TEntityType>(
     IChangePositionRepository<TEntityType> repositorio,
-    IUnitOfWork unitOfWork,
     IValidator<IEnumerable<ChangePositionRequest>> validator) : IChangePositionService<TEntityType>
     where TEntityType : class, IEntity, IPositionable
 {
@@ -38,8 +36,6 @@ public class ChangePositionService<TEntityType>(
                 .FirstOrDefault();
             entity.ChangePosition(newPosition);
         }
-
-        await unitOfWork.SaveChangesAsync();
 
         return Result.Success;
     }
