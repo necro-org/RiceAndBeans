@@ -6,7 +6,7 @@ using ErrorOr;
 namespace Application.Positions.ChangePosition;
 
 public class ChangePositionServiceDecorator<TEntityType>(
-    IChangePositionService<TEntityType> inner,
+    ChangePositionService<TEntityType> inner,
     IUnitOfWork unitOfWork) : IChangePositionService<TEntityType>
     where TEntityType : class, IEntity, IPositionable
 {
