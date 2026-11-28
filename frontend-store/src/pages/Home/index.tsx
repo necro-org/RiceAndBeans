@@ -6,6 +6,7 @@ import LinearProgress from "@components/LinearProgress";
 import { useStores } from "./queries/useStores";
 
 import Navbar from "./components/Navbar";
+import HomeHero from "./components/HomeHero";
 import CompanyCard from "./components/CompanyCard";
 import CompanyCardSkeleton from "./components/CompanyCardSkeleton";
 import EmptyStores from "./components/EmptyStores";
@@ -26,25 +27,24 @@ export default function Home() {
       </div>
 
       <main className="flex-1">
-        <section className="bg-home-hero border-divider border-b">
-          <Container className="flex flex-col gap-3 py-12 sm:py-16">
-            <span className="text-primary text-xs font-bold tracking-[0.14em] uppercase">
-              Cardápio digital
-            </span>
-            <h1 className="text-text-primary max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Escolha uma loja e deslize pelo cardápio
-            </h1>
-            <p className="text-text-secondary max-w-xl text-base">
-              Veja os produtos de cada loja em um feed vertical, com fotos,
-              descrições e preços.
-            </p>
-          </Container>
-        </section>
+        <HomeHero />
 
-        <Container className="py-8">
-          <h2 className="text-text-primary mb-4 text-lg font-bold tracking-tight">
-            Lojas
-          </h2>
+        <Container className="py-10">
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-1">
+              <span className="text-secondary-dark text-xs font-bold tracking-[0.14em] uppercase">
+                Onde pedir
+              </span>
+              <h2 className="font-display text-text-primary text-2xl font-extrabold tracking-tight">
+                Lojas
+              </h2>
+            </div>
+            {!isLoading && data.length > 0 && (
+              <span className="bg-paper text-text-secondary ring-divider rounded-full px-3 py-1 text-xs font-semibold ring-1">
+                {data.length} {data.length === 1 ? "loja" : "lojas"}
+              </span>
+            )}
+          </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {isLoading ? (

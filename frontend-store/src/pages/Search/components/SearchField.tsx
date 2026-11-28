@@ -10,15 +10,16 @@ export default function SearchField({ value, onChange }: SearchFieldProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   return (
-    <div className="focus-within:ring-primary/40 focus-within:bg-paper relative flex h-11 items-center rounded-full bg-stone-100 ring-1 ring-transparent transition">
+    <div className="bg-muted focus-within:bg-paper focus-within:border-primary focus-within:ring-primary/15 relative flex h-11 items-center rounded-full border border-transparent transition focus-within:ring-4">
       <Search className="text-text-secondary pointer-events-none absolute left-3.5 size-[18px]" />
       <input
         ref={inputRef}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         type="search"
+        enterKeyHint="search"
         className="text-text-primary placeholder:text-text-secondary h-full w-full rounded-full bg-transparent pr-10 pl-10 text-sm font-medium focus:outline-none [&::-webkit-search-cancel-button]:hidden"
-        placeholder="Buscar na loja"
+        placeholder="Buscar pratos, bebidas..."
         autoFocus
       />
       {value && (

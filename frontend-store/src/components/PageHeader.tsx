@@ -20,7 +20,7 @@ export default function PageHeader({
           type="button"
           aria-label="Voltar"
           onClick={onBack}
-          className="text-text-primary flex size-10 shrink-0 items-center justify-center rounded-full transition hover:bg-stone-100"
+          className="bg-muted text-text-primary hover:bg-muted-strong flex size-10 shrink-0 items-center justify-center rounded-full transition"
         >
           <ChevronLeft className="size-5" />
         </button>

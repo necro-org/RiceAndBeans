@@ -11,30 +11,53 @@ import { useParams } from "react-router";
 import { useGoTo } from "@hooks/useGoTo";
 
 import { useStoreData } from "./queries/useStoreData";
+import { useAddToCartDrawer } from "./hooks/useAddToCartDrawer";
+import { groupProductsByCategory } from "./utils/groupProductsByCategory";
 
+import AddToCartDrawer from "./components/AddToCartDrawer";
+import CategoriesSlide from "./components/CategoriesSlide";
 import FeedSkeleton from "./components/FeedSkeleton";
 import ProductSlide from "./components/ProductSlide";
 import StoreIntroSlide from "./components/StoreIntroSlide";
 import StoreTopBar from "./components/StoreTopBar";
 
+const introSlideIndex = 0;
+const categoriesSlideIndex = 1;
+
 export default function Store() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(introSlideIndex);
   const [openedIndex, setOpenedIndex] = useState<number | null>(null);
+
+  const addToCart = useAddToCartDrawer();
 
   const { companyPath = "", productName } = useParams<{
     companyPath: string;
     productName: string;
   }>();
 
-  const { goToStore, goToSearchProduct, goToSearchCategory } = useGoTo();
+  const { goToStore, goToSearch } = useGoTo();
 
   const { data, isLoading, isFetching } = useStoreData(companyPath);
 
   const products = useMemo(() => data?.products ?? [], [data]);
-  const slideNames = useMemo(
-    () => [undefined, ...products.map((product) => product.name)],
+  const categoryGroups = useMemo(
+    () => groupProductsByCategory(products),
     [products],
+  );
+
+  const hasCategories = categoryGroups.length > 0;
+  const firstProductSlideIndex = hasCategories
+    ? categoriesSlideIndex + 1
+    : introSlideIndex + 1;
+
+  const slideNames = useMemo(
+    () => [
+      undefined,
+      ...(hasCategories ? [undefined] : []),
+      ...products.map((product) => product.name),
+    ],
+    [products, hasCategories],
   );
 
   const scrollToIndex = useCallback((index: number, isSmooth = true) => {
@@ -45,6 +68,14 @@ export default function Store() {
       behavior: isSmooth ? "smooth" : "instant",
     });
   }, []);
+
+  function scrollToCategory(category: string) {
+    const productIndex = products.findIndex(
+      (product) => product.categoryName === category,
+    );
+    if (productIndex < 0) return;
+    scrollToIndex(firstProductSlideIndex + productIndex, false);
+  }
 
   const handleScrollEnd = useEffectEvent(() => {
     const container = containerRef.current;
@@ -70,10 +101,21 @@ export default function Store() {
   }, [productName, slideNames, scrollToIndex]);
 
   return (
-    <div className="bg-feed relative flex h-full justify-center">
+    <div className="bg-background flex h-full flex-col">
+      <StoreTopBar
+        name={data?.name}
+        urlImage={data?.urlImage}
+        isFetching={isFetching}
+        onClickTitle={() => scrollToIndex(introSlideIndex)}
+        onClickCategories={() =>
+          scrollToIndex(hasCategories ? categoriesSlideIndex : introSlideIndex)
+        }
+        onClickSearch={() => goToSearch(companyPath, productName)}
+      />
+
       <div
         ref={containerRef}
-        className="scrollbar-hide h-full w-full snap-y snap-mandatory overflow-y-auto"
+        className="scrollbar-hide min-h-0 w-full flex-1 snap-y snap-mandatory overflow-y-auto"
       >
         {isLoading ? (
           <FeedSkeleton />
@@ -85,10 +127,18 @@ export default function Store() {
                 description={data.description}
                 urlImage={data.urlImage}
                 productsCount={products.length}
+                onClickStart={() => scrollToIndex(categoriesSlideIndex)}
+              />
+            )}
+            {hasCategories && (
+              <CategoriesSlide
+                groups={categoryGroups}
+                onClickCategory={scrollToCategory}
+                onClickSearch={() => goToSearch(companyPath)}
               />
             )}
             {products.map((product, index) => {
-              const slideIndex = index + 1;
+              const slideIndex = firstProductSlideIndex + index;
               const isOpen =
                 openedIndex === slideIndex && currentIndex === slideIndex;
 
@@ -105,12 +155,9 @@ export default function Store() {
                     setOpenedIndex(isOpen ? null : slideIndex)
                   }
                   onClickCategory={() =>
-                    goToSearchCategory(
-                      companyPath,
-                      product.name,
-                      product.categoryName,
-                    )
+                    goToSearch(companyPath, product.name, product.categoryName)
                   }
+                  onClickAdd={() => addToCart.open(product)}
                 />
               );
             })}
@@ -118,16 +165,11 @@ export default function Store() {
         )}
       </div>
 
-      <StoreTopBar
-        name={data?.name}
-        urlImage={data?.urlImage}
-        isFetching={isFetching}
-        onClickTitle={() => {
-          scrollToIndex(0);
-          goToStore(companyPath);
-        }}
-        onClickCategories={() => goToSearchCategory(companyPath, productName)}
-        onClickSearch={() => goToSearchProduct(companyPath, productName)}
+      <AddToCartDrawer
+        isOpen={addToCart.isOpen}
+        product={addToCart.product}
+        formKey={addToCart.formKey}
+        onChange={addToCart.setOpen}
       />
     </div>
   );

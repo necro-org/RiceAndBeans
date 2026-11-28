@@ -19,6 +19,8 @@ interface ExtractedError {
 const defaultTitle = "Oops...";
 const defaultMessage = "Algo deu errado!";
 
+const primaryColor = "var(--color-primary)";
+
 function toMessages(data: ResponseData) {
   const details = Array.isArray(data.detail)
     ? data.detail
@@ -77,6 +79,34 @@ function buildMessagesHtml(messages: string[]) {
   return `<ul style="${style};text-align:left;padding-left:1.25rem">${items}</ul>`;
 }
 
+interface ConfirmActionOptions {
+  title: string;
+  text: string;
+  confirmButtonText: string;
+  onConfirm: () => void;
+}
+
+export function confirmAction({
+  title,
+  text,
+  confirmButtonText,
+  onConfirm,
+}: ConfirmActionOptions) {
+  Swal.fire({
+    icon: "question",
+    title,
+    text,
+    showCancelButton: true,
+    reverseButtons: true,
+    confirmButtonText,
+    confirmButtonColor: primaryColor,
+    cancelButtonText: "Voltar",
+    cancelButtonColor: "var(--color-text-secondary)",
+  }).then((result) => {
+    if (result.isConfirmed) onConfirm();
+  });
+}
+
 export function fireError(err: unknown) {
   const { icon, title, messages } = extractError(err);
 
@@ -85,7 +115,20 @@ export function fireError(err: unknown) {
     title,
     html: buildMessagesHtml(messages),
     confirmButtonText: "Beleza!",
-    confirmButtonColor: "#DC2626",
+    confirmButtonColor: primaryColor,
     showCloseButton: true,
+  });
+}
+
+export function fireToast(title: string) {
+  Swal.fire({
+    toast: true,
+    position: "top",
+    icon: "success",
+    iconColor: "var(--color-secondary)",
+    title,
+    showConfirmButton: false,
+    timer: 2000,
+    timerProgressBar: true,
   });
 }

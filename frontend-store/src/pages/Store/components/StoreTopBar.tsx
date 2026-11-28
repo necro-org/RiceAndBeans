@@ -11,8 +11,8 @@ interface StoreTopBarProps {
   onClickSearch: () => void;
 }
 
-const glassButton =
-  "flex size-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 backdrop-blur-md transition hover:bg-white/20";
+const iconButton =
+  "flex size-10 items-center justify-center rounded-full bg-muted text-text-primary transition hover:bg-muted-strong";
 
 export default function StoreTopBar({
   name,
@@ -25,21 +25,20 @@ export default function StoreTopBar({
   const title = name || "Rice&Beans";
 
   return (
-    <div className="bg-feed-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col pb-6 text-white">
-      <LinearProgress active={isFetching} variant="dark" />
-      <div className="pointer-events-auto flex items-center justify-between gap-3 px-4 pt-3">
+    <header className="border-divider bg-paper/90 z-10 shrink-0 border-b backdrop-blur-md">
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5">
         <button
           type="button"
           className="flex min-w-0 items-center gap-2.5"
           onClick={onClickTitle}
         >
           <img
-            src={urlImage || "/rice-and-beans-logo.svg"}
+            src={urlImage || "/rice-and-beans-mark.svg"}
             alt={title}
-            className="size-9 shrink-0 rounded-full bg-white/10 object-cover ring-1 ring-white/20"
+            className="bg-muted ring-divider size-9 shrink-0 rounded-full object-cover ring-1"
           />
           <span
-            className="line-clamp-1 text-left text-base font-bold tracking-tight drop-shadow-(--drop-shadow-outline)"
+            className="font-display text-text-primary line-clamp-1 text-left text-lg font-extrabold tracking-tight"
             title={title}
           >
             {title}
@@ -50,21 +49,22 @@ export default function StoreTopBar({
           <button
             type="button"
             aria-label="Categorias"
-            className={glassButton}
+            className={iconButton}
             onClick={onClickCategories}
           >
             <LayoutGrid className="size-[18px]" />
           </button>
           <button
             type="button"
-            aria-label="Pesquisar produto"
-            className={glassButton}
+            aria-label="Buscar no cardápio"
+            className={iconButton}
             onClick={onClickSearch}
           >
             <Search className="size-[18px]" />
           </button>
         </div>
       </div>
-    </div>
+      <LinearProgress active={isFetching} />
+    </header>
   );
 }

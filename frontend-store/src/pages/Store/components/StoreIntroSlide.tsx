@@ -1,10 +1,13 @@
-import { ChevronDown, Store } from "lucide-react";
+import { ArrowDown, Store } from "lucide-react";
+
+import { primaryButtonClassName } from "@libs/styles";
 
 interface StoreIntroSlideProps {
   name: string;
   description?: string | null;
   urlImage?: string | null;
   productsCount: number;
+  onClickStart: () => void;
 }
 
 export default function StoreIntroSlide({
@@ -12,45 +15,56 @@ export default function StoreIntroSlide({
   description,
   urlImage,
   productsCount,
+  onClickStart,
 }: StoreIntroSlideProps) {
   return (
-    <section className="relative flex h-full w-full snap-start snap-always flex-col items-center justify-center overflow-hidden px-8 text-center text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(220,38,38,0.35),transparent_55%),radial-gradient(circle_at_80%_90%,rgba(180,83,9,0.25),transparent_45%)]" />
-
-      <div className="relative flex flex-col items-center gap-4">
+    <section className="bg-brand-glow relative flex h-full w-full snap-start snap-always flex-col items-center justify-center gap-8 overflow-hidden px-8 text-center">
+      <div className="flex flex-col items-center gap-5">
         {urlImage ? (
           <img
             src={urlImage}
             alt={name}
             loading="lazy"
-            className="size-24 rounded-full bg-white/10 object-cover ring-2 ring-white/20 ring-offset-4 ring-offset-transparent"
+            className="bg-paper ring-paper size-28 rounded-full object-cover shadow-[0_12px_32px_rgba(74,44,29,0.18)] ring-4"
           />
         ) : (
-          <div className="flex size-24 items-center justify-center rounded-full bg-white/10 ring-2 ring-white/20">
-            <Store className="size-10 text-white/70" />
+          <div className="bg-paper ring-paper text-primary flex size-28 items-center justify-center rounded-full shadow-[0_12px_32px_rgba(74,44,29,0.18)] ring-4">
+            <Store className="size-11" />
           </div>
         )}
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-center gap-2">
           <h1
             title={name}
-            className="line-clamp-2 text-2xl font-extrabold tracking-tight"
+            className="font-display text-text-primary line-clamp-2 text-3xl leading-tight font-extrabold tracking-tight"
           >
             {name}
           </h1>
           {description && (
-            <p className="line-clamp-4 text-sm leading-relaxed text-white/70">
+            <p className="text-text-secondary line-clamp-4 text-sm leading-relaxed">
               {description}
             </p>
           )}
         </div>
+
+        {productsCount > 0 && (
+          <span className="bg-paper/80 text-text-primary ring-divider flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold ring-1">
+            <span className="bg-secondary size-2 rounded-full" />
+            {productsCount} {productsCount === 1 ? "produto" : "produtos"} no
+            cardápio
+          </span>
+        )}
       </div>
 
       {productsCount > 0 && (
-        <div className="absolute bottom-8 flex flex-col items-center gap-1 text-xs font-medium text-white/60">
-          <span>Deslize para ver o cardápio</span>
-          <ChevronDown className="size-5 animate-bounce" />
-        </div>
+        <button
+          type="button"
+          onClick={onClickStart}
+          className={`${primaryButtonClassName} flex items-center gap-2 px-7 text-base`}
+        >
+          Ver cardápio
+          <ArrowDown className="size-5" />
+        </button>
       )}
     </section>
   );

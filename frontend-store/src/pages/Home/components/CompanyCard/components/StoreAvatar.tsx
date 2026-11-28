@@ -14,7 +14,7 @@ export default function StoreAvatar({
 }: StoreAvatarProps) {
   const classNames = clsx(
     "flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full",
-    "ring-divider bg-stone-100 ring-1 ring-offset-2 ring-offset-paper",
+    "ring-divider bg-muted ring-1 ring-offset-2 ring-offset-paper",
     className,
   );
 
@@ -31,7 +31,7 @@ export default function StoreAvatar({
 
   return (
     <div className={classNames}>
-      <Store className="size-7 text-stone-400" />
+      <Store className="text-primary size-7" />
     </div>
   );
 }

@@ -2,33 +2,41 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
 
-  --color-primary-light: #f87171;
-  --color-primary: #dc2626;
-  --color-primary-dark: #991b1b;
+  --color-primary-light: #ff8a5c;
+  --color-primary: #d4441e;
+  --color-primary-dark: #a93212;
 
-  --color-secondary-light: #fbbf24;
-  --color-secondary: #b45309;
-  --color-secondary-dark: #78350f;
+  --color-secondary-light: #6cc596;
+  --color-secondary: #2e9a62;
+  --color-secondary-dark: #1d6b43;
 
-  --color-background: #f8f6f4;
+  --color-accent-light: #ffd27a;
+  --color-accent: #f4b13a;
+  --color-accent-dark: #9a6a0c;
+
+  --color-bean: #4a2c1d;
+
+  --color-background: #fff9f1;
   --color-paper: #ffffff;
-  --color-text-primary: #1c1917;
-  --color-text-secondary: #78716c;
-  --color-divider: #e7e5e4;
+  --color-muted: #f8efe3;
+  --color-muted-strong: #efe2d1;
+  --color-text-primary: #2a1d15;
+  --color-text-secondary: #85705f;
+  --color-text-disabled: #c4b3a3;
+  --color-divider: #f0e3d3;
 
-  --color-feed: #0c0a09;
-
-  --radius-card: 14px;
+  --radius-card: 18px;
 
   --shadow-card:
-    0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 16px rgba(28, 25, 23, 0.04);
+    0 1px 2px rgba(74, 44, 29, 0.05), 0 6px 20px rgba(74, 44, 29, 0.06);
   --shadow-card-hover:
-    0 2px 4px rgba(28, 25, 23, 0.06), 0 12px 32px rgba(28, 25, 23, 0.08);
+    0 2px 4px rgba(74, 44, 29, 0.07), 0 14px 36px rgba(74, 44, 29, 0.1);
+  --shadow-floating: 0 10px 30px rgba(212, 68, 30, 0.3);
 
   --height-appbar: 64px;
-
-  --drop-shadow-outline: 0 1px 2px rgba(0, 0, 0, 0.6);
 
   --animate-progress: progress 1s infinite linear;
 
@@ -69,38 +77,53 @@
   }
 }
 
-@utility bg-home-hero {
+@utility bg-brand-glow {
   background:
     radial-gradient(
-      circle at 15% 20%,
-      color-mix(in srgb, var(--color-primary-light) 22%, transparent),
-      transparent 45%
+      circle at 12% 18%,
+      color-mix(in srgb, var(--color-primary-light) 28%, transparent),
+      transparent 42%
     ),
     radial-gradient(
-      circle at 85% 80%,
-      color-mix(in srgb, var(--color-secondary) 16%, transparent),
+      circle at 88% 22%,
+      color-mix(in srgb, var(--color-accent-light) 45%, transparent),
       transparent 40%
     ),
+    radial-gradient(
+      circle at 70% 95%,
+      color-mix(in srgb, var(--color-secondary-light) 26%, transparent),
+      transparent 45%
+    ),
+    var(--color-background);
+}
+
+@utility bg-tab-ticket {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--color-accent) 55%, transparent),
+      transparent 55%
+    ),
     linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--color-primary) 7%, transparent),
-      var(--color-background)
+      135deg,
+      var(--color-primary) 0%,
+      var(--color-primary-dark) 100%
     );
 }
 
-@utility bg-feed-overlay {
-  background: linear-gradient(
-    to top,
-    rgba(12, 10, 9, 0.92) 0%,
-    rgba(12, 10, 9, 0.6) 30%,
-    rgba(12, 10, 9, 0) 60%
-  );
+.swal2-popup {
+  font-family: var(--font-sans);
+  border-radius: 24px;
+  color: var(--color-text-primary);
 }
 
-@utility bg-feed-top {
-  background: linear-gradient(
-    to bottom,
-    rgba(12, 10, 9, 0.7) 0%,
-    rgba(12, 10, 9, 0) 100%
-  );
+.swal2-title {
+  font-family: var(--font-display);
+}
+
+.swal2-styled.swal2-confirm,
+.swal2-styled.swal2-cancel {
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 0.7rem 1.4rem;
 }
