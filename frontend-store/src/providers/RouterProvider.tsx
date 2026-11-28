@@ -7,8 +7,10 @@ import StoreLayout from "@layouts/store-layout";
 
 import Home from "@pages/Home";
 import Store from "@pages/Store";
-import SearchProduct from "@pages/SearchProduct";
-import SearchCategory from "@pages/SearchCategory";
+import Search from "@pages/Search";
+import Cart from "@pages/Cart";
+import Tab from "@pages/Tab";
+import Profile from "@pages/Profile";
 
 const router = createBrowserRouter([
   {
@@ -16,20 +18,33 @@ const router = createBrowserRouter([
     Component: Home,
   },
   {
-    path: "/:companyPath/:productName?",
+    path: "/:companyPath",
     Component: StoreLayout,
     children: [
       {
-        index: true,
-        Component: Store,
+        path: "carrinho",
+        Component: Cart,
       },
       {
-        path: "pesquisar-produto",
-        Component: SearchProduct,
+        path: "comanda",
+        Component: Tab,
       },
       {
-        path: "pesquisar-categoria",
-        Component: SearchCategory,
+        path: "perfil",
+        Component: Profile,
+      },
+      {
+        path: ":productName?",
+        children: [
+          {
+            index: true,
+            Component: Store,
+          },
+          {
+            path: "buscar",
+            Component: Search,
+          },
+        ],
       },
     ],
   },
