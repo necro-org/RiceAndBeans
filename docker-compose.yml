@@ -94,6 +94,7 @@ services:
       - "5173:5173"
     environment:
       VITE_BASE_URL: http://localhost:5000
+      VITE_URL_STORE: http://localhost:5174
     depends_on:
       - rice-and-beans-api
     develop:

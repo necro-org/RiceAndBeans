@@ -50,7 +50,7 @@ export default function PageContainer(props: PageContainerProps) {
 
   return (
     <Container sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-      <Stack sx={{ flex: 1, my: 2 }} spacing={2}>
+      <Stack sx={{ flex: 1, my: { xs: 2, sm: 3 } }} spacing={2.5}>
         <Stack>
           {breadcrumbs ? (
             <PageHeaderBreadcrumbs
@@ -71,7 +71,11 @@ export default function PageContainer(props: PageContainerProps) {
                 ) : (
                   <Typography
                     key={index}
-                    sx={{ color: "text.primary", fontWeight: 600 }}
+                    sx={{
+                      color: "primary.main",
+                      fontSize: 13,
+                      fontWeight: 700,
+                    }}
                   >
                     {breadcrumb.title}
                   </Typography>
@@ -80,7 +84,15 @@ export default function PageContainer(props: PageContainerProps) {
             </PageHeaderBreadcrumbs>
           ) : null}
           <PageContentHeader>
-            {title ? <Typography variant="h5">{title}</Typography> : null}
+            {title ? (
+              <Typography
+                variant="h4"
+                component="h1"
+                sx={{ fontSize: { xs: 26, sm: 30 } }}
+              >
+                {title}
+              </Typography>
+            ) : null}
             <PageHeaderToolbar>{actions}</PageHeaderToolbar>
           </PageContentHeader>
         </Stack>

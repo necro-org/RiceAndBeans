@@ -113,7 +113,6 @@ export default function MainLayoutUserMenu() {
               minWidth: 240,
               borderRadius: 3,
               border: `1px solid ${theme.palette.divider}`,
-              boxShadow: "0 12px 32px rgba(28, 25, 23, 0.12)",
             }),
           },
         }}

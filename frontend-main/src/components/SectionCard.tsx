@@ -27,11 +27,13 @@ export default function SectionCard({
             alignItems="center"
             justifyContent="space-between"
             gap={2}
-            sx={{ px: 2.5, py: 1.75, flexWrap: "wrap", rowGap: 1 }}
+            sx={{ px: 2.5, py: 2, flexWrap: "wrap", rowGap: 1 }}
           >
             <Stack sx={{ minWidth: 0 }}>
               {title ? (
-                <Typography variant="subtitle1">{title}</Typography>
+                <Typography variant="h6" sx={{ fontSize: 17 }}>
+                  {title}
+                </Typography>
               ) : null}
               {subtitle ? (
                 <Typography variant="caption" color="text.secondary">
@@ -44,7 +46,7 @@ export default function SectionCard({
           <Divider />
         </>
       ) : null}
-      <CardContent sx={{ flex: 1, "&:last-child": { pb: 2 } }}>
+      <CardContent sx={{ flex: 1, p: 2.5, "&:last-child": { pb: 2.5 } }}>
         {children}
       </CardContent>
     </Card>

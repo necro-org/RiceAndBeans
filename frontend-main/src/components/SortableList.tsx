@@ -21,6 +21,8 @@ import { Box, IconButton, Skeleton, Stack, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import DragIndicatorRoundedIcon from "@mui/icons-material/DragIndicatorRounded";
 
+import { brandShadows } from "@libs/brand";
+
 interface SortableListItem {
   id: string;
 }
@@ -58,12 +60,12 @@ function SortableRow({ id, position, children }: SortableRowProps) {
       sx={(theme) => ({
         px: 1.5,
         py: 1,
-        borderRadius: 2.5,
+        borderRadius: "14px",
         border: `1px solid ${isDragging ? theme.palette.primary.light : theme.palette.divider}`,
         backgroundColor: isDragging
           ? alpha(theme.palette.primary.main, 0.04)
           : theme.palette.background.paper,
-        boxShadow: isDragging ? "0 12px 32px rgba(28, 25, 23, 0.12)" : "none",
+        boxShadow: isDragging ? brandShadows.floating : "none",
         position: "relative",
         zIndex: isDragging ? 1 : 0,
         transform: CSS.Translate.toString(transform),
@@ -73,7 +75,10 @@ function SortableRow({ id, position, children }: SortableRowProps) {
       <IconButton
         ref={setActivatorNodeRef}
         aria-label="Arrastar para reordenar"
-        sx={{ cursor: isDragging ? "grabbing" : "grab", color: "text.secondary" }}
+        sx={{
+          cursor: isDragging ? "grabbing" : "grab",
+          color: "text.secondary",
+        }}
         {...attributes}
         {...listeners}
       >

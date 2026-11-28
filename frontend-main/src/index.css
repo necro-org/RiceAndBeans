@@ -2,3 +2,48 @@
   pointer-events: auto;
   z-index: 1300;
 }
+
+.swal2-popup {
+  font-family: "Plus Jakarta Sans", "Helvetica", "Arial", sans-serif;
+  border-radius: 24px;
+  color: #2a1d15;
+}
+
+.swal2-title {
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #2a1d15;
+}
+
+.swal2-html-container {
+  color: #85705f;
+}
+
+.swal2-styled.swal2-confirm,
+.swal2-styled.swal2-cancel,
+.swal2-styled.swal2-deny {
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 0.65em 1.6em;
+}
+
+.swal2-input {
+  border-radius: 12px;
+}
+
+.Toastify__toast {
+  font-family: "Plus Jakarta Sans", "Helvetica", "Arial", sans-serif;
+  font-weight: 600;
+  border-radius: 14px;
+  color: #2a1d15;
+  box-shadow: 0 12px 32px rgba(74, 44, 29, 0.14);
+}
+
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #2e9a62;
+}
+
+.Toastify__progress-bar--success {
+  background: #2e9a62;
+}

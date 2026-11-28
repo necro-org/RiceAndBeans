@@ -5,80 +5,83 @@ import {
 } from "@mui/material/styles";
 import type {} from "@mui/x-data-grid/themeAugmentation";
 
+import { brand, brandFonts, brandShadows } from "@libs/brand";
+
 interface ThemeProviderProps {
   children: React.ReactNode;
 }
 
-const brand = {
-  red: "#DC2626",
-  redLight: "#F87171",
-  redDark: "#991B1B",
-  bean: "#B45309",
-  beanLight: "#FBBF24",
-  beanDark: "#78350F",
+const displayHeading = {
+  fontFamily: brandFonts.display,
+  fontWeight: 800,
+  letterSpacing: "-0.02em",
 };
 
 export default function ThemeProvider({ children }: ThemeProviderProps) {
   const baseTheme = createTheme({
     palette: {
       primary: {
-        light: brand.redLight,
-        main: brand.red,
-        dark: brand.redDark,
+        light: brand.tomatoLight,
+        main: brand.tomato,
+        dark: brand.tomatoDark,
         contrastText: "#FFFFFF",
       },
       secondary: {
-        light: brand.beanLight,
-        main: brand.bean,
-        dark: brand.beanDark,
+        light: brand.collardLight,
+        main: brand.collard,
+        dark: brand.collardDark,
         contrastText: "#FFFFFF",
       },
       success: {
-        light: "#4ADE80",
-        main: "#16A34A",
-        dark: "#15803D",
-        contrastText: "#FFFFFF",
-      },
-      error: {
-        light: "#F87171",
-        main: "#DC2626",
-        dark: "#B91C1C",
+        light: brand.collardLight,
+        main: brand.collard,
+        dark: brand.collardDark,
         contrastText: "#FFFFFF",
       },
       warning: {
-        light: "#FCD34D",
-        main: "#D97706",
-        dark: "#B45309",
+        light: brand.farofaLight,
+        main: brand.farofa,
+        dark: brand.farofaDark,
+        contrastText: brand.textPrimary,
+      },
+      error: {
+        light: "#F97066",
+        main: "#B42318",
+        dark: "#912018",
         contrastText: "#FFFFFF",
       },
       info: {
-        light: "#38BDF8",
-        main: "#0284C7",
-        dark: "#0369A1",
+        light: "#8FB8DE",
+        main: "#2F6FAB",
+        dark: "#1F4E7A",
         contrastText: "#FFFFFF",
       },
       background: {
-        default: "#F8F6F4",
-        paper: "#FFFFFF",
+        default: brand.background,
+        paper: brand.paper,
       },
       text: {
-        primary: "#1C1917",
-        secondary: "#78716C",
+        primary: brand.textPrimary,
+        secondary: brand.textSecondary,
+        disabled: brand.textDisabled,
       },
-      divider: "#E7E5E4",
+      divider: brand.divider,
     },
     shape: {
-      borderRadius: 10,
+      borderRadius: 12,
     },
     typography: {
-      fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-      h4: { fontWeight: 700, letterSpacing: "-0.02em" },
-      h5: { fontWeight: 700, letterSpacing: "-0.01em" },
-      h6: { fontWeight: 600 },
-      subtitle1: { fontWeight: 600 },
-      subtitle2: { fontWeight: 600 },
-      button: { fontWeight: 600 },
-      overline: { fontWeight: 600, letterSpacing: "0.08em" },
+      fontFamily: brandFonts.sans,
+      h1: displayHeading,
+      h2: displayHeading,
+      h3: displayHeading,
+      h4: displayHeading,
+      h5: displayHeading,
+      h6: { ...displayHeading, fontWeight: 700 },
+      subtitle1: { fontWeight: 700 },
+      subtitle2: { fontWeight: 700 },
+      button: { fontWeight: 700 },
+      overline: { fontWeight: 700, letterSpacing: "0.12em" },
     },
   });
 
@@ -95,8 +98,21 @@ export default function ThemeProvider({ children }: ThemeProviderProps) {
         },
         styleOverrides: {
           root: {
-            borderRadius: 8,
-            paddingInline: 14,
+            borderRadius: 999,
+            paddingInline: 16,
+            minHeight: 36,
+          },
+          sizeMedium: {
+            minHeight: 44,
+            fontSize: 15,
+          },
+          outlined: {
+            borderColor: brand.mutedStrong,
+            backgroundColor: palette.background.paper,
+            "&:hover": {
+              borderColor: alpha(palette.primary.main, 0.4),
+              backgroundColor: alpha(palette.primary.main, 0.04),
+            },
           },
         },
       },
@@ -125,6 +141,16 @@ export default function ThemeProvider({ children }: ThemeProviderProps) {
         defaultProps: {
           arrow: true,
         },
+        styleOverrides: {
+          tooltip: {
+            backgroundColor: brand.bean,
+            fontWeight: 600,
+            borderRadius: 8,
+          },
+          arrow: {
+            color: brand.bean,
+          },
+        },
       },
       MuiInputLabel: {
         styleOverrides: {
@@ -136,18 +162,26 @@ export default function ThemeProvider({ children }: ThemeProviderProps) {
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
-            minHeight: 36,
+            minHeight: 40,
             fontSize: 14,
+            borderRadius: 12,
             backgroundColor: palette.background.paper,
+            transition: "box-shadow 150ms",
             "&:hover .MuiOutlinedInput-notchedOutline": {
-              borderColor: palette.primary.light,
+              borderColor: alpha(palette.primary.main, 0.4),
+            },
+            "&.Mui-focused": {
+              boxShadow: `0 0 0 4px ${alpha(palette.primary.main, 0.12)}`,
+            },
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderWidth: 1,
             },
           },
           input: {
-            padding: "8px 10px",
+            padding: "10px 12px",
           },
           notchedOutline: {
-            borderColor: palette.divider,
+            borderColor: brand.mutedStrong,
           },
         },
       },
@@ -157,24 +191,42 @@ export default function ThemeProvider({ children }: ThemeProviderProps) {
         },
         styleOverrides: {
           root: {
-            borderRadius: 14,
+            borderRadius: 18,
             border: `1px solid ${palette.divider}`,
-            boxShadow:
-              "0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 16px rgba(28, 25, 23, 0.04)",
+            boxShadow: brandShadows.card,
+          },
+        },
+      },
+      MuiCardActionArea: {
+        styleOverrides: {
+          root: {
+            transition: "background-color 150ms",
+          },
+          focusHighlight: {
+            backgroundColor: palette.primary.main,
           },
         },
       },
       MuiPaper: {
         styleOverrides: {
           rounded: {
-            borderRadius: 14,
+            borderRadius: 18,
+          },
+        },
+      },
+      MuiMenu: {
+        styleOverrides: {
+          paper: {
+            border: `1px solid ${palette.divider}`,
+            boxShadow: brandShadows.floating,
           },
         },
       },
       MuiAppBar: {
         styleOverrides: {
           root: {
-            backgroundColor: palette.background.paper,
+            backgroundColor: alpha(palette.background.paper, 0.85),
+            backdropFilter: "blur(12px)",
           },
         },
       },
@@ -189,26 +241,29 @@ export default function ThemeProvider({ children }: ThemeProviderProps) {
       MuiListItemButton: {
         styleOverrides: {
           root: {
-            borderRadius: 8,
-            "&.Mui-selected": {
-              backgroundColor: alpha(palette.primary.main, 0.1),
-              color: palette.primary.main,
-              "& .MuiListItemIcon-root": {
-                color: palette.primary.main,
-              },
-              "& .MuiListItemText-primary": {
-                fontWeight: 600,
-              },
-              "&:hover": {
-                backgroundColor: alpha(palette.primary.main, 0.16),
-              },
-            },
+            borderRadius: 12,
           },
         },
       },
       MuiChip: {
         styleOverrides: {
           root: {
+            fontWeight: 700,
+            borderRadius: 999,
+          },
+        },
+      },
+      MuiLinearProgress: {
+        styleOverrides: {
+          root: {
+            borderRadius: 999,
+          },
+        },
+      },
+      MuiBreadcrumbs: {
+        styleOverrides: {
+          root: {
+            fontSize: 13,
             fontWeight: 600,
           },
         },
@@ -216,7 +271,7 @@ export default function ThemeProvider({ children }: ThemeProviderProps) {
       MuiTableCell: {
         styleOverrides: {
           head: {
-            fontWeight: 600,
+            fontWeight: 700,
             color: palette.text.secondary,
           },
         },
@@ -225,18 +280,30 @@ export default function ThemeProvider({ children }: ThemeProviderProps) {
         styleOverrides: {
           root: {
             backgroundColor: palette.background.paper,
-            borderRadius: 14,
+            borderRadius: 18,
             borderColor: palette.divider,
-            "--DataGrid-containerBackground": alpha(palette.primary.main, 0.04),
+            boxShadow: brandShadows.card,
+            "--DataGrid-containerBackground": brand.muted,
+            "--DataGrid-rowBorderColor": palette.divider,
           },
           columnHeaderTitle: {
-            fontWeight: 600,
+            fontWeight: 700,
+            fontSize: 12,
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
             color: palette.text.secondary,
           },
           row: {
             "&:hover": {
-              backgroundColor: alpha(palette.primary.main, 0.03),
+              backgroundColor: alpha(palette.primary.main, 0.035),
             },
+          },
+          cell: {
+            display: "flex",
+            alignItems: "center",
+          },
+          footerContainer: {
+            borderColor: palette.divider,
           },
         },
       },

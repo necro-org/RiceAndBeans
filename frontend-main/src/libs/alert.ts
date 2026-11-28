@@ -2,6 +2,10 @@ import Swal, { type SweetAlertIcon } from "sweetalert2";
 
 import { AxiosError, HttpStatusCode } from "axios";
 
+import { brand } from "./brand";
+
+const dangerColor = "#B42318";
+
 interface ResponseData {
   status?: HttpStatusCode;
   title?: string;
@@ -88,6 +92,7 @@ export function fireError(err: unknown) {
     title,
     html: buildMessagesHtml(messages),
     confirmButtonText: "Beleza!",
+    confirmButtonColor: brand.tomato,
     showCloseButton: true,
   });
 }
@@ -101,8 +106,9 @@ export function confirmDelete(onConfirm: () => Promise<void>) {
     showCancelButton: true,
     reverseButtons: true,
     confirmButtonText: "Sim",
-    confirmButtonColor: "red",
+    confirmButtonColor: dangerColor,
     cancelButtonText: "Não",
+    cancelButtonColor: brand.textSecondary,
     showLoaderOnConfirm: true,
     preConfirm: async () => {
       await onConfirm();
@@ -122,8 +128,9 @@ export function confirmPassword(
     showCancelButton: true,
     reverseButtons: true,
     confirmButtonText: "Sim",
-    confirmButtonColor: "red",
+    confirmButtonColor: dangerColor,
     cancelButtonText: "Não",
+    cancelButtonColor: brand.textSecondary,
     showLoaderOnConfirm: true,
     preConfirm: async (password: string) => {
       await onConfirm(password);
@@ -148,6 +155,7 @@ export function confirmMessage(
     text,
     showConfirmButton: true,
     confirmButtonText: "Beleza!",
+    confirmButtonColor: brand.tomato,
     didClose: () => onClose(),
   });
 }

@@ -26,6 +26,7 @@ import { paths } from "@libs/paths";
 import MainLayoutSidebarContext from "./context/MainLayoutSidebarContext";
 import MainLayoutSidebarPageItem from "./components/MainLayoutSidebarPageItem";
 import MainLayoutSidebarHeaderItem from "./components/MainLayoutSidebarHeaderItem";
+import MainLayoutSidebarStoreLink from "./components/MainLayoutSidebarStoreLink";
 
 import {
   DRAWER_WIDTH,
@@ -168,11 +169,6 @@ export default function MainLayoutSidebar({
     </Box>
   );
 
-  const paperBackground = `linear-gradient(180deg, ${alpha(
-    theme.palette.primary.main,
-    0.05,
-  )} 0%, ${theme.palette.background.paper} 45%)`;
-
   const drawerWidth = mini ? MINI_DRAWER_WIDTH : DRAWER_WIDTH;
 
   return (
@@ -188,7 +184,6 @@ export default function MainLayoutSidebar({
           "& .MuiDrawer-paper": {
             width: DRAWER_WIDTH,
             boxSizing: "border-box",
-            backgroundImage: paperBackground,
           },
         }}
       >
@@ -203,6 +198,9 @@ export default function MainLayoutSidebar({
         >
           {navigation}
         </Box>
+        <Box sx={{ mt: "auto" }}>
+          <MainLayoutSidebarStoreLink mini={false} />
+        </Box>
       </Drawer>
 
       <Drawer
@@ -216,7 +214,6 @@ export default function MainLayoutSidebar({
             position: "absolute",
             width: drawerWidth,
             boxSizing: "border-box",
-            backgroundImage: paperBackground,
             ...getDrawerWidthTransitionMixin(expanded),
           },
         }}
@@ -234,6 +231,7 @@ export default function MainLayoutSidebar({
           }}
         >
           <Box sx={{ flex: 1 }}>{navigation}</Box>
+          <MainLayoutSidebarStoreLink mini={mini} />
           <Divider />
           {collapseButton}
         </Box>

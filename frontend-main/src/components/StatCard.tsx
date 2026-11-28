@@ -34,26 +34,25 @@ export default function StatCard({
   return (
     <Card
       sx={{
-        position: "relative",
-        overflow: "hidden",
         height: "100%",
-        "&::before": {
-          content: '""',
-          position: "absolute",
-          inset: "0 auto 0 0",
-          width: 4,
-          backgroundColor: paletteColor.main,
-        },
+        background: `linear-gradient(160deg, ${alpha(paletteColor.main, 0.08)} 0%, ${theme.palette.background.paper} 55%)`,
       }}
     >
-      <CardContent sx={{ "&:last-child": { pb: 2 } }}>
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          alignItems="flex-start"
-          gap={2}
-        >
-          <Stack gap={0.5} sx={{ minWidth: 0 }}>
+      <CardContent sx={{ p: 2.5, "&:last-child": { pb: 2.5 } }}>
+        <Stack gap={2}>
+          <Stack direction="row" alignItems="center" gap={1.25}>
+            <Avatar
+              variant="rounded"
+              sx={{
+                width: 40,
+                height: 40,
+                borderRadius: 3,
+                color: paletteColor.dark,
+                backgroundColor: alpha(paletteColor.main, 0.16),
+              }}
+            >
+              {icon}
+            </Avatar>
             <Typography
               variant="overline"
               color="text.secondary"
@@ -61,38 +60,21 @@ export default function StatCard({
             >
               {label}
             </Typography>
+          </Stack>
+          <Stack gap={0.25} sx={{ minWidth: 0 }}>
             {loading ? (
-              <Skeleton
-                variant="text"
-                width={120}
-                sx={{ fontSize: "1.5rem" }}
-              />
+              <Skeleton variant="text" width={120} sx={{ fontSize: "2rem" }} />
             ) : (
-              <Typography
-                variant="h5"
-                sx={{ color: paletteColor.dark, whiteSpace: "nowrap" }}
-              >
+              <Typography variant="h4" noWrap sx={{ color: "text.primary" }}>
                 {value}
               </Typography>
             )}
             {caption ? (
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="body2" color="text.secondary" noWrap>
                 {caption}
               </Typography>
             ) : null}
           </Stack>
-          <Avatar
-            variant="rounded"
-            sx={{
-              width: 44,
-              height: 44,
-              borderRadius: 3,
-              color: paletteColor.main,
-              backgroundColor: alpha(paletteColor.main, 0.12),
-            }}
-          >
-            {icon}
-          </Avatar>
         </Stack>
       </CardContent>
     </Card>

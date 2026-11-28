@@ -5,6 +5,8 @@ import { alpha } from "@mui/material/styles";
 import AddPhotoAlternateRoundedIcon from "@mui/icons-material/AddPhotoAlternateRounded";
 import PhotoCameraRoundedIcon from "@mui/icons-material/PhotoCameraRounded";
 
+import { brand } from "@libs/brand";
+
 interface ImageUploadProps {
   src?: string | null;
   alt: string;
@@ -60,7 +62,7 @@ export default function ImageUpload({
           width: "100%",
           maxWidth: isCircular ? 180 : 260,
           aspectRatio: "1 / 1",
-          borderRadius: isCircular ? "50%" : 3.5,
+          borderRadius: isCircular ? "50%" : "24px",
           overflow: "hidden",
           cursor: disabled ? "not-allowed" : "pointer",
           border: `1px dashed ${src ? "transparent" : theme.palette.divider}`,
@@ -97,7 +99,7 @@ export default function ImageUpload({
             alignItems: "center",
             justifyContent: "center",
             color: "common.white",
-            backgroundColor: "rgba(28, 25, 23, 0.45)",
+            backgroundColor: alpha(brand.bean, 0.45),
             opacity: 0,
             transition: "opacity 150ms",
           }}

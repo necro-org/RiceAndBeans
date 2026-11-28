@@ -57,16 +57,9 @@ export default function MainLayoutSidebarPageItem({
             },
             "&.Mui-selected": {
               color: theme.palette.primary.dark,
-              backgroundColor: alpha(theme.palette.primary.main, 0.12),
-              "&::before": {
-                content: '""',
-                position: "absolute",
-                left: -12,
-                top: 8,
-                bottom: 8,
-                width: 4,
-                borderRadius: "0 4px 4px 0",
-                backgroundColor: theme.palette.primary.main,
+              backgroundColor: alpha(theme.palette.primary.main, 0.1),
+              "&:hover": {
+                backgroundColor: alpha(theme.palette.primary.main, 0.14),
               },
             },
           })}
@@ -88,7 +81,7 @@ export default function MainLayoutSidebarPageItem({
                 primary: {
                   variant: "body2",
                   noWrap: true,
-                  fontWeight: selected ? 600 : 500,
+                  fontWeight: selected ? 700 : 600,
                 },
               }}
             />
