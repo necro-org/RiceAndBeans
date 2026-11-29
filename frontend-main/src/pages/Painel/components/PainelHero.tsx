@@ -2,9 +2,12 @@ import { Avatar, Button, Card, Stack, Typography } from "@mui/material";
 import { alpha, useTheme } from "@mui/material/styles";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import QrCode2RoundedIcon from "@mui/icons-material/QrCode2Rounded";
+import { Link } from "react-router";
 
 import { useStoreUrl } from "@hooks/useStoreUrl";
 import { notifySuccess } from "@libs/notification";
+import { paths } from "@libs/paths";
 
 import type { CompanyResponse } from "@pages/Loja/api/types/CompanyResponse";
 
@@ -82,7 +85,16 @@ export default function PainelHero({ firstName, company }: PainelHeroProps) {
         </Stack>
 
         {storeUrl ? (
-          <Stack direction="row" gap={1} sx={{ flexShrink: 0 }}>
+          <Stack direction="row" gap={1} flexWrap="wrap" sx={{ flexShrink: 0 }}>
+            <Button
+              variant="outlined"
+              size="medium"
+              startIcon={<QrCode2RoundedIcon />}
+              component={Link}
+              to={paths.qrCode()}
+            >
+              QR Code
+            </Button>
             <Button
               variant="outlined"
               size="medium"

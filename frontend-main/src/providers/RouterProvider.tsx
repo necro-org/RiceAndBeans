@@ -26,6 +26,7 @@ import ProdutosOrdenar from "@pages/Produtos/ordenar";
 import Pedidos from "@pages/Pedidos";
 import Comandas from "@pages/Comandas";
 import Historico from "@pages/Historico";
+import QrCode from "@pages/QrCode";
 
 const router = createBrowserRouter([
   { path: "/version", Component: Version },
@@ -56,6 +57,7 @@ const router = createBrowserRouter([
       { path: paths.pedidos(), Component: Pedidos },
       { path: paths.comandas(), Component: Comandas },
       { path: paths.historico(), Component: Historico },
+      { path: paths.qrCode(), Component: QrCode },
       { path: "*", element: <Navigate to={paths.painel()} replace /> },
     ],
   },

@@ -16,4 +16,5 @@ export const paths = {
   pedidos: () => "/pedidos",
   comandas: () => "/comandas",
   historico: () => "/historico",
+  qrCode: () => "/qrcode",
 };
