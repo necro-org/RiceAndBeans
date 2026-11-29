@@ -16,7 +16,6 @@ public static class SimpleServicesConfiguration
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IUserAuthenticated, UserAuthenticated>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-        services.AddScoped<IMigrateWork, MigrateWork>();
 
         return services;
     }

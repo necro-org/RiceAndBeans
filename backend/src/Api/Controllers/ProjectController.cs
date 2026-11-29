@@ -1,7 +1,4 @@
 ﻿using Api.Controllers.Common;
-using Application.Common.ServiceHandler;
-using Application.Project.ApplyMigration;
-using ErrorOr;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,17 +19,5 @@ public class ProjectController : ApiController
             BuildTime = Environment.GetEnvironmentVariable("BUILD_TIME"),
             Environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")
         });
-    }
-
-    [HttpPost("apply-migration")]
-    public async Task<IActionResult> ApplyMigration(
-        IServiceHandler<ApplyMigrationRequest, ErrorOr<Success>> service,
-        [FromHeader(Name = "Authorization")] string? authorization)
-    {
-        var result = await service.Handler(new ApplyMigrationRequest(authorization));
-        return result.Match(
-            _ => NoContent(),
-            Problem
-        );
     }
 }

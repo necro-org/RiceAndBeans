@@ -14,7 +14,6 @@ public static class DependencyInjection
         services.AddEmailConfig(configuration);
         services.AddFileManager(configuration);
         services.AddFrontendSettings(configuration);
-        services.AddApplyMigrationSettings(configuration);
         services.AddSimpleServices();
         services.AddRepositories();
 
