@@ -10,4 +10,5 @@ public interface ITabRepository
     Task<Tab?> GetOpenWithOrdersByCustomerIdUntracked(Guid customerId);
     Task<Tab?> GetWithOrdersByIdAndCompanyId(Guid tabId, Guid companyId);
     Task<List<Tab>> GetAllOpenWithCustomerAndOrdersByCompanyIdUntracked(Guid companyId);
+    Task<List<Tab>> GetAllWithCustomerAndOrdersByCompanyIdAndPeriodUntracked(Guid companyId, DateTime startDate, DateTime endDate);
 }

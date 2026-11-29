@@ -56,4 +56,20 @@ public class TabRepository(ApplicationDbContext context) : ITabRepository
             .AsSplitQuery()
             .ToListAsync();
     }
+
+    public async Task<List<Tab>> GetAllWithCustomerAndOrdersByCompanyIdAndPeriodUntracked(
+        Guid companyId,
+        DateTime startDate,
+        DateTime endDate)
+    {
+        return await context.Tabs
+            .AsNoTracking()
+            .Where(x => x.CompanyId == companyId && x.OpenedAt >= startDate && x.OpenedAt < endDate)
+            .OrderByDescending(x => x.OpenedAt)
+            .Include(x => x.Customer)
+            .Include(x => x.Orders.OrderBy(o => o.CreatedAt))
+            .ThenInclude(x => x.Items)
+            .AsSplitQuery()
+            .ToListAsync();
+    }
 }

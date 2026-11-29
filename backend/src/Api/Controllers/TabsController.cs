@@ -3,6 +3,7 @@ using Application.Common.ServiceHandler;
 using Application.Tabs.CloseTab;
 using Application.Tabs.GetCurrentTab;
 using Application.Tabs.ListOpenTabs;
+using Application.Tabs.ListTabsByPeriod;
 using ErrorOr;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -30,6 +31,19 @@ public class TabsController : ApiController
     {
         var result = await service.Handler(Unit.Value);
         return Ok(result);
+    }
+
+    [HttpGet("list-by-period")]
+    public async Task<IActionResult> ListByPeriod(
+        IServiceHandler<ListTabsByPeriodRequest, ErrorOr<List<TabSummaryResponse>>> service,
+        DateTime startDate,
+        DateTime endDate)
+    {
+        var result = await service.Handler(new ListTabsByPeriodRequest(startDate, endDate));
+        return result.Match(
+            Ok,
+            Problem
+        );
     }
 
     [HttpPatch("close")]
