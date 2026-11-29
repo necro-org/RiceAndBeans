@@ -20,6 +20,7 @@ interface DataTableProps<TData extends GridValidRowModel> {
   isLoading: boolean;
   isFetching: boolean;
   onKeyDown?: (key: string, row: TData) => void;
+  onRowClick?: (row: TData) => void;
   sx?: SxProps<Theme>;
 }
 
@@ -30,6 +31,7 @@ export default function DataTable<TData extends GridValidRowModel>({
   isLoading,
   isFetching,
   onKeyDown,
+  onRowClick,
   sx,
 }: DataTableProps<TData>) {
   const paginationModel = useTablePaginationStore(
@@ -55,6 +57,9 @@ export default function DataTable<TData extends GridValidRowModel>({
         paginationModel={paginationModel}
         onPaginationModelChange={(model) => setPagination(tableKey, model)}
         onCellKeyDown={handleCellKeyDown}
+        onRowClick={
+          onRowClick ? (params) => onRowClick(params.row as TData) : undefined
+        }
         density="compact"
         disableColumnMenu
         disableRowSelectionOnClick
@@ -65,7 +70,10 @@ export default function DataTable<TData extends GridValidRowModel>({
           paginationDisplayedRows: ({ from, to, count }) =>
             `${from}-${to} de ${count}`,
         }}
-        sx={sx}
+        sx={{
+          ...(onRowClick && { "& .MuiDataGrid-row": { cursor: "pointer" } }),
+          ...sx,
+        }}
       />
     </Box>
   );

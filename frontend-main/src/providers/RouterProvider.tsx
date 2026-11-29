@@ -23,6 +23,9 @@ import CategoriasOrdenar from "@pages/Categorias/ordenar";
 import Produtos from "@pages/Produtos";
 import ProdutosForm from "@pages/Produtos/form";
 import ProdutosOrdenar from "@pages/Produtos/ordenar";
+import Pedidos from "@pages/Pedidos";
+import Comandas from "@pages/Comandas";
+import Historico from "@pages/Historico";
 
 const router = createBrowserRouter([
   { path: "/version", Component: Version },
@@ -50,6 +53,9 @@ const router = createBrowserRouter([
       { path: paths.produtosForm(), Component: ProdutosForm },
       { path: paths.produtosOrdenar(), Component: ProdutosOrdenar },
       { path: "/produtos/:productId", Component: ProdutosForm },
+      { path: paths.pedidos(), Component: Pedidos },
+      { path: paths.comandas(), Component: Comandas },
+      { path: paths.historico(), Component: Historico },
       { path: "*", element: <Navigate to={paths.painel()} replace /> },
     ],
   },

@@ -13,4 +13,7 @@ export const paths = {
   produtosOrdenar: () => "/produtos/ordenar",
   produtosForm: (productId?: string) =>
     productId ? `/produtos/${productId}` : "/produtos/novo",
+  pedidos: () => "/pedidos",
+  comandas: () => "/comandas",
+  historico: () => "/historico",
 };

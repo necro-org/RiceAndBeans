@@ -1,5 +1,7 @@
 import * as React from "react";
 import { alpha } from "@mui/material/styles";
+import Badge from "@mui/material/Badge";
+import Chip from "@mui/material/Chip";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -14,6 +16,7 @@ export interface MainLayoutSidebarPageItemProps {
   icon: React.ReactNode;
   href: string;
   selected?: boolean;
+  badge?: number;
 }
 
 export default function MainLayoutSidebarPageItem({
@@ -21,6 +24,7 @@ export default function MainLayoutSidebarPageItem({
   icon,
   href,
   selected = false,
+  badge = 0,
 }: MainLayoutSidebarPageItemProps) {
   const sidebarContext = React.useContext(MainLayoutSidebarContext);
   if (!sidebarContext) {
@@ -72,7 +76,13 @@ export default function MainLayoutSidebarPageItem({
               "& svg": { fontSize: 20 },
             }}
           >
-            {icon}
+            <Badge
+              color="primary"
+              variant="dot"
+              invisible={!mini || !badge}
+            >
+              {icon}
+            </Badge>
           </ListItemIcon>
           {!mini ? (
             <ListItemText
@@ -84,6 +94,14 @@ export default function MainLayoutSidebarPageItem({
                   fontWeight: selected ? 700 : 600,
                 },
               }}
+            />
+          ) : null}
+          {!mini && badge ? (
+            <Chip
+              label={badge}
+              size="small"
+              color="primary"
+              sx={{ height: 22, minWidth: 22, fontSize: 12 }}
             />
           ) : null}
         </ListItemButton>

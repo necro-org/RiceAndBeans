@@ -1,169 +1,130 @@
-import { Grid, Stack, Typography } from "@mui/material";
-import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";
-import CategoryRoundedIcon from "@mui/icons-material/CategoryRounded";
+import { Grid, Stack } from "@mui/material";
+import HourglassTopRoundedIcon from "@mui/icons-material/HourglassTopRounded";
 import PaymentsRoundedIcon from "@mui/icons-material/PaymentsRounded";
-import RestaurantMenuRoundedIcon from "@mui/icons-material/RestaurantMenuRounded";
-import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
-import SwapVertRoundedIcon from "@mui/icons-material/SwapVertRounded";
+import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
+import ReceiptRoundedIcon from "@mui/icons-material/ReceiptRounded";
 
 import PageContainer from "@components/PageContainer";
 import StatCard from "@components/StatCard";
 import useAuth from "@hooks/useAuth";
-import { paths } from "@libs/paths";
-import { formatCurrency } from "@utils/index";
-import { useCategories } from "@pages/Categorias/queries/useCategories";
+import { useNow } from "@hooks/useNow";
+import {
+  addDays,
+  formatCurrency,
+  formatPercentChange,
+  getDayPeriod,
+  pluralize,
+  startOfDay,
+} from "@utils/index";
+import { useOpenTabs } from "@pages/Comandas/queries/useOpenTabs";
+import { useTabsByPeriod } from "@pages/Comandas/queries/useTabsByPeriod";
+import { summarizeTabs } from "@pages/Comandas/utils/summarizeTabs";
 import { useCompany } from "@pages/Loja/queries/useCompany";
-import { useProducts } from "@pages/Produtos/queries/useProducts";
 
-import type { SetupStep } from "./types/SetupStep";
+import KitchenStatus from "./components/KitchenStatus";
 import PainelHero from "./components/PainelHero";
-import QuickActionCard from "./components/QuickActionCard";
-import SetupChecklist from "./components/SetupChecklist";
+import TopProducts from "./components/TopProducts";
+import { getTopProducts } from "./utils/getTopProducts";
+import { sumRevenueUntil } from "./utils/sumRevenueUntil";
 
-const QUICK_ACTIONS = [
-  {
-    title: "Novo produto",
-    description: "Adicione um prato ou bebida ao cardápio",
-    to: paths.produtosForm(),
-    icon: <AddCircleOutlineRoundedIcon />,
-    color: "primary",
-  },
-  {
-    title: "Nova categoria",
-    description: "Agrupe os produtos do jeito que o cliente procura",
-    to: paths.categoriasForm(),
-    icon: <CategoryRoundedIcon />,
-    color: "secondary",
-  },
-  {
-    title: "Ordenar cardápio",
-    description: "Escolha o que aparece primeiro para o cliente",
-    to: paths.produtosOrdenar(),
-    icon: <SwapVertRoundedIcon />,
-    color: "warning",
-  },
-  {
-    title: "Dados da loja",
-    description: "Atualize nome, descrição e logo",
-    to: paths.loja(),
-    icon: <StorefrontRoundedIcon />,
-    color: "info",
-  },
-] as const;
+const dayInMs = 24 * 60 * 60 * 1000;
 
 export default function Painel() {
   const { user } = useAuth();
-  const { data: categories, isLoading: isLoadingCategories } = useCategories();
-  const { data: products, isLoading: isLoadingProducts } = useProducts();
-  const { data: company, isLoading: isLoadingCompany } = useCompany();
+  const now = useNow();
+  const { data: company } = useCompany();
+
+  const today = startOfDay(new Date(now));
+  const todayTabs = useTabsByPeriod(getDayPeriod(today));
+  const yesterdayTabs = useTabsByPeriod(getDayPeriod(addDays(today, -1)));
+  const openTabs = useOpenTabs();
 
   const firstName = user?.name.split(" ")[0];
-  const categoriesCount = categories?.length ?? 0;
-  const productsCount = products?.length ?? 0;
-  const averagePrice = productsCount
-    ? (products ?? []).reduce((total, product) => total + product.price, 0) /
-      productsCount
-    : 0;
+  const summary = summarizeTabs(todayTabs.data ?? []);
+  const openTotal = (openTabs.data ?? []).reduce(
+    (total, tab) => total + tab.total,
+    0,
+  );
 
-  const setupSteps: SetupStep[] = [
-    {
-      title: "Conte sobre a loja",
-      description: "Uma descrição curta aparece na abertura do cardápio",
-      to: paths.loja(),
-      done: !!company?.description,
-    },
-    {
-      title: "Envie o logo",
-      description: "Ajuda o cliente a reconhecer sua loja",
-      to: paths.loja(),
-      done: !!company?.urlImage,
-    },
-    {
-      title: "Crie a primeira categoria",
-      description: "Ex.: Pratos, Bebidas, Sobremesas",
-      to: paths.categoriasForm(),
-      done: categoriesCount > 0,
-    },
-    {
-      title: "Cadastre o primeiro produto",
-      description: "Com foto, descrição e preço",
-      to: paths.produtosForm(),
-      done: productsCount > 0,
-    },
-  ];
-
-  const isLoadingSetup =
-    isLoadingCompany || isLoadingCategories || isLoadingProducts;
-  const isSetupComplete = setupSteps.every((step) => step.done);
-  const showChecklist = !isLoadingSetup && !isSetupComplete;
+  const yesterdayRevenue = sumRevenueUntil(
+    yesterdayTabs.data ?? [],
+    now - dayInMs,
+  );
+  const revenueChange = formatPercentChange(summary.revenue, yesterdayRevenue);
+  const revenueCaption =
+    revenueChange === null
+      ? "sem vendas ontem até agora"
+      : `${revenueChange >= 0 ? "+" : ""}${revenueChange}% vs. ontem até agora`;
 
   return (
     <PageContainer>
       <Stack gap={3}>
         <PainelHero firstName={firstName} company={company} />
 
-        <Grid container spacing={3}>
-          <Grid size={{ xs: 12, lg: showChecklist ? 8 : 12 }}>
-            <Stack gap={3}>
-              <Grid container spacing={2}>
-                <Grid size={{ xs: 12, sm: 4 }}>
-                  <StatCard
-                    label="Categorias"
-                    value={String(categoriesCount)}
-                    caption="no cardápio"
-                    icon={<CategoryRoundedIcon />}
-                    color="secondary"
-                    loading={isLoadingCategories}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 4 }}>
-                  <StatCard
-                    label="Produtos"
-                    value={String(productsCount)}
-                    caption="disponíveis para os clientes"
-                    icon={<RestaurantMenuRoundedIcon />}
-                    loading={isLoadingProducts}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 4 }}>
-                  <StatCard
-                    label="Preço médio"
-                    value={formatCurrency(averagePrice)}
-                    caption="dos itens do cardápio"
-                    icon={<PaymentsRoundedIcon />}
-                    color="warning"
-                    loading={isLoadingProducts}
-                  />
-                </Grid>
-              </Grid>
-
-              <Stack gap={1.5}>
-                <Typography variant="h6">Atalhos</Typography>
-                <Grid container spacing={2}>
-                  {QUICK_ACTIONS.map((action) => (
-                    <Grid
-                      key={action.title}
-                      size={{ xs: 12, sm: 6, md: showChecklist ? 6 : 3 }}
-                    >
-                      <QuickActionCard
-                        title={action.title}
-                        description={action.description}
-                        to={action.to}
-                        icon={action.icon}
-                        color={action.color}
-                      />
-                    </Grid>
-                  ))}
-                </Grid>
-              </Stack>
-            </Stack>
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <StatCard
+              label="Faturamento hoje"
+              value={formatCurrency(summary.revenue)}
+              caption={revenueCaption}
+              icon={<PaymentsRoundedIcon />}
+              loading={todayTabs.isLoading}
+            />
           </Grid>
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <StatCard
+              label="Pedidos hoje"
+              value={String(summary.ordersCount)}
+              caption={
+                summary.canceledOrdersCount
+                  ? pluralize(
+                      summary.canceledOrdersCount,
+                      "cancelado",
+                      "cancelados",
+                    )
+                  : "nenhum cancelado"
+              }
+              icon={<ReceiptLongRoundedIcon />}
+              color="warning"
+              loading={todayTabs.isLoading}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <StatCard
+              label="Ticket médio"
+              value={formatCurrency(summary.averageTicket)}
+              caption={`em ${pluralize(summary.tabsCount, "comanda", "comandas")} hoje`}
+              icon={<ReceiptRoundedIcon />}
+              color="info"
+              loading={todayTabs.isLoading}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <StatCard
+              label="A receber"
+              value={formatCurrency(openTotal)}
+              caption={`${pluralize(openTabs.data?.length ?? 0, "comanda aberta", "comandas abertas")} agora`}
+              icon={<HourglassTopRoundedIcon />}
+              color="secondary"
+              loading={openTabs.isLoading}
+            />
+          </Grid>
+        </Grid>
 
-          {showChecklist ? (
-            <Grid size={{ xs: 12, lg: 4 }}>
-              <SetupChecklist steps={setupSteps} />
-            </Grid>
-          ) : null}
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <KitchenStatus
+              openTabs={openTabs.data ?? []}
+              now={now}
+              loading={openTabs.isLoading}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <TopProducts
+              products={getTopProducts(todayTabs.data ?? [], 5)}
+              loading={todayTabs.isLoading}
+            />
+          </Grid>
         </Grid>
       </Stack>
     </PageContainer>

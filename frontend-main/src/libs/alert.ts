@@ -117,6 +117,36 @@ export function confirmDelete(onConfirm: () => Promise<void>) {
   });
 }
 
+interface ConfirmActionOptions {
+  title: string;
+  text: string;
+  confirmButtonText: string;
+  danger?: boolean;
+}
+
+export function confirmAction(
+  onConfirm: () => Promise<void>,
+  { title, text, confirmButtonText, danger = false }: ConfirmActionOptions,
+) {
+  Swal.fire({
+    icon: "question",
+    title,
+    text,
+    showConfirmButton: true,
+    showCancelButton: true,
+    reverseButtons: true,
+    confirmButtonText,
+    confirmButtonColor: danger ? dangerColor : brand.tomato,
+    cancelButtonText: "Voltar",
+    cancelButtonColor: brand.textSecondary,
+    showLoaderOnConfirm: true,
+    preConfirm: async () => {
+      await onConfirm();
+    },
+    allowOutsideClick: () => !Swal.isLoading(),
+  });
+}
+
 export function confirmPassword(
   onConfirm: (password: string) => Promise<void>,
 ) {

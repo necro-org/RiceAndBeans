@@ -15,6 +15,9 @@ import CategoryRoundedIcon from "@mui/icons-material/CategoryRounded";
 import RestaurantMenuRoundedIcon from "@mui/icons-material/RestaurantMenuRounded";
 import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
+import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
+import ReceiptRoundedIcon from "@mui/icons-material/ReceiptRounded";
+import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
 import KeyboardDoubleArrowLeftRoundedIcon from "@mui/icons-material/KeyboardDoubleArrowLeftRounded";
 import KeyboardDoubleArrowRightRoundedIcon from "@mui/icons-material/KeyboardDoubleArrowRightRounded";
 
@@ -22,6 +25,7 @@ import { matchPath, useLocation } from "react-router";
 
 import BrandLogo from "@components/BrandLogo";
 import { paths } from "@libs/paths";
+import { useOpenTabs } from "@pages/Comandas/queries/useOpenTabs";
 
 import MainLayoutSidebarContext from "./context/MainLayoutSidebarContext";
 import MainLayoutSidebarPageItem from "./components/MainLayoutSidebarPageItem";
@@ -42,6 +46,26 @@ const NAVIGATION = [
         title: "Painel",
         href: paths.painel(),
         icon: <SpaceDashboardRoundedIcon />,
+      },
+    ],
+  },
+  {
+    section: "Operação",
+    items: [
+      {
+        title: "Pedidos",
+        href: paths.pedidos(),
+        icon: <ReceiptLongRoundedIcon />,
+      },
+      {
+        title: "Comandas",
+        href: paths.comandas(),
+        icon: <ReceiptRoundedIcon />,
+      },
+      {
+        title: "Histórico",
+        href: paths.historico(),
+        icon: <EventNoteRoundedIcon />,
       },
     ],
   },
@@ -83,6 +107,14 @@ export default function MainLayoutSidebar({
   const theme = useTheme();
   const { pathname } = useLocation();
   const isOverSmViewport = useMediaQuery(theme.breakpoints.up("sm"));
+  const { data: openTabs } = useOpenTabs();
+
+  const pendingOrders = (openTabs ?? []).flatMap((tab) =>
+    tab.orders.filter((order) => order.status === "Pending"),
+  ).length;
+  const badges: Record<string, number> = {
+    [paths.pedidos()]: pendingOrders,
+  };
 
   const mini = isOverSmViewport && !expanded;
 
@@ -115,6 +147,7 @@ export default function MainLayoutSidebar({
               icon={item.icon}
               href={item.href}
               selected={isSelected(item.href)}
+              badge={badges[item.href]}
             />
           ))}
         </React.Fragment>
