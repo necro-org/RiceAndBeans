@@ -68,6 +68,19 @@ namespace Infrastructure.Database.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.PrimitiveCollection<int[]>("AvailableDays")
+                        .IsRequired()
+                        .HasColumnType("integer[]")
+                        .HasColumnName("available_days");
+
+                    b.Property<TimeOnly?>("AvailableFrom")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("available_from");
+
+                    b.Property<TimeOnly?>("AvailableUntil")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("available_until");
+
                     b.Property<Guid>("CompanyId")
                         .HasColumnType("uuid")
                         .HasColumnName("company_id");

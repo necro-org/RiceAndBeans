@@ -72,6 +72,11 @@ public class Product : Entity, IPositionable
         return Ingredients.Any(x => x.IngredientId == ingredientId && quantity < x.Quantity);
     }
 
+    public bool IsAvailableAt(DateTime localDateTime)
+    {
+        return Category is not null && Category.IsAvailableAt(localDateTime);
+    }
+
     public void ChangePosition(int newPosition)
     {
         Position = newPosition;

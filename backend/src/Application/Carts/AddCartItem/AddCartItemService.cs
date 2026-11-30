@@ -24,6 +24,8 @@ public class AddCartItemService(
 
         if (product is null || product.CompanyId != customer.CompanyId) return Errors.Product.ProductNotFound;
 
+        if (!product.IsAvailableAt(dateTimeProvider.BrasiliaNow)) return Errors.Product.ProductUnavailable;
+
         var requestedIngredients = request.Ingredients ?? [];
 
         if (!requestedIngredients.All(x => product.AllowsIngredientQuantity(x.IngredientId, x.Quantity)))

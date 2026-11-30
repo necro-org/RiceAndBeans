@@ -2,6 +2,7 @@
 using Application.Picturies.GetPictureUrl;
 using Contracts.Repositories;
 using Contracts.Services.FileManager;
+using Contracts.Services.Time;
 using Domain.Common.Errors;
 using Domain.Companies;
 using Domain.Products;
@@ -13,7 +14,8 @@ public class GetStoreDataService(
     ICompanyRepository companyRepository,
     IGetPictureUrlService getPictureUrlService,
     IProductRepository productRepository,
-    IFileManagerSettings fileManagerSettings) : IServiceHandler<GetStoreDataRequest, ErrorOr<GetStoreDataResponse>>
+    IFileManagerSettings fileManagerSettings,
+    IDateTimeProvider dateTimeProvider) : IServiceHandler<GetStoreDataRequest, ErrorOr<GetStoreDataResponse>>
 {
     public async Task<ErrorOr<GetStoreDataResponse>> Handler(GetStoreDataRequest request)
     {
@@ -21,7 +23,11 @@ public class GetStoreDataService(
 
         if (company is null) return Errors.Company.CompanyNotFound;
 
-        var products = await productRepository.GetAllWithCategoryRequiredByCompanyIdUntracked(company.Id);
+        var brasiliaNow = dateTimeProvider.BrasiliaNow;
+
+        var products = (await productRepository.GetAllWithCategoryRequiredByCompanyIdUntracked(company.Id))
+            .Where(x => x.IsAvailableAt(brasiliaNow))
+            .ToList();
 
         var productsPictures = await getPictureUrlService.Handler(nameof(Product), products.Select(x => x.Id));
         var urlImage = await getPictureUrlService.Handler(nameof(Company), company.Id);

@@ -18,7 +18,13 @@ public class CreateCategoryService(
 
         var currentPosition = lastPosition + 1;
 
-        var category = new Category(companyId, request.Name, currentPosition);
+        var category = new Category(
+            companyId,
+            request.Name,
+            currentPosition,
+            request.AvailableDays,
+            request.AvailableFrom,
+            request.AvailableUntil);
 
         await categoryRepository.Add(category);
 

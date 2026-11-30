@@ -14,6 +14,7 @@ import { paths } from "@libs/paths";
 
 import { useDeleteCategory } from "./mutations/useDeleteCategory";
 import { useCategories } from "./queries/useCategories";
+import { formatAvailability } from "./utils/formatAvailability";
 
 export default function Categorias() {
   const pageTitle = "Categorias";
@@ -59,6 +60,13 @@ export default function Categorias() {
         }}
         columns={[
           { field: "name", headerName: "Nome", flex: 1 },
+          {
+            field: "availableDays",
+            headerName: "Disponibilidade",
+            flex: 1,
+            sortable: false,
+            valueGetter: (_, row) => formatAvailability(row),
+          },
           {
             field: "id",
             type: "actions",

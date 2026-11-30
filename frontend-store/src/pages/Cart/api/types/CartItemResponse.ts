@@ -9,5 +9,6 @@ export interface CartItemResponse {
   quantity: number;
   note?: string | null;
   ingredients: CartItemIngredientResponse[];
+  isAvailable: boolean;
   subtotal: number;
 }

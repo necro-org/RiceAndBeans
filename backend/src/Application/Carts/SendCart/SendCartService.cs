@@ -25,6 +25,16 @@ public class SendCartService(
 
         if (cartItems.Count == 0) return Errors.Cart.CartIsEmpty;
 
+        var brasiliaNow = dateTimeProvider.BrasiliaNow;
+
+        var unavailableProductNames = cartItems
+            .Where(x => !x.Product!.IsAvailableAt(brasiliaNow))
+            .Select(x => x.Product!.Name)
+            .Distinct()
+            .ToList();
+
+        if (unavailableProductNames.Count > 0) return Errors.Cart.UnavailableProducts(unavailableProductNames);
+
         var now = dateTimeProvider.UtcNow;
 
         var tab = await tabRepository.GetOpenByCustomerIdUntracked(customer.Id);

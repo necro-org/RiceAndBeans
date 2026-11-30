@@ -13,7 +13,11 @@ public class UpdateCategoryService(ICategoryRepository categoryRepository) : ISe
 
         if (category is null) return Errors.Category.CategoryNotFound;
 
-        category.UpdateFormFields(request.Name);
+        category.UpdateFormFields(
+            request.Name,
+            request.AvailableDays,
+            request.AvailableFrom,
+            request.AvailableUntil);
 
         return Result.Success;
     }

@@ -41,6 +41,11 @@ export default function CartItemRow({
         >
           {item.productName}
         </h3>
+        {!item.isAvailable && (
+          <span className="bg-text-disabled/20 text-text-secondary w-fit rounded-lg px-2 py-0.5 text-xs font-semibold">
+            Indisponível no momento
+          </span>
+        )}
         {formatIngredientChanges(item.ingredients).map((line) => (
           <p
             key={line}

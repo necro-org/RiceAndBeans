@@ -17,5 +17,9 @@ public static partial class Errors
         public static Error InvalidIngredientQuantity => Error.Validation(
             code: "Cart.InvalidIngredientQuantity",
             description: "Ingrediente inválido para o produto ou quantidade acima da padrão.");
+
+        public static Error UnavailableProducts(IEnumerable<string> productNames) => Error.Conflict(
+            code: "Cart.UnavailableProducts",
+            description: $"Remova do carrinho os produtos indisponíveis no momento: {string.Join(", ", productNames)}.");
     }
 }

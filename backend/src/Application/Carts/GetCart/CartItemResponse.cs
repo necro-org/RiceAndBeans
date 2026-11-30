@@ -11,9 +11,10 @@ public record CartItemResponse(
     int Quantity,
     string? Note,
     IEnumerable<CartItemIngredientResponse> Ingredients,
+    bool IsAvailable,
     decimal Subtotal)
 {
-    public static CartItemResponse From(CartItem cartItem, string? urlImage)
+    public static CartItemResponse From(CartItem cartItem, string? urlImage, bool isAvailable)
     {
         return new CartItemResponse(
             cartItem.Id,
@@ -24,6 +25,7 @@ public record CartItemResponse(
             cartItem.Quantity,
             cartItem.Note,
             cartItem.GetReducedIngredients().Select(CartItemIngredientResponse.From),
+            isAvailable,
             cartItem.Product.Price * cartItem.Quantity);
     }
 }

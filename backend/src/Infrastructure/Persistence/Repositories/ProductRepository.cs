@@ -70,6 +70,7 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
     {
         return await context.Products
             .AsNoTracking()
+            .Include(x => x.Category)
             .Include(x => x.Ingredients.OrderBy(i => i.Position))
             .ThenInclude(x => x.Ingredient)
             .FirstOrDefaultAsync(x => x.Id == productId);
