@@ -9,6 +9,8 @@ import { useAddCartItem } from "@pages/Cart/mutations/useAddCartItem";
 
 import type { GetStoreProductResponse } from "@pages/Store/api/types/GetStoreProductResponse";
 
+import IngredientsCustomizer from "./components/IngredientsCustomizer";
+
 interface AddToCartFormProps {
   product: GetStoreProductResponse;
   customerId: string;
@@ -24,17 +26,39 @@ export default function AddToCartForm({
 }: AddToCartFormProps) {
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");
+  const [ingredientQuantities, setIngredientQuantities] = useState<
+    Record<string, number>
+  >({});
 
   const { mutateAsync, isPending } = useAddCartItem();
 
+  function changeIngredientQuantity(ingredientId: string, value: number) {
+    setIngredientQuantities((current) => ({
+      ...current,
+      [ingredientId]: value,
+    }));
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const ingredients = product.ingredients
+      .filter(
+        (ingredient) =>
+          (ingredientQuantities[ingredient.id] ?? ingredient.quantity) <
+          ingredient.quantity,
+      )
+      .map((ingredient) => ({
+        ingredientId: ingredient.id,
+        quantity: ingredientQuantities[ingredient.id],
+      }));
 
     await mutateAsync({
       customerId,
       productId: product.id,
       quantity,
       note: note.trim() || null,
+      ingredients,
     });
     onAdded();
   }
@@ -67,6 +91,15 @@ export default function AddToCartForm({
             </span>
           </div>
         </div>
+
+        {product.ingredients.length > 0 && (
+          <IngredientsCustomizer
+            ingredients={product.ingredients}
+            quantities={ingredientQuantities}
+            disabled={isPending}
+            onChange={changeIngredientQuantity}
+          />
+        )}
 
         <label className="flex flex-col gap-1.5">
           <span className="text-text-primary text-sm font-semibold">

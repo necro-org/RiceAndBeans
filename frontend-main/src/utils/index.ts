@@ -84,3 +84,27 @@ export function formatPercentChange(current: number, previous: number) {
 export function pluralize(count: number, singular: string, plural: string) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
+
+interface IngredientChange {
+  name: string;
+  defaultQuantity: number;
+  quantity: number;
+}
+
+export function formatIngredientChanges(ingredients: IngredientChange[]) {
+  const removed = ingredients
+    .filter((ingredient) => ingredient.quantity === 0)
+    .map((ingredient) => ingredient.name);
+
+  const reduced = ingredients
+    .filter((ingredient) => ingredient.quantity > 0)
+    .map(
+      (ingredient) =>
+        `${ingredient.name} (${ingredient.quantity} de ${ingredient.defaultQuantity})`,
+    );
+
+  return [
+    ...(removed.length > 0 ? [`SEM: ${removed.join(", ")}`] : []),
+    ...(reduced.length > 0 ? [`MENOS: ${reduced.join(", ")}`] : []),
+  ];
+}

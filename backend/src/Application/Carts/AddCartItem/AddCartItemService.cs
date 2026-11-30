@@ -20,13 +20,25 @@ public class AddCartItemService(
 
         if (customer is null) return Errors.Customer.CustomerNotFound;
 
-        var product = await productRepository.GetByIdUntracked(request.ProductId);
+        var product = await productRepository.GetWithIngredientsByIdUntracked(request.ProductId);
 
         if (product is null || product.CompanyId != customer.CompanyId) return Errors.Product.ProductNotFound;
 
+        var requestedIngredients = request.Ingredients ?? [];
+
+        if (!requestedIngredients.All(x => product.AllowsIngredientQuantity(x.IngredientId, x.Quantity)))
+            return Errors.Cart.InvalidIngredientQuantity;
+
+        var reducedIngredients = requestedIngredients
+            .Where(x => product.IsIngredientReduced(x.IngredientId, x.Quantity))
+            .Select(x => new CartItemIngredient(x.IngredientId, x.Quantity))
+            .ToList();
+
         var note = request.Note.TrimToNull();
 
-        var existingCartItem = await cartItemRepository.GetByCustomerIdProductIdAndNote(customer.Id, product.Id, note);
+        var candidateCartItems = await cartItemRepository.GetAllByCustomerIdProductIdAndNote(customer.Id, product.Id, note);
+
+        var existingCartItem = candidateCartItems.FirstOrDefault(x => x.HasSameIngredients(reducedIngredients));
 
         if (existingCartItem is not null)
         {
@@ -39,6 +51,7 @@ public class AddCartItemService(
                 product.Id,
                 request.Quantity,
                 note,
+                reducedIngredients,
                 dateTimeProvider.UtcNow));
         }
 

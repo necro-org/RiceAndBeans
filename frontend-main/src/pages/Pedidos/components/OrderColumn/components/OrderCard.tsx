@@ -16,7 +16,12 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import SoupKitchenRoundedIcon from "@mui/icons-material/SoupKitchenRounded";
 
 import { confirmAction } from "@libs/alert";
-import { formatCurrency, formatElapsed, formatTime } from "@utils/index";
+import {
+  formatCurrency,
+  formatElapsed,
+  formatIngredientChanges,
+  formatTime,
+} from "@utils/index";
 import { useChangeOrderStatus } from "@pages/Pedidos/mutations/useChangeOrderStatus";
 import type { BoardOrder } from "@pages/Pedidos/types/BoardOrder";
 import { isLateOrder } from "@pages/Pedidos/utils/isLateOrder";
@@ -108,6 +113,18 @@ export default function OrderCard({ order, now }: OrderCardProps) {
                   {item.productName}
                 </Typography>
               </Stack>
+              {formatIngredientChanges(item.ingredients).map((line) => (
+                <Typography
+                  key={line}
+                  variant="caption"
+                  component="p"
+                  fontWeight={700}
+                  color="error.main"
+                  sx={{ ml: "36px", mt: 0.25 }}
+                >
+                  {line}
+                </Typography>
+              ))}
               {item.note ? (
                 <Typography
                   variant="caption"

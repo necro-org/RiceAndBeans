@@ -42,7 +42,7 @@ public class SendCartService(
 
         foreach (var cartItem in cartItems)
         {
-            order.AddItem(cartItem.Product!, cartItem.Quantity, cartItem.Note);
+            order.AddItem(cartItem.Product!, cartItem.Quantity, cartItem.Note, cartItem.GetReducedIngredients());
         }
 
         await orderRepository.Add(order);

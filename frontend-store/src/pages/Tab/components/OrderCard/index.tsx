@@ -2,6 +2,7 @@ import clsx from "clsx";
 
 import { formatToCurrency } from "@utils/currency";
 import { formatToTime } from "@utils/date";
+import { formatIngredientChanges } from "@utils/ingredients";
 
 import type { OrderResponse } from "@pages/Tab/api/types/OrderResponse";
 
@@ -60,6 +61,14 @@ export default function OrderCard({
                 >
                   {item.productName}
                 </span>
+                {formatIngredientChanges(item.ingredients).map((line) => (
+                  <span
+                    key={line}
+                    className="text-primary text-xs font-semibold"
+                  >
+                    {line}
+                  </span>
+                ))}
                 {item.note && (
                   <span className="text-accent-dark text-xs font-medium">
                     {item.note}

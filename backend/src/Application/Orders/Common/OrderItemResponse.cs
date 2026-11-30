@@ -8,6 +8,7 @@ public record OrderItemResponse(
     decimal UnitPrice,
     int Quantity,
     string? Note,
+    IEnumerable<OrderItemIngredientResponse> Ingredients,
     decimal Subtotal)
 {
     public static OrderItemResponse From(OrderItem item)
@@ -18,6 +19,7 @@ public record OrderItemResponse(
             item.UnitPrice,
             item.Quantity,
             item.Note,
+            item.Ingredients.Select(OrderItemIngredientResponse.From),
             item.Subtotal);
     }
 }

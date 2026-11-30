@@ -10,5 +10,13 @@ public class AddCartItemValidator : AbstractValidator<AddCartItemRequest>
         RuleFor(x => x.ProductId).NotEqual(Guid.Empty);
         RuleFor(x => x.Quantity).InclusiveBetween(1, 99);
         RuleFor(x => x.Note).MaximumLength(250);
+        RuleFor(x => x.Ingredients)
+            .Must(x => x is null || x.DistinctBy(i => i.IngredientId).Count() == x.Count)
+            .WithMessage("Ingredients must be distinct.");
+        RuleForEach(x => x.Ingredients).ChildRules(ingredient =>
+        {
+            ingredient.RuleFor(x => x.IngredientId).NotEqual(Guid.Empty);
+            ingredient.RuleFor(x => x.Quantity).GreaterThanOrEqualTo(0);
+        });
     }
 }

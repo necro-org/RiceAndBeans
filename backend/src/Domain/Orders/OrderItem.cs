@@ -11,6 +11,7 @@ public class OrderItem : Entity
     public decimal UnitPrice { get; private set; }
     public int Quantity { get; private set; }
     public string? Note { get; private set; }
+    public List<OrderItemIngredient> Ingredients { get; private set; } = [];
     public Order? Order { get; private set; }
     public Product? Product { get; private set; }
 
@@ -18,7 +19,14 @@ public class OrderItem : Entity
     {
     }
 
-    public OrderItem(Guid orderId, Guid productId, string productName, decimal unitPrice, int quantity, string? note)
+    public OrderItem(
+        Guid orderId,
+        Guid productId,
+        string productName,
+        decimal unitPrice,
+        int quantity,
+        string? note,
+        IEnumerable<OrderItemIngredient> ingredients)
     {
         OrderId = orderId;
         ProductId = productId;
@@ -26,6 +34,7 @@ public class OrderItem : Entity
         UnitPrice = unitPrice;
         Quantity = quantity;
         Note = note;
+        Ingredients = ingredients.ToList();
     }
 
     public decimal Subtotal => UnitPrice * Quantity;

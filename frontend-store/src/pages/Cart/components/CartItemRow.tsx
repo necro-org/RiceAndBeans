@@ -2,6 +2,7 @@ import { ImageOff } from "lucide-react";
 
 import QuantityStepper from "@components/QuantityStepper";
 import { formatToCurrency } from "@utils/currency";
+import { formatIngredientChanges } from "@utils/ingredients";
 
 import type { CartItemResponse } from "../api/types/CartItemResponse";
 
@@ -40,6 +41,14 @@ export default function CartItemRow({
         >
           {item.productName}
         </h3>
+        {formatIngredientChanges(item.ingredients).map((line) => (
+          <p
+            key={line}
+            className="text-primary line-clamp-2 text-xs font-semibold"
+          >
+            {line}
+          </p>
+        ))}
         {item.note && (
           <p className="bg-accent/15 text-accent-dark line-clamp-2 w-fit rounded-lg px-2 py-0.5 text-xs font-medium">
             {item.note}

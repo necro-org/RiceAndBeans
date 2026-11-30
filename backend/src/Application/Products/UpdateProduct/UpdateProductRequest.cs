@@ -1,8 +1,11 @@
-﻿namespace Application.Products.UpdateProduct;
+﻿using Application.Products.Common;
+
+namespace Application.Products.UpdateProduct;
 
 public record UpdateProductRequest(
     Guid ProductId,
     Guid? CategoryId,
     string Name,
     string? Description,
-    decimal Price);
+    decimal Price,
+    List<ProductIngredientRequest> Ingredients);

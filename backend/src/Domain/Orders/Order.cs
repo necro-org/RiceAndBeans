@@ -1,3 +1,4 @@
+using Domain.Carts;
 using Domain.Common.Entities;
 using Domain.Common.Errors;
 using Domain.Products;
@@ -29,9 +30,12 @@ public class Order : Entity
 
     public bool IsActive => Status is OrderStatus.Pending or OrderStatus.InPreparation;
 
-    public void AddItem(Product product, int quantity, string? note)
+    public void AddItem(Product product, int quantity, string? note, IEnumerable<ReducedIngredient> reducedIngredients)
     {
-        Items.Add(new OrderItem(Id, product.Id, product.Name, product.Price, quantity, note));
+        var ingredients = reducedIngredients
+            .Select(x => new OrderItemIngredient(x.Name, x.DefaultQuantity, x.Quantity));
+
+        Items.Add(new OrderItem(Id, product.Id, product.Name, product.Price, quantity, note, ingredients));
     }
 
     public ErrorOr<Success> ChangeStatus(OrderStatus newStatus)

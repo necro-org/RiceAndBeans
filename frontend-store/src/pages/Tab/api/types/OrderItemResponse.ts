@@ -1,8 +1,11 @@
+import type { OrderItemIngredientResponse } from "./OrderItemIngredientResponse";
+
 export interface OrderItemResponse {
   id: string;
   productName: string;
   unitPrice: number;
   quantity: number;
   note?: string | null;
+  ingredients: OrderItemIngredientResponse[];
   subtotal: number;
 }

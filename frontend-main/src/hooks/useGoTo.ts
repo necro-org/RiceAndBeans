@@ -21,5 +21,6 @@ export function useGoTo() {
     goToPainel: () => goTo(paths.painel()),
     goToCategorias: () => goTo(paths.categorias()),
     goToProdutos: () => goTo(paths.produtos()),
+    goToIngredientes: () => goTo(paths.ingredientes()),
   };
 }

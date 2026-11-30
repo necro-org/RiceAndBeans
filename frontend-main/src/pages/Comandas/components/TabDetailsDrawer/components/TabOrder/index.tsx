@@ -1,6 +1,10 @@
 import { Box, Stack, Typography } from "@mui/material";
 
-import { formatCurrency, formatTime } from "@utils/index";
+import {
+  formatCurrency,
+  formatIngredientChanges,
+  formatTime,
+} from "@utils/index";
 import type { OrderResponse } from "@pages/Comandas/api/types/OrderResponse";
 
 import OrderStatusChip from "./components/OrderStatusChip";
@@ -63,6 +67,17 @@ export default function TabOrder({ order, position }: TabOrderProps) {
                 {formatCurrency(item.subtotal)}
               </Typography>
             </Stack>
+            {formatIngredientChanges(item.ingredients).map((line) => (
+              <Typography
+                key={line}
+                variant="caption"
+                color="text.secondary"
+                component="p"
+                sx={{ ml: "34px" }}
+              >
+                {line}
+              </Typography>
+            ))}
             {item.note ? (
               <Typography
                 variant="caption"

@@ -38,6 +38,9 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
             .Where(x => x.CategoryId != null)
             .OrderBy(x => x.Category!.Position).ThenBy(x => x.Position)
             .Include(x => x.Category)
+            .Include(x => x.Ingredients.OrderBy(i => i.Position))
+            .ThenInclude(x => x.Ingredient)
+            .AsSplitQuery()
             .ToListAsync();
     }
 
@@ -54,5 +57,21 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
     public async Task<Product?> GetByIdUntracked(Guid productId)
     {
         return await context.Products.AsNoTracking().FirstOrDefaultAsync(x => x.Id == productId);
+    }
+
+    public async Task<Product?> GetWithIngredientsById(Guid productId)
+    {
+        return await context.Products
+            .Include(x => x.Ingredients)
+            .FirstOrDefaultAsync(x => x.Id == productId);
+    }
+
+    public async Task<Product?> GetWithIngredientsByIdUntracked(Guid productId)
+    {
+        return await context.Products
+            .AsNoTracking()
+            .Include(x => x.Ingredients.OrderBy(i => i.Position))
+            .ThenInclude(x => x.Ingredient)
+            .FirstOrDefaultAsync(x => x.Id == productId);
     }
 }

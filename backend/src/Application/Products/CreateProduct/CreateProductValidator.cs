@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Application.Products.Common;
+using FluentValidation;
 
 namespace Application.Products.CreateProduct;
 
@@ -10,5 +11,10 @@ public class CreateProductValidator : AbstractValidator<CreateProductRequest>
         RuleFor(x => x.Name).NotEmpty();
         RuleFor(x => x.Description);
         RuleFor(x => x.Price);
+        RuleFor(x => x.Ingredients)
+            .NotNull()
+            .Must(x => x.DistinctBy(i => i.IngredientId).Count() == x.Count)
+            .WithMessage("Ingredients must be distinct.");
+        RuleForEach(x => x.Ingredients).SetValidator(new ProductIngredientRequestValidator());
     }
 }

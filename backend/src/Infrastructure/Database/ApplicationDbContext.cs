@@ -1,7 +1,9 @@
 ﻿using Domain.Carts;
 using Domain.Categories;
+using Domain.Common.Entities;
 using Domain.Companies;
 using Domain.Customers;
+using Domain.Ingredients;
 using Domain.Orders;
 using Domain.Picturies;
 using Domain.Products;
@@ -23,6 +25,10 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 
     public DbSet<Product> Products { get; set; }
 
+    public DbSet<ProductIngredient> ProductIngredients { get; set; }
+
+    public DbSet<Ingredient> Ingredients { get; set; }
+
     public DbSet<Picture> Pictures { get; set; }
 
     public DbSet<Customer> Customers { get; set; }
@@ -40,6 +46,22 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
         modelBuilder.HasDefaultSchema(Schemas.Default);
+
+        UseApplicationGeneratedIds(modelBuilder);
+    }
+
+    private static void UseApplicationGeneratedIds(ModelBuilder modelBuilder)
+    {
+        var entityTypes = modelBuilder.Model
+            .GetEntityTypes()
+            .Where(x => typeof(Entity).IsAssignableFrom(x.ClrType));
+
+        foreach (var entityType in entityTypes)
+        {
+            modelBuilder.Entity(entityType.ClrType)
+                .Property(nameof(Entity.Id))
+                .ValueGeneratedNever();
+        }
     }
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)

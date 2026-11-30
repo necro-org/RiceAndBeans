@@ -9,6 +9,9 @@ export const paths = {
   categoriasOrdenar: () => "/categorias/ordenar",
   categoriasForm: (categoryId?: string) =>
     categoryId ? `/categorias/${categoryId}` : "/categorias/novo",
+  ingredientes: () => "/ingredientes",
+  ingredientesForm: (ingredientId?: string) =>
+    ingredientId ? `/ingredientes/${ingredientId}` : "/ingredientes/novo",
   produtos: () => "/produtos",
   produtosOrdenar: () => "/produtos/ordenar",
   produtosForm: (productId?: string) =>

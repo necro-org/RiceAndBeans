@@ -13,7 +13,7 @@ public class GetProductService(
 {
     public async Task<ErrorOr<GetProductResponse>> Handler(GetProductRequest request)
     {
-        var product = await productRepository.GetByIdUntracked(request.ProductId);
+        var product = await productRepository.GetWithIngredientsByIdUntracked(request.ProductId);
 
         if (product is null) return Errors.Product.ProductNotFound;
 

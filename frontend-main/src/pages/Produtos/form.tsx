@@ -15,6 +15,7 @@ import TextField from "@components/TextField";
 import { useGoTo } from "@hooks/useGoTo";
 import { paths } from "@libs/paths";
 
+import IngredientsField from "./components/IngredientsField";
 import { useCreateProduct } from "./mutations/useCreateProduct";
 import { useUpdateProduct } from "./mutations/useUpdateProduct";
 import { useUploadProductImage } from "./mutations/useUploadProductImage";
@@ -25,6 +26,13 @@ const schema = z.object({
   price: z.number({ message: "Informe o Preço" }),
   categoryId: z.string().nullish(),
   description: z.string().max(500).nullish(),
+  ingredients: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      quantity: z.number().int().min(1).max(99),
+    }),
+  ),
 });
 
 type DataType = z.infer<typeof schema>;
@@ -51,16 +59,27 @@ export default function ProdutosForm() {
           price: data.price,
           categoryId: data.categoryId,
           description: data.description,
+          ingredients: data.ingredients,
         }
       : undefined,
-    defaultValues: { name: "", categoryId: null, description: "" },
+    defaultValues: {
+      name: "",
+      categoryId: null,
+      description: "",
+      ingredients: [],
+    },
   });
 
   async function onSubmit(d: DataType) {
+    const ingredients = d.ingredients.map((ingredient) => ({
+      ingredientId: ingredient.id,
+      quantity: ingredient.quantity,
+    }));
+
     if (productId) {
-      await updateAsync({ productId, ...d });
+      await updateAsync({ productId, ...d, ingredients });
     } else {
-      await createAsync(d);
+      await createAsync({ ...d, ingredients });
     }
     goToProdutos();
   }
@@ -105,6 +124,7 @@ export default function ProdutosForm() {
                   minRows={4}
                   slotProps={{ htmlInput: { maxLength: 500 } }}
                 />
+                <IngredientsField name="ingredients" />
                 <Stack direction="row" gap={1} justifyContent="end">
                   <Button
                     component={Link}

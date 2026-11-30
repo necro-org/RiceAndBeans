@@ -170,6 +170,32 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("customers", "public");
                 });
 
+            modelBuilder.Entity("Domain.Ingredients.Ingredient", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("company_id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ingredients");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_ingredients_company_id");
+
+                    b.ToTable("ingredients", "public");
+                });
+
             modelBuilder.Entity("Domain.Orders.Order", b =>
                 {
                     b.Property<Guid>("Id")
@@ -323,6 +349,41 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("products", "public");
                 });
 
+            modelBuilder.Entity("Domain.Products.ProductIngredient", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("IngredientId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ingredient_id");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.HasKey("Id")
+                        .HasName("pk_product_ingredients");
+
+                    b.HasIndex("IngredientId")
+                        .HasDatabaseName("ix_product_ingredients_ingredient_id");
+
+                    b.HasIndex("ProductId", "IngredientId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_product_ingredients_product_id_ingredient_id");
+
+                    b.ToTable("product_ingredients", "public");
+                });
+
             modelBuilder.Entity("Domain.Tabs.Tab", b =>
                 {
                     b.Property<Guid>("Id")
@@ -435,7 +496,35 @@ namespace Infrastructure.Database.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_cart_items_products_product_id");
 
+                    b.OwnsMany("Domain.Carts.CartItemIngredient", "Ingredients", b1 =>
+                        {
+                            b1.Property<Guid>("CartItemId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            b1.Property<Guid>("IngredientId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("Quantity")
+                                .HasColumnType("integer");
+
+                            b1.HasKey("CartItemId", "__synthesizedOrdinal");
+
+                            b1.ToTable("cart_items", "public");
+
+                            b1.ToJson("ingredients");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CartItemId")
+                                .HasConstraintName("fk_cart_items_cart_items_cart_item_id");
+                        });
+
                     b.Navigation("Customer");
+
+                    b.Navigation("Ingredients");
 
                     b.Navigation("Product");
                 });
@@ -476,6 +565,18 @@ namespace Infrastructure.Database.Migrations
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("Domain.Ingredients.Ingredient", b =>
+                {
+                    b.HasOne("Domain.Companies.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_ingredients_companies_company_id");
+
+                    b.Navigation("Company");
+                });
+
             modelBuilder.Entity("Domain.Orders.Order", b =>
                 {
                     b.HasOne("Domain.Tabs.Tab", "Tab")
@@ -503,6 +604,38 @@ namespace Infrastructure.Database.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_order_items_products_product_id");
 
+                    b.OwnsMany("Domain.Orders.OrderItemIngredient", "Ingredients", b1 =>
+                        {
+                            b1.Property<Guid>("OrderItemId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("DefaultQuantity")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Name")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.Property<int>("Quantity")
+                                .HasColumnType("integer");
+
+                            b1.HasKey("OrderItemId", "__synthesizedOrdinal");
+
+                            b1.ToTable("order_items", "public");
+
+                            b1.ToJson("ingredients");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OrderItemId")
+                                .HasConstraintName("fk_order_items_order_items_order_item_id");
+                        });
+
+                    b.Navigation("Ingredients");
+
                     b.Navigation("Order");
 
                     b.Navigation("Product");
@@ -525,6 +658,27 @@ namespace Infrastructure.Database.Migrations
                     b.Navigation("Category");
 
                     b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Domain.Products.ProductIngredient", b =>
+                {
+                    b.HasOne("Domain.Ingredients.Ingredient", "Ingredient")
+                        .WithMany()
+                        .HasForeignKey("IngredientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_ingredients_ingredients_ingredient_id");
+
+                    b.HasOne("Domain.Products.Product", "Product")
+                        .WithMany("Ingredients")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_ingredients_products_product_id");
+
+                    b.Navigation("Ingredient");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Domain.Tabs.Tab", b =>
@@ -551,6 +705,11 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Orders.Order", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("Domain.Products.Product", b =>
+                {
+                    b.Navigation("Ingredients");
                 });
 
             modelBuilder.Entity("Domain.Tabs.Tab", b =>

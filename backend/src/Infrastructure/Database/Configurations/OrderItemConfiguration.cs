@@ -14,6 +14,8 @@ internal sealed class OrderItemConfiguration : IEntityTypeConfiguration<OrderIte
         builder.Property(x => x.UnitPrice).HasColumnType("numeric(12,2)");
         builder.Property(x => x.Note).HasMaxLength(250);
 
+        builder.OwnsMany(x => x.Ingredients, ingredient => ingredient.ToJson());
+
         builder.HasOne(x => x.Product).WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.SetNull);
     }
 }

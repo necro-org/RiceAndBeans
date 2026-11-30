@@ -1,3 +1,5 @@
+import type { CartItemIngredientResponse } from "./CartItemIngredientResponse";
+
 export interface CartItemResponse {
   id: string;
   productId: string;
@@ -6,5 +8,6 @@ export interface CartItemResponse {
   urlImage?: string | null;
   quantity: number;
   note?: string | null;
+  ingredients: CartItemIngredientResponse[];
   subtotal: number;
 }

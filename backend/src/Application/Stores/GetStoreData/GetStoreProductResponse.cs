@@ -1,4 +1,5 @@
-﻿using Domain.Products;
+﻿using Application.Products.Common;
+using Domain.Products;
 
 namespace Application.Stores.GetStoreData;
 
@@ -8,7 +9,8 @@ public record GetStoreProductResponse(
     string? Description,
     string? UrlImage,
     decimal Price,
-    string CategoryName)
+    string CategoryName,
+    IEnumerable<ProductIngredientResponse> Ingredients)
 {
     public static GetStoreProductResponse From(Product product, string? urlImage)
     {
@@ -18,6 +20,7 @@ public record GetStoreProductResponse(
             product.Description,
             urlImage,
             product.Price,
-            product.Category!.Name);
+            product.Category!.Name,
+            product.Ingredients.Select(ProductIngredientResponse.From));
     }
 }

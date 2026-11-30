@@ -13,5 +13,9 @@ public static partial class Errors
         public static Error CartIsEmpty => Error.Conflict(
             code: "Cart.CartIsEmpty",
             description: "Cart is empty.");
+
+        public static Error InvalidIngredientQuantity => Error.Validation(
+            code: "Cart.InvalidIngredientQuantity",
+            description: "Ingredient does not belong to the product or quantity exceeds the default.");
     }
 }

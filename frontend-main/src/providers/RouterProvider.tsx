@@ -23,6 +23,8 @@ import CategoriasOrdenar from "@pages/Categorias/ordenar";
 import Produtos from "@pages/Produtos";
 import ProdutosForm from "@pages/Produtos/form";
 import ProdutosOrdenar from "@pages/Produtos/ordenar";
+import Ingredientes from "@pages/Ingredientes";
+import IngredientesForm from "@pages/Ingredientes/form";
 import Pedidos from "@pages/Pedidos";
 import Comandas from "@pages/Comandas";
 import Historico from "@pages/Historico";
@@ -54,6 +56,9 @@ const router = createBrowserRouter([
       { path: paths.produtosForm(), Component: ProdutosForm },
       { path: paths.produtosOrdenar(), Component: ProdutosOrdenar },
       { path: "/produtos/:productId", Component: ProdutosForm },
+      { path: paths.ingredientes(), Component: Ingredientes },
+      { path: paths.ingredientesForm(), Component: IngredientesForm },
+      { path: "/ingredientes/:ingredientId", Component: IngredientesForm },
       { path: paths.pedidos(), Component: Pedidos },
       { path: paths.comandas(), Component: Comandas },
       { path: paths.historico(), Component: Historico },

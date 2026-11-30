@@ -11,4 +11,6 @@ public interface IProductRepository
     Task<Product?> GetById(Guid productId);
     void Remove(Product product);
     Task<Product?> GetByIdUntracked(Guid productId);
+    Task<Product?> GetWithIngredientsById(Guid productId);
+    Task<Product?> GetWithIngredientsByIdUntracked(Guid productId);
 }

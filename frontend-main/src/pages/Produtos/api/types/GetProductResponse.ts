@@ -1,3 +1,5 @@
+import type { ProductIngredientResponse } from "./ProductIngredientResponse";
+
 export interface GetProductResponse {
   id: string;
   name: string;
@@ -5,4 +7,5 @@ export interface GetProductResponse {
   urlImage?: string | null;
   price: number;
   categoryId?: string | null;
+  ingredients: ProductIngredientResponse[];
 }

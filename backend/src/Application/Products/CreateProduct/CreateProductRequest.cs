@@ -1,3 +1,10 @@
-﻿namespace Application.Products.CreateProduct;
+﻿using Application.Products.Common;
 
-public record CreateProductRequest(Guid? CategoryId, string Name, string? Description, decimal Price);
+namespace Application.Products.CreateProduct;
+
+public record CreateProductRequest(
+    Guid? CategoryId,
+    string Name,
+    string? Description,
+    decimal Price,
+    List<ProductIngredientRequest> Ingredients);
