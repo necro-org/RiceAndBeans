@@ -8,6 +8,6 @@ public static partial class Errors
     {
         public static Error CustomerNotFound => Error.NotFound(
             code: "Customer.CustomerNotFound",
-            description: "Could not find customer.");
+            description: "Não foi possível encontrar o cliente.");
     }
 }

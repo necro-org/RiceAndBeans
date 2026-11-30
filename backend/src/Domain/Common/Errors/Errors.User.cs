@@ -8,10 +8,10 @@ public static partial class Errors
     {
         public static Error DuplicateEmail => Error.Conflict(
             code: "User.DuplicateEmail",
-            description: "Email is already in use.");
+            description: "Este e-mail já está em uso.");
 
         public static Error UserNotFound => Error.NotFound(
             code: "User.UserNotFound",
-            description: "Could not find user.");
+            description: "Não foi possível encontrar o usuário.");
     }
 }

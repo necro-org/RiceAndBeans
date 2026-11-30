@@ -20,6 +20,6 @@ internal sealed class ProductIngredientConfiguration : IEntityTypeConfiguration<
         builder.HasOne(x => x.Ingredient)
             .WithMany()
             .HasForeignKey(x => x.IngredientId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -74,4 +74,18 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
             .ThenInclude(x => x.Ingredient)
             .FirstOrDefaultAsync(x => x.Id == productId);
     }
+
+    public async Task<bool> ExistsByCategoryId(Guid categoryId)
+    {
+        return await context.Products
+            .AsNoTracking()
+            .AnyAsync(x => x.CategoryId == categoryId);
+    }
+
+    public async Task<bool> ExistsByIngredientId(Guid ingredientId)
+    {
+        return await context.ProductIngredients
+            .AsNoTracking()
+            .AnyAsync(x => x.IngredientId == ingredientId);
+    }
 }

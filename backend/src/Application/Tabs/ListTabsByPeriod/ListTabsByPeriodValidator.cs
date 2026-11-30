@@ -13,6 +13,6 @@ public class ListTabsByPeriodValidator : AbstractValidator<ListTabsByPeriodReque
         RuleFor(x => x)
             .Must(x => x.EndDate - x.StartDate <= MaxPeriod)
             .WithName("Period")
-            .WithMessage("The period cannot be longer than 31 days.");
+            .WithMessage("O período não pode ser maior que 31 dias.");
     }
 }

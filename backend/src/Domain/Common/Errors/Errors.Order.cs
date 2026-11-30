@@ -8,14 +8,14 @@ public static partial class Errors
     {
         public static Error OrderNotFound => Error.NotFound(
             code: "Order.OrderNotFound",
-            description: "Could not find order.");
+            description: "Não foi possível encontrar o pedido.");
 
         public static Error InvalidStatusTransition => Error.Conflict(
             code: "Order.InvalidStatusTransition",
-            description: "Order status cannot be changed to the requested status.");
+            description: "Não é possível alterar o pedido para esse status.");
 
         public static Error CannotBeCanceledByCustomer => Error.Conflict(
             code: "Order.CannotBeCanceledByCustomer",
-            description: "Only pending orders can be canceled.");
+            description: "Somente pedidos pendentes podem ser cancelados.");
     }
 }

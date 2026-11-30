@@ -8,10 +8,10 @@ public static partial class Errors
     {
         public static Error InvalidToken => Error.Validation(
             code: "RecoverPassword.InvalidToken",
-            description: "Invalid token.");
+            description: "Link de recuperação de senha inválido.");
 
         public static Error ExpiredToken => Error.Validation(
             code: "RecoverPassword.ExpiredToken",
-            description: "Expired token.");
+            description: "Link de recuperação de senha expirado.");
     }
 }

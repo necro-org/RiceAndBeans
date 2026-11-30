@@ -8,14 +8,14 @@ public static partial class Errors
     {
         public static Error CartItemNotFound => Error.NotFound(
             code: "Cart.CartItemNotFound",
-            description: "Could not find cart item.");
+            description: "Não foi possível encontrar o item do carrinho.");
 
         public static Error CartIsEmpty => Error.Conflict(
             code: "Cart.CartIsEmpty",
-            description: "Cart is empty.");
+            description: "O carrinho está vazio.");
 
         public static Error InvalidIngredientQuantity => Error.Validation(
             code: "Cart.InvalidIngredientQuantity",
-            description: "Ingredient does not belong to the product or quantity exceeds the default.");
+            description: "Ingrediente inválido para o produto ou quantidade acima da padrão.");
     }
 }

@@ -26,7 +26,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Carts.CartItem", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -66,7 +65,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Categories.Category", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -96,7 +94,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Companies.Company", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -138,7 +135,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Customers.Customer", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -173,7 +169,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Ingredients.Ingredient", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -199,7 +194,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Orders.Order", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -228,7 +222,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Orders.OrderItem", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -274,7 +267,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Picturies.Picture", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -306,7 +298,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Products.Product", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -387,7 +378,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Tabs.Tab", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -432,7 +422,6 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Users.User", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -646,6 +635,7 @@ namespace Infrastructure.Database.Migrations
                     b.HasOne("Domain.Categories.Category", "Category")
                         .WithMany()
                         .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_products_categories_category_id");
 
                     b.HasOne("Domain.Companies.Company", "Company")
@@ -665,7 +655,7 @@ namespace Infrastructure.Database.Migrations
                     b.HasOne("Domain.Ingredients.Ingredient", "Ingredient")
                         .WithMany()
                         .HasForeignKey("IngredientId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_product_ingredients_ingredients_ingredient_id");
 

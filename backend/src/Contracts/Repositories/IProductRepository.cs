@@ -13,4 +13,6 @@ public interface IProductRepository
     Task<Product?> GetByIdUntracked(Guid productId);
     Task<Product?> GetWithIngredientsById(Guid productId);
     Task<Product?> GetWithIngredientsByIdUntracked(Guid productId);
+    Task<bool> ExistsByCategoryId(Guid categoryId);
+    Task<bool> ExistsByIngredientId(Guid ingredientId);
 }

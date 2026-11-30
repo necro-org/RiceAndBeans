@@ -9,6 +9,8 @@ namespace Api.Configurations.ApiProblemDetails;
 
 public class ApiProblemDetailsFactory : ProblemDetailsFactory
 {
+    private const string ValidationTitle = "Verifique as informações enviadas.";
+
     private readonly ApiBehaviorOptions _options;
 
     public ApiProblemDetailsFactory(IOptions<ApiBehaviorOptions> options)
@@ -56,16 +58,11 @@ public class ApiProblemDetailsFactory : ProblemDetailsFactory
         var problemDetails = new ValidationProblemDetails(modelStateDictionary)
         {
             Status = statusCode,
+            Title = title ?? ValidationTitle,
             Type = type,
             Detail = detail,
             Instance = instance,
         };
-
-        if (title != null)
-        {
-            // For validation problem details, don't overwrite the default title with null.
-            problemDetails.Title = title;
-        }
 
         ApplyProblemDetailsDefaults(httpContext, problemDetails, statusCode.Value);
 

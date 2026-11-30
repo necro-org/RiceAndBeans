@@ -8,6 +8,6 @@ public static partial class Errors
     {
         public static Error ProductNotFound => Error.NotFound(
             code: "Product.ProductNotFound",
-            description: "Could not find product.");
+            description: "Não foi possível encontrar o produto.");
     }
 }

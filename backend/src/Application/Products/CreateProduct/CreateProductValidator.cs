@@ -14,7 +14,7 @@ public class CreateProductValidator : AbstractValidator<CreateProductRequest>
         RuleFor(x => x.Ingredients)
             .NotNull()
             .Must(x => x.DistinctBy(i => i.IngredientId).Count() == x.Count)
-            .WithMessage("Ingredients must be distinct.");
+            .WithMessage("Os ingredientes não podem se repetir.");
         RuleForEach(x => x.Ingredients).SetValidator(new ProductIngredientRequestValidator());
     }
 }

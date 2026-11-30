@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Reflection;
 using Application.Common.ServiceHandler;
 using Application.Picturies.CreatePicture;
@@ -13,6 +14,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
+        ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("pt-BR");
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
         services.Scan(scan => scan

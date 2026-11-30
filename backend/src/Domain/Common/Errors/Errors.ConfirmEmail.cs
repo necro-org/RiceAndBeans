@@ -8,6 +8,6 @@ public static partial class Errors
     {
         public static Error InvalidToken => Error.Validation(
             code: "ConfirmEmail.InvalidToken",
-            description: "Invalid token.");
+            description: "Link de confirmação inválido.");
     }
 }

@@ -15,6 +15,6 @@ internal sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(x => x.Price).HasColumnType("numeric(12,2)");
 
         builder.HasOne(x => x.Company).WithMany().HasForeignKey(x => x.CompanyId);
-        builder.HasOne(x => x.Category).WithMany().HasForeignKey(x => x.CategoryId);
+        builder.HasOne(x => x.Category).WithMany().HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
     }
 }

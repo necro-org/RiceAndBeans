@@ -8,14 +8,14 @@ public static partial class Errors
     {
         public static Error TabNotFound => Error.NotFound(
             code: "Tab.TabNotFound",
-            description: "Could not find tab.");
+            description: "Não foi possível encontrar a comanda.");
 
         public static Error TabAlreadyClosed => Error.Conflict(
             code: "Tab.TabAlreadyClosed",
-            description: "Tab is already closed.");
+            description: "A comanda já está fechada.");
 
         public static Error TabHasActiveOrders => Error.Conflict(
             code: "Tab.TabHasActiveOrders",
-            description: "Tab has orders pending or in preparation.");
+            description: "A comanda possui pedidos pendentes ou em preparo.");
     }
 }

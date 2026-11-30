@@ -8,10 +8,10 @@ public static partial class Errors
     {
         public static Error InvalidCredentials => Error.Validation(
             code: "Auth.InvalidCred",
-            description: "Invalid credentials.");
+            description: "E-mail ou senha inválidos.");
 
         public static Error EmailIsNotConfirmed => Error.Validation(
             code: "Auth.EmailIsNotConfirmed",
-            description: "Email is not confirmed.");
+            description: "E-mail ainda não confirmado.");
     }
 }
