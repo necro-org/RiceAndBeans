@@ -1,4 +1,4 @@
-import { Button, Chip, Stack, Typography } from "@mui/material";
+import { Button, Chip, Stack } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SwapVertRoundedIcon from "@mui/icons-material/SwapVertRounded";
@@ -64,11 +64,6 @@ export default function Produtos() {
             headerName: "Nome",
             flex: 1,
             minWidth: 160,
-            renderCell: ({ value }) => (
-              <Typography variant="body2" fontWeight={600} noWrap>
-                {value}
-              </Typography>
-            ),
           },
           {
             field: "description",
