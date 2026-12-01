@@ -1,4 +1,5 @@
-﻿using Application.Products.Common;
+﻿using Application.OptionGroups.Common;
+using Application.Products.Common;
 using Domain.Products;
 
 namespace Application.Stores.GetStoreData;
@@ -10,7 +11,8 @@ public record GetStoreProductResponse(
     string? UrlImage,
     decimal Price,
     string CategoryName,
-    IEnumerable<ProductIngredientResponse> Ingredients)
+    IEnumerable<ProductIngredientResponse> Ingredients,
+    IEnumerable<OptionGroupResponse> OptionGroups)
 {
     public static GetStoreProductResponse From(Product product, string? urlImage)
     {
@@ -21,6 +23,7 @@ public record GetStoreProductResponse(
             urlImage,
             product.Price,
             product.Category!.Name,
-            product.Ingredients.Select(ProductIngredientResponse.From));
+            product.Ingredients.Select(ProductIngredientResponse.From),
+            product.OptionGroups.OrderBy(x => x.Position).Select(x => OptionGroupResponse.From(x.OptionGroup!)));
     }
 }

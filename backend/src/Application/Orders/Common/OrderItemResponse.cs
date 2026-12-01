@@ -9,6 +9,7 @@ public record OrderItemResponse(
     int Quantity,
     string? Note,
     IEnumerable<OrderItemIngredientResponse> Ingredients,
+    IEnumerable<OrderItemOptionResponse> Options,
     decimal Subtotal)
 {
     public static OrderItemResponse From(OrderItem item)
@@ -20,6 +21,7 @@ public record OrderItemResponse(
             item.Quantity,
             item.Note,
             item.Ingredients.Select(OrderItemIngredientResponse.From),
+            item.Options.Select(OrderItemOptionResponse.From),
             item.Subtotal);
     }
 }

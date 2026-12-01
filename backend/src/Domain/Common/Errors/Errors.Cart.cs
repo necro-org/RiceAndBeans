@@ -21,5 +21,13 @@ public static partial class Errors
         public static Error UnavailableProducts(IEnumerable<string> productNames) => Error.Conflict(
             code: "Cart.UnavailableProducts",
             description: $"Remova do carrinho os produtos indisponíveis no momento: {string.Join(", ", productNames)}.");
+
+        public static Error InvalidOptions => Error.Validation(
+            code: "Cart.InvalidOptions",
+            description: "Revise os adicionais escolhidos: alguma escolha obrigatória está faltando ou passou do limite.");
+
+        public static Error ProductsWithInvalidOptions(IEnumerable<string> productNames) => Error.Conflict(
+            code: "Cart.ProductsWithInvalidOptions",
+            description: $"Os adicionais destes produtos mudaram, remova-os e adicione novamente: {string.Join(", ", productNames)}.");
     }
 }

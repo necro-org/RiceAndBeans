@@ -1,3 +1,4 @@
+import type { AddCartItemOptionRequest } from "./AddCartItemOptionRequest";
 import type { AddCartItemIngredientRequest } from "./AddCartItemIngredientRequest";
 
 export interface AddCartItemRequest {
@@ -6,4 +7,5 @@ export interface AddCartItemRequest {
   quantity: number;
   note?: string | null;
   ingredients: AddCartItemIngredientRequest[];
+  options: AddCartItemOptionRequest[];
 }

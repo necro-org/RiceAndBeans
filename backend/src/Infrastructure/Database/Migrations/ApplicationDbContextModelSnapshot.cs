@@ -204,6 +204,76 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("ingredients", "public");
                 });
 
+            modelBuilder.Entity("Domain.OptionGroups.Option", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("MaxQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_quantity");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<Guid>("OptionGroupId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("option_group_id");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_options");
+
+                    b.HasIndex("OptionGroupId")
+                        .HasDatabaseName("ix_options_option_group_id");
+
+                    b.ToTable("options", "public");
+                });
+
+            modelBuilder.Entity("Domain.OptionGroups.OptionGroup", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("company_id");
+
+                    b.Property<int>("MaxSelections")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_selections");
+
+                    b.Property<int>("MinSelections")
+                        .HasColumnType("integer")
+                        .HasColumnName("min_selections");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_option_groups");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_option_groups_company_id");
+
+                    b.ToTable("option_groups", "public");
+                });
+
             modelBuilder.Entity("Domain.Orders.Order", b =>
                 {
                     b.Property<Guid>("Id")
@@ -388,6 +458,37 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("product_ingredients", "public");
                 });
 
+            modelBuilder.Entity("Domain.Products.ProductOptionGroup", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("OptionGroupId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("option_group_id");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_product_option_groups");
+
+                    b.HasIndex("OptionGroupId")
+                        .HasDatabaseName("ix_product_option_groups_option_group_id");
+
+                    b.HasIndex("ProductId", "OptionGroupId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_product_option_groups_product_id_option_group_id");
+
+                    b.ToTable("product_option_groups", "public");
+                });
+
             modelBuilder.Entity("Domain.Tabs.Tab", b =>
                 {
                     b.Property<Guid>("Id")
@@ -524,9 +625,37 @@ namespace Infrastructure.Database.Migrations
                                 .HasConstraintName("fk_cart_items_cart_items_cart_item_id");
                         });
 
+                    b.OwnsMany("Domain.Carts.CartItemOption", "Options", b1 =>
+                        {
+                            b1.Property<Guid>("CartItemId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            b1.Property<Guid>("OptionId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("Quantity")
+                                .HasColumnType("integer");
+
+                            b1.HasKey("CartItemId", "__synthesizedOrdinal");
+
+                            b1.ToTable("cart_items", "public");
+
+                            b1.ToJson("options");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CartItemId")
+                                .HasConstraintName("fk_cart_items_cart_items_cart_item_id");
+                        });
+
                     b.Navigation("Customer");
 
                     b.Navigation("Ingredients");
+
+                    b.Navigation("Options");
 
                     b.Navigation("Product");
                 });
@@ -575,6 +704,30 @@ namespace Infrastructure.Database.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_ingredients_companies_company_id");
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Domain.OptionGroups.Option", b =>
+                {
+                    b.HasOne("Domain.OptionGroups.OptionGroup", "OptionGroup")
+                        .WithMany("Options")
+                        .HasForeignKey("OptionGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_options_option_groups_option_group_id");
+
+                    b.Navigation("OptionGroup");
+                });
+
+            modelBuilder.Entity("Domain.OptionGroups.OptionGroup", b =>
+                {
+                    b.HasOne("Domain.Companies.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_option_groups_companies_company_id");
 
                     b.Navigation("Company");
                 });
@@ -636,7 +789,46 @@ namespace Infrastructure.Database.Migrations
                                 .HasConstraintName("fk_order_items_order_items_order_item_id");
                         });
 
+                    b.OwnsMany("Domain.Orders.OrderItemOption", "Options", b1 =>
+                        {
+                            b1.Property<Guid>("OrderItemId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("GroupName")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.Property<Guid>("OptionId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<string>("OptionName")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.Property<int>("Quantity")
+                                .HasColumnType("integer");
+
+                            b1.Property<decimal>("UnitPrice")
+                                .HasColumnType("numeric");
+
+                            b1.HasKey("OrderItemId", "__synthesizedOrdinal");
+
+                            b1.ToTable("order_items", "public");
+
+                            b1.ToJson("options");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OrderItemId")
+                                .HasConstraintName("fk_order_items_order_items_order_item_id");
+                        });
+
                     b.Navigation("Ingredients");
+
+                    b.Navigation("Options");
 
                     b.Navigation("Order");
 
@@ -684,6 +876,27 @@ namespace Infrastructure.Database.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Domain.Products.ProductOptionGroup", b =>
+                {
+                    b.HasOne("Domain.OptionGroups.OptionGroup", "OptionGroup")
+                        .WithMany()
+                        .HasForeignKey("OptionGroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_option_groups_option_groups_option_group_id");
+
+                    b.HasOne("Domain.Products.Product", "Product")
+                        .WithMany("OptionGroups")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_option_groups_products_product_id");
+
+                    b.Navigation("OptionGroup");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Domain.Tabs.Tab", b =>
                 {
                     b.HasOne("Domain.Companies.Company", "Company")
@@ -705,6 +918,11 @@ namespace Infrastructure.Database.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("Domain.OptionGroups.OptionGroup", b =>
+                {
+                    b.Navigation("Options");
+                });
+
             modelBuilder.Entity("Domain.Orders.Order", b =>
                 {
                     b.Navigation("Items");
@@ -713,6 +931,8 @@ namespace Infrastructure.Database.Migrations
             modelBuilder.Entity("Domain.Products.Product", b =>
                 {
                     b.Navigation("Ingredients");
+
+                    b.Navigation("OptionGroups");
                 });
 
             modelBuilder.Entity("Domain.Tabs.Tab", b =>

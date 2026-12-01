@@ -12,6 +12,9 @@ export const paths = {
   ingredientes: () => "/ingredientes",
   ingredientesForm: (ingredientId?: string) =>
     ingredientId ? `/ingredientes/${ingredientId}` : "/ingredientes/novo",
+  adicionais: () => "/adicionais",
+  adicionaisForm: (optionGroupId?: string) =>
+    optionGroupId ? `/adicionais/${optionGroupId}` : "/adicionais/novo",
   produtos: () => "/produtos",
   produtosOrdenar: () => "/produtos/ordenar",
   produtosForm: (productId?: string) =>

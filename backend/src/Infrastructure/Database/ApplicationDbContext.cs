@@ -4,6 +4,7 @@ using Domain.Common.Entities;
 using Domain.Companies;
 using Domain.Customers;
 using Domain.Ingredients;
+using Domain.OptionGroups;
 using Domain.Orders;
 using Domain.Picturies;
 using Domain.Products;
@@ -28,6 +29,12 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<ProductIngredient> ProductIngredients { get; set; }
 
     public DbSet<Ingredient> Ingredients { get; set; }
+
+    public DbSet<OptionGroup> OptionGroups { get; set; }
+
+    public DbSet<Option> Options { get; set; }
+
+    public DbSet<ProductOptionGroup> ProductOptionGroups { get; set; }
 
     public DbSet<Picture> Pictures { get; set; }
 

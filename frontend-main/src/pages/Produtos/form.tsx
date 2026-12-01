@@ -16,6 +16,7 @@ import { useGoTo } from "@hooks/useGoTo";
 import { paths } from "@libs/paths";
 
 import IngredientsField from "./components/IngredientsField";
+import OptionGroupsField from "./components/OptionGroupsField";
 import { useCreateProduct } from "./mutations/useCreateProduct";
 import { useUpdateProduct } from "./mutations/useUpdateProduct";
 import { useUploadProductImage } from "./mutations/useUploadProductImage";
@@ -31,6 +32,14 @@ const schema = z.object({
       id: z.string(),
       name: z.string(),
       quantity: z.number().int().min(1).max(99),
+    }),
+  ),
+  optionGroups: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      minSelections: z.number(),
+      maxSelections: z.number(),
     }),
   ),
 });
@@ -60,6 +69,7 @@ export default function ProdutosForm() {
           categoryId: data.categoryId,
           description: data.description,
           ingredients: data.ingredients,
+          optionGroups: data.optionGroups,
         }
       : undefined,
     defaultValues: {
@@ -67,19 +77,21 @@ export default function ProdutosForm() {
       categoryId: null,
       description: "",
       ingredients: [],
+      optionGroups: [],
     },
   });
 
-  async function onSubmit(d: DataType) {
+  async function onSubmit({ optionGroups, ...d }: DataType) {
     const ingredients = d.ingredients.map((ingredient) => ({
       ingredientId: ingredient.id,
       quantity: ingredient.quantity,
     }));
+    const optionGroupIds = optionGroups.map((optionGroup) => optionGroup.id);
 
     if (productId) {
-      await updateAsync({ productId, ...d, ingredients });
+      await updateAsync({ productId, ...d, ingredients, optionGroupIds });
     } else {
-      await createAsync({ ...d, ingredients });
+      await createAsync({ ...d, ingredients, optionGroupIds });
     }
     goToProdutos();
   }
@@ -125,6 +137,7 @@ export default function ProdutosForm() {
                   slotProps={{ htmlInput: { maxLength: 500 } }}
                 />
                 <IngredientsField name="ingredients" />
+                <OptionGroupsField name="optionGroups" />
                 <Stack direction="row" gap={1} justifyContent="end">
                   <Button
                     component={Link}

@@ -18,5 +18,10 @@ public class AddCartItemValidator : AbstractValidator<AddCartItemRequest>
             ingredient.RuleFor(x => x.IngredientId).NotEqual(Guid.Empty);
             ingredient.RuleFor(x => x.Quantity).GreaterThanOrEqualTo(0);
         });
+        RuleForEach(x => x.Options).ChildRules(option =>
+        {
+            option.RuleFor(x => x.OptionId).NotEqual(Guid.Empty);
+            option.RuleFor(x => x.Quantity).GreaterThanOrEqualTo(1);
+        });
     }
 }

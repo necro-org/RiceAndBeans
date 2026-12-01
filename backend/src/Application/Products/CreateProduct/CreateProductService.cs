@@ -10,7 +10,8 @@ namespace Application.Products.CreateProduct;
 public class CreateProductService(
     IUserAuthenticated userAuthenticated,
     IProductRepository productRepository,
-    IIngredientRepository ingredientRepository) : IServiceHandler<CreateProductRequest, ErrorOr<Success>>
+    IIngredientRepository ingredientRepository,
+    IOptionGroupRepository optionGroupRepository) : IServiceHandler<CreateProductRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(CreateProductRequest request)
     {
@@ -21,6 +22,10 @@ public class CreateProductService(
         var foundIngredientsCount = await ingredientRepository.CountByIdsAndCompanyId(ingredientIds, companyId);
 
         if (foundIngredientsCount != ingredientIds.Count) return Errors.Ingredient.IngredientNotFound;
+
+        var foundOptionGroupsCount = await optionGroupRepository.CountByIdsAndCompanyId(request.OptionGroupIds, companyId);
+
+        if (foundOptionGroupsCount != request.OptionGroupIds.Count) return Errors.OptionGroup.OptionGroupNotFound;
 
         var lastPosition = await productRepository.GetLastPositionByCompanyIdUntracked(companyId);
 
@@ -35,6 +40,7 @@ public class CreateProductService(
             request.Price);
 
         product.ReplaceIngredients(request.Ingredients.Select(x => (x.IngredientId, x.Quantity)).ToList());
+        product.ReplaceOptionGroups(request.OptionGroupIds);
 
         await productRepository.Add(product);
 

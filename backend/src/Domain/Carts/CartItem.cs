@@ -11,6 +11,7 @@ public class CartItem : Entity
     public int Quantity { get; private set; }
     public string? Note { get; private set; }
     public List<CartItemIngredient> Ingredients { get; private set; } = [];
+    public List<CartItemOption> Options { get; private set; } = [];
     public DateTime CreatedAt { get; private set; }
     public Customer? Customer { get; private set; }
     public Product? Product { get; private set; }
@@ -25,6 +26,7 @@ public class CartItem : Entity
         int quantity,
         string? note,
         IEnumerable<CartItemIngredient> ingredients,
+        IEnumerable<CartItemOption> options,
         DateTime createdAt)
     {
         CustomerId = customerId;
@@ -32,15 +34,50 @@ public class CartItem : Entity
         Quantity = quantity;
         Note = note;
         Ingredients = ingredients.ToList();
+        Options = options.ToList();
         CreatedAt = createdAt;
     }
 
-    public bool HasSameIngredients(IEnumerable<CartItemIngredient> ingredients)
+    public bool HasSameCustomization(IEnumerable<CartItemIngredient> ingredients, IEnumerable<CartItemOption> options)
     {
-        return Ingredients
+        var hasSameIngredients = Ingredients
             .Select(x => (x.IngredientId, x.Quantity))
             .ToHashSet()
             .SetEquals(ingredients.Select(x => (x.IngredientId, x.Quantity)));
+
+        var hasSameOptions = Options
+            .Select(x => (x.OptionId, x.Quantity))
+            .ToHashSet()
+            .SetEquals(options.Select(x => (x.OptionId, x.Quantity)));
+
+        return hasSameIngredients && hasSameOptions;
+    }
+
+    public bool HasValidOptions()
+    {
+        return Product!.AcceptsOptions(Options.Select(x => (x.OptionId, x.Quantity)).ToList());
+    }
+
+    public List<SelectedOption> GetSelectedOptions()
+    {
+        return Product!.OptionGroups
+            .OrderBy(x => x.Position)
+            .SelectMany(productOptionGroup => productOptionGroup.OptionGroup!.Options
+                .OrderBy(x => x.Position)
+                .Select(option => new
+                {
+                    option,
+                    groupName = productOptionGroup.OptionGroup.Name,
+                    chosen = Options.FirstOrDefault(x => x.OptionId == option.Id)
+                }))
+            .Where(x => x.chosen is not null)
+            .Select(x => new SelectedOption(x.option.Id, x.groupName, x.option.Name, x.option.Price, x.chosen!.Quantity))
+            .ToList();
+    }
+
+    public decimal GetUnitPrice()
+    {
+        return Product!.Price + GetSelectedOptions().Sum(x => x.UnitPrice * x.Quantity);
     }
 
     public List<ReducedIngredient> GetReducedIngredients()

@@ -7,4 +7,5 @@ export interface UpdateProductRequest {
   description?: string | null;
   price: number;
   ingredients: ProductIngredientRequest[];
+  optionGroupIds: string[];
 }

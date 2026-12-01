@@ -40,6 +40,9 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
             .Include(x => x.Category)
             .Include(x => x.Ingredients.OrderBy(i => i.Position))
             .ThenInclude(x => x.Ingredient)
+            .Include(x => x.OptionGroups.OrderBy(g => g.Position))
+            .ThenInclude(x => x.OptionGroup)
+            .ThenInclude(x => x!.Options.OrderBy(o => o.Position))
             .AsSplitQuery()
             .ToListAsync();
     }
@@ -59,21 +62,34 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
         return await context.Products.AsNoTracking().FirstOrDefaultAsync(x => x.Id == productId);
     }
 
-    public async Task<Product?> GetWithIngredientsById(Guid productId)
+    public async Task<Product?> GetWithDetailsById(Guid productId)
     {
         return await context.Products
             .Include(x => x.Ingredients)
+            .Include(x => x.OptionGroups)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(x => x.Id == productId);
     }
 
-    public async Task<Product?> GetWithIngredientsByIdUntracked(Guid productId)
+    public async Task<Product?> GetWithDetailsByIdUntracked(Guid productId)
     {
         return await context.Products
             .AsNoTracking()
             .Include(x => x.Category)
             .Include(x => x.Ingredients.OrderBy(i => i.Position))
             .ThenInclude(x => x.Ingredient)
+            .Include(x => x.OptionGroups.OrderBy(g => g.Position))
+            .ThenInclude(x => x.OptionGroup)
+            .ThenInclude(x => x!.Options.OrderBy(o => o.Position))
+            .AsSplitQuery()
             .FirstOrDefaultAsync(x => x.Id == productId);
+    }
+
+    public async Task<bool> ExistsByOptionGroupId(Guid optionGroupId)
+    {
+        return await context.ProductOptionGroups
+            .AsNoTracking()
+            .AnyAsync(x => x.OptionGroupId == optionGroupId);
     }
 
     public async Task<bool> ExistsByCategoryId(Guid categoryId)

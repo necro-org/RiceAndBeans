@@ -7,11 +7,12 @@ namespace Application.Products.UpdateProduct;
 
 public class UpdateProductService(
     IProductRepository productRepository,
-    IIngredientRepository ingredientRepository) : IServiceHandler<UpdateProductRequest, ErrorOr<Success>>
+    IIngredientRepository ingredientRepository,
+    IOptionGroupRepository optionGroupRepository) : IServiceHandler<UpdateProductRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(UpdateProductRequest request)
     {
-        var product = await productRepository.GetWithIngredientsById(request.ProductId);
+        var product = await productRepository.GetWithDetailsById(request.ProductId);
 
         if (product is null) return Errors.Product.ProductNotFound;
 
@@ -21,8 +22,13 @@ public class UpdateProductService(
 
         if (foundIngredientsCount != ingredientIds.Count) return Errors.Ingredient.IngredientNotFound;
 
+        var foundOptionGroupsCount = await optionGroupRepository.CountByIdsAndCompanyId(request.OptionGroupIds, product.CompanyId);
+
+        if (foundOptionGroupsCount != request.OptionGroupIds.Count) return Errors.OptionGroup.OptionGroupNotFound;
+
         product.UpdateFormFields(request.CategoryId, request.Name, request.Description, request.Price);
         product.ReplaceIngredients(request.Ingredients.Select(x => (x.IngredientId, x.Quantity)).ToList());
+        product.ReplaceOptionGroups(request.OptionGroupIds);
 
         return Result.Success;
     }

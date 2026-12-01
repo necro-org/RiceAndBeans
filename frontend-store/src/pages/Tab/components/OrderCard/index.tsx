@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { formatToCurrency } from "@utils/currency";
 import { formatToTime } from "@utils/date";
 import { formatIngredientChanges } from "@utils/ingredients";
+import { formatSelectedOptions } from "@utils/options";
 
 import type { OrderResponse } from "@pages/Tab/api/types/OrderResponse";
 
@@ -61,6 +62,14 @@ export default function OrderCard({
                 >
                   {item.productName}
                 </span>
+                {formatSelectedOptions(item.options).map((line) => (
+                  <span
+                    key={line}
+                    className="text-text-secondary text-xs font-medium"
+                  >
+                    {line}
+                  </span>
+                ))}
                 {formatIngredientChanges(item.ingredients).map((line) => (
                   <span
                     key={line}

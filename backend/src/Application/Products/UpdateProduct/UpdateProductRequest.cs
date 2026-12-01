@@ -8,4 +8,5 @@ public record UpdateProductRequest(
     string Name,
     string? Description,
     decimal Price,
-    List<ProductIngredientRequest> Ingredients);
+    List<ProductIngredientRequest> Ingredients,
+    List<Guid> OptionGroupIds);

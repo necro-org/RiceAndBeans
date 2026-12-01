@@ -3,6 +3,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import {
   formatCurrency,
   formatIngredientChanges,
+  formatSelectedOptions,
   formatTime,
 } from "@utils/index";
 import type { OrderResponse } from "@pages/Comandas/api/types/OrderResponse";
@@ -67,6 +68,17 @@ export default function TabOrder({ order, position }: TabOrderProps) {
                 {formatCurrency(item.subtotal)}
               </Typography>
             </Stack>
+            {formatSelectedOptions(item.options).map((line) => (
+              <Typography
+                key={line}
+                variant="caption"
+                color="text.secondary"
+                component="p"
+                sx={{ ml: "34px" }}
+              >
+                {line}
+              </Typography>
+            ))}
             {formatIngredientChanges(item.ingredients).map((line) => (
               <Typography
                 key={line}

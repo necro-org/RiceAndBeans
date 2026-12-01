@@ -20,6 +20,7 @@ import {
   formatCurrency,
   formatElapsed,
   formatIngredientChanges,
+  formatSelectedOptions,
   formatTime,
 } from "@utils/index";
 import { useChangeOrderStatus } from "@pages/Pedidos/mutations/useChangeOrderStatus";
@@ -113,6 +114,18 @@ export default function OrderCard({ order, now }: OrderCardProps) {
                   {item.productName}
                 </Typography>
               </Stack>
+              {formatSelectedOptions(item.options).map((line) => (
+                <Typography
+                  key={line}
+                  variant="caption"
+                  component="p"
+                  fontWeight={600}
+                  color="text.primary"
+                  sx={{ ml: "36px", mt: 0.25 }}
+                >
+                  {line}
+                </Typography>
+              ))}
               {formatIngredientChanges(item.ingredients).map((line) => (
                 <Typography
                   key={line}

@@ -108,3 +108,28 @@ export function formatIngredientChanges(ingredients: IngredientChange[]) {
     ...(reduced.length > 0 ? [`MENOS: ${reduced.join(", ")}`] : []),
   ];
 }
+
+interface SelectedOption {
+  groupName: string;
+  optionName: string;
+  quantity: number;
+}
+
+export function formatSelectedOptions(options: SelectedOption[]) {
+  const groups = new Map<string, string[]>();
+
+  for (const option of options) {
+    const label =
+      option.quantity > 1
+        ? `${option.quantity}x ${option.optionName}`
+        : option.optionName;
+    groups.set(option.groupName, [
+      ...(groups.get(option.groupName) ?? []),
+      label,
+    ]);
+  }
+
+  return [...groups].map(
+    ([groupName, labels]) => `${groupName}: ${labels.join(", ")}`,
+  );
+}

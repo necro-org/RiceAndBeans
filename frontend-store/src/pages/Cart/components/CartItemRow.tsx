@@ -3,6 +3,7 @@ import { ImageOff } from "lucide-react";
 import QuantityStepper from "@components/QuantityStepper";
 import { formatToCurrency } from "@utils/currency";
 import { formatIngredientChanges } from "@utils/ingredients";
+import { formatSelectedOptions } from "@utils/options";
 
 import type { CartItemResponse } from "../api/types/CartItemResponse";
 
@@ -46,6 +47,14 @@ export default function CartItemRow({
             Indisponível no momento
           </span>
         )}
+        {formatSelectedOptions(item.options).map((line) => (
+          <p
+            key={line}
+            className="text-text-secondary line-clamp-2 text-xs font-medium"
+          >
+            {line}
+          </p>
+        ))}
         {formatIngredientChanges(item.ingredients).map((line) => (
           <p
             key={line}

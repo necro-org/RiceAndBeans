@@ -10,6 +10,7 @@ import { useAddCartItem } from "@pages/Cart/mutations/useAddCartItem";
 import type { GetStoreProductResponse } from "@pages/Store/api/types/GetStoreProductResponse";
 
 import IngredientsCustomizer from "./components/IngredientsCustomizer";
+import OptionGroupSection from "./components/OptionGroupSection";
 
 interface AddToCartFormProps {
   product: GetStoreProductResponse;
@@ -29,8 +30,32 @@ export default function AddToCartForm({
   const [ingredientQuantities, setIngredientQuantities] = useState<
     Record<string, number>
   >({});
+  const [optionQuantities, setOptionQuantities] = useState<
+    Record<string, number>
+  >({});
 
   const { mutateAsync, isPending } = useAddCartItem();
+
+  const optionsPrice = product.optionGroups
+    .flatMap((optionGroup) => optionGroup.options)
+    .reduce(
+      (sum, option) => sum + option.price * (optionQuantities[option.id] ?? 0),
+      0,
+    );
+  const unitPrice = product.price + optionsPrice;
+
+  const pendingRequiredGroups = product.optionGroups.filter(
+    (optionGroup) =>
+      optionGroup.options.reduce(
+        (sum, option) => sum + (optionQuantities[option.id] ?? 0),
+        0,
+      ) < optionGroup.minSelections,
+  );
+  const canSubmit = !isPending && pendingRequiredGroups.length === 0;
+
+  function changeOptionQuantities(updates: Record<string, number>) {
+    setOptionQuantities((current) => ({ ...current, ...updates }));
+  }
 
   function changeIngredientQuantity(ingredientId: string, value: number) {
     setIngredientQuantities((current) => ({
@@ -53,12 +78,20 @@ export default function AddToCartForm({
         quantity: ingredientQuantities[ingredient.id],
       }));
 
+    const options = Object.entries(optionQuantities)
+      .filter(([, optionQuantity]) => optionQuantity > 0)
+      .map(([optionId, optionQuantity]) => ({
+        optionId,
+        quantity: optionQuantity,
+      }));
+
     await mutateAsync({
       customerId,
       productId: product.id,
       quantity,
       note: note.trim() || null,
       ingredients,
+      options,
     });
     onAdded();
   }
@@ -92,6 +125,16 @@ export default function AddToCartForm({
           </div>
         </div>
 
+        {product.optionGroups.map((optionGroup) => (
+          <OptionGroupSection
+            key={optionGroup.id}
+            optionGroup={optionGroup}
+            quantities={optionQuantities}
+            disabled={isPending}
+            onChange={changeOptionQuantities}
+          />
+        ))}
+
         {product.ingredients.length > 0 && (
           <IngredientsCustomizer
             ingredients={product.ingredients}
@@ -119,7 +162,7 @@ export default function AddToCartForm({
         </label>
       </div>
 
-      <footer className="border-divider flex items-center gap-3 border-t p-4">
+      <footer className="border-divider bg-paper sticky bottom-0 z-10 flex items-center gap-3 border-t p-4 shadow-[0_-8px_24px_rgba(74,44,29,0.08)]">
         <QuantityStepper
           value={quantity}
           disabled={isPending}
@@ -127,12 +170,23 @@ export default function AddToCartForm({
         />
         <button
           type="submit"
-          disabled={isPending}
+          disabled={!canSubmit}
+          title={
+            pendingRequiredGroups.length > 0
+              ? `Escolha: ${pendingRequiredGroups.map((x) => x.name).join(", ")}`
+              : undefined
+          }
           className={`${primaryButtonClassName} flex flex-1 items-center justify-between px-5 text-sm`}
         >
-          <span>{isPending ? "Adicionando..." : "Adicionar"}</span>
+          <span>
+            {isPending
+              ? "Adicionando..."
+              : pendingRequiredGroups.length > 0
+                ? "Faça as escolhas"
+                : "Adicionar"}
+          </span>
           <span className="tabular-nums">
-            R$ {formatToCurrency(product.price * quantity)}
+            R$ {formatToCurrency(unitPrice * quantity)}
           </span>
         </button>
       </footer>

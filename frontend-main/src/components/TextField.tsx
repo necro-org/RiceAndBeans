@@ -34,7 +34,7 @@ export default function TextField({ name, type, ...rest }: TextFieldProps) {
                 : e.target.value;
             field.onChange(v);
           }}
-          value={field.value || ""}
+          value={field.value ?? ""}
           name={name}
           type={type}
         />

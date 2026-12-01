@@ -1,3 +1,4 @@
+import type { StoreOptionGroupResponse } from "./StoreOptionGroupResponse";
 import type { StoreProductIngredientResponse } from "./StoreProductIngredientResponse";
 
 export interface GetStoreProductResponse {
@@ -8,4 +9,5 @@ export interface GetStoreProductResponse {
   price: number;
   categoryName: string;
   ingredients: StoreProductIngredientResponse[];
+  optionGroups: StoreOptionGroupResponse[];
 }

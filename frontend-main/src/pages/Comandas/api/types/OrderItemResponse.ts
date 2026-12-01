@@ -1,3 +1,4 @@
+import type { OrderItemOptionResponse } from "./OrderItemOptionResponse";
 import type { OrderItemIngredientResponse } from "./OrderItemIngredientResponse";
 
 export interface OrderItemResponse {
@@ -7,5 +8,6 @@ export interface OrderItemResponse {
   quantity: number;
   note?: string | null;
   ingredients: OrderItemIngredientResponse[];
+  options: OrderItemOptionResponse[];
   subtotal: number;
 }

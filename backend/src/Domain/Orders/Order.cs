@@ -30,12 +30,22 @@ public class Order : Entity
 
     public bool IsActive => Status is OrderStatus.Pending or OrderStatus.InPreparation;
 
-    public void AddItem(Product product, int quantity, string? note, IEnumerable<ReducedIngredient> reducedIngredients)
+    public void AddItem(
+        Product product,
+        int quantity,
+        string? note,
+        IEnumerable<ReducedIngredient> reducedIngredients,
+        IReadOnlyCollection<SelectedOption> selectedOptions)
     {
         var ingredients = reducedIngredients
             .Select(x => new OrderItemIngredient(x.Name, x.DefaultQuantity, x.Quantity));
 
-        Items.Add(new OrderItem(Id, product.Id, product.Name, product.Price, quantity, note, ingredients));
+        var options = selectedOptions
+            .Select(x => new OrderItemOption(x.OptionId, x.GroupName, x.OptionName, x.UnitPrice, x.Quantity));
+
+        var unitPrice = product.Price + selectedOptions.Sum(x => x.UnitPrice * x.Quantity);
+
+        Items.Add(new OrderItem(Id, product.Id, product.Name, unitPrice, quantity, note, ingredients, options));
     }
 
     public ErrorOr<Success> ChangeStatus(OrderStatus newStatus)

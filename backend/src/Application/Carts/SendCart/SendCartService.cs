@@ -35,6 +35,15 @@ public class SendCartService(
 
         if (unavailableProductNames.Count > 0) return Errors.Cart.UnavailableProducts(unavailableProductNames);
 
+        var productNamesWithInvalidOptions = cartItems
+            .Where(x => !x.HasValidOptions())
+            .Select(x => x.Product!.Name)
+            .Distinct()
+            .ToList();
+
+        if (productNamesWithInvalidOptions.Count > 0)
+            return Errors.Cart.ProductsWithInvalidOptions(productNamesWithInvalidOptions);
+
         var now = dateTimeProvider.UtcNow;
 
         var tab = await tabRepository.GetOpenByCustomerIdUntracked(customer.Id);
@@ -52,7 +61,12 @@ public class SendCartService(
 
         foreach (var cartItem in cartItems)
         {
-            order.AddItem(cartItem.Product!, cartItem.Quantity, cartItem.Note, cartItem.GetReducedIngredients());
+            order.AddItem(
+                cartItem.Product!,
+                cartItem.Quantity,
+                cartItem.Note,
+                cartItem.GetReducedIngredients(),
+                cartItem.GetSelectedOptions());
         }
 
         await orderRepository.Add(order);

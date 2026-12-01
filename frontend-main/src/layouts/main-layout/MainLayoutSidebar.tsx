@@ -13,6 +13,7 @@ import Tooltip from "@mui/material/Tooltip";
 import SpaceDashboardRoundedIcon from "@mui/icons-material/SpaceDashboardRounded";
 import CategoryRoundedIcon from "@mui/icons-material/CategoryRounded";
 import EggAltRoundedIcon from "@mui/icons-material/EggAltRounded";
+import PlaylistAddRoundedIcon from "@mui/icons-material/PlaylistAddRounded";
 import RestaurantMenuRoundedIcon from "@mui/icons-material/RestaurantMenuRounded";
 import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
@@ -83,6 +84,11 @@ const NAVIGATION = [
         title: "Ingredientes",
         href: paths.ingredientes(),
         icon: <EggAltRoundedIcon />,
+      },
+      {
+        title: "Adicionais",
+        href: paths.adicionais(),
+        icon: <PlaylistAddRoundedIcon />,
       },
       {
         title: "Produtos",

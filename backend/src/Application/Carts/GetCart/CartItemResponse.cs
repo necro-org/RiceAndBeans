@@ -11,21 +11,25 @@ public record CartItemResponse(
     int Quantity,
     string? Note,
     IEnumerable<CartItemIngredientResponse> Ingredients,
+    IEnumerable<CartItemOptionResponse> Options,
     bool IsAvailable,
     decimal Subtotal)
 {
     public static CartItemResponse From(CartItem cartItem, string? urlImage, bool isAvailable)
     {
+        var unitPrice = cartItem.GetUnitPrice();
+
         return new CartItemResponse(
             cartItem.Id,
             cartItem.ProductId,
             cartItem.Product!.Name,
-            cartItem.Product.Price,
+            unitPrice,
             urlImage,
             cartItem.Quantity,
             cartItem.Note,
             cartItem.GetReducedIngredients().Select(CartItemIngredientResponse.From),
+            cartItem.GetSelectedOptions().Select(CartItemOptionResponse.From),
             isAvailable,
-            cartItem.Product.Price * cartItem.Quantity);
+            unitPrice * cartItem.Quantity);
     }
 }

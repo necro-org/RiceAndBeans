@@ -16,6 +16,7 @@ public class Product : Entity, IPositionable
     public Company? Company { get; private set; }
     public Category? Category { get; private set; }
     public List<ProductIngredient> Ingredients { get; private set; } = [];
+    public List<ProductOptionGroup> OptionGroups { get; private set; } = [];
 
     protected Product()
     {
@@ -70,6 +71,48 @@ public class Product : Entity, IPositionable
     public bool IsIngredientReduced(Guid ingredientId, int quantity)
     {
         return Ingredients.Any(x => x.IngredientId == ingredientId && quantity < x.Quantity);
+    }
+
+    public void ReplaceOptionGroups(IReadOnlyList<Guid> optionGroupIds)
+    {
+        OptionGroups.RemoveAll(x => !optionGroupIds.Contains(x.OptionGroupId));
+
+        for (var index = 0; index < optionGroupIds.Count; index++)
+        {
+            var position = index + 1;
+            var existing = OptionGroups.FirstOrDefault(x => x.OptionGroupId == optionGroupIds[index]);
+
+            if (existing is not null)
+            {
+                existing.ChangePosition(position);
+            }
+            else
+            {
+                OptionGroups.Add(new ProductOptionGroup(Id, optionGroupIds[index], position));
+            }
+        }
+    }
+
+    public bool AcceptsOptions(IReadOnlyCollection<(Guid OptionId, int Quantity)> selections)
+    {
+        var options = OptionGroups.SelectMany(x => x.OptionGroup!.Options).ToList();
+
+        var areSelectionsValid = selections.All(selection =>
+        {
+            var option = options.FirstOrDefault(x => x.Id == selection.OptionId);
+            return option is not null && selection.Quantity >= 1 && selection.Quantity <= option.MaxQuantity;
+        });
+
+        if (!areSelectionsValid) return false;
+
+        if (selections.DistinctBy(x => x.OptionId).Count() != selections.Count) return false;
+
+        return OptionGroups.All(productOptionGroup =>
+        {
+            var optionGroup = productOptionGroup.OptionGroup!;
+            var selectedQuantity = optionGroup.GetSelectedQuantity(selections);
+            return selectedQuantity >= optionGroup.MinSelections && selectedQuantity <= optionGroup.MaxSelections;
+        });
     }
 
     public bool IsAvailableAt(DateTime localDateTime)

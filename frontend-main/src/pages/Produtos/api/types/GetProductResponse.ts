@@ -1,3 +1,4 @@
+import type { OptionGroupResponse } from "@pages/Adicionais/api/types/OptionGroupResponse";
 import type { ProductIngredientResponse } from "./ProductIngredientResponse";
 
 export interface GetProductResponse {
@@ -8,4 +9,5 @@ export interface GetProductResponse {
   price: number;
   categoryId?: string | null;
   ingredients: ProductIngredientResponse[];
+  optionGroups: OptionGroupResponse[];
 }
