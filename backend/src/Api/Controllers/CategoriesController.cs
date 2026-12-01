@@ -1,11 +1,11 @@
 ﻿using Api.Controllers.Common;
+using Application.Categories.ChangeCategoriesPosition;
 using Application.Categories.CreateCategory;
 using Application.Categories.ListAllCategories;
 using Application.Categories.RemoveCategory;
 using Application.Categories.UpdateCategory;
+using Application.Common.Positions;
 using Application.Common.ServiceHandler;
-using Application.Positions.ChangePosition;
-using Domain.Categories;
 using ErrorOr;
 using Microsoft.AspNetCore.Mvc;
 
@@ -59,10 +59,10 @@ public class CategoriesController : ApiController
 
     [HttpPatch("change-position")]
     public async Task<IActionResult> ChangePosition(
-        IChangePositionService<Category> changePositionService,
-        IEnumerable<ChangePositionRequest> request)
+        IServiceHandler<ChangeCategoriesPositionRequest, ErrorOr<Success>> service,
+        List<PositionRequest> request)
     {
-        var result = await changePositionService.Handler(request);
+        var result = await service.Handler(new ChangeCategoriesPositionRequest(request));
         return result.Match(
             _ => NoContent(),
             Problem

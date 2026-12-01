@@ -9,6 +9,7 @@ public interface IProductRepository
     Task<List<Product>> GetAllByCompanyIdUntracked(Guid companyId);
     Task<List<Product>> GetAllWithCategoryRequiredByCompanyIdUntracked(Guid companyId);
     Task<Product?> GetById(Guid productId);
+    Task<List<Product>> GetAllByIds(IEnumerable<Guid> productIds);
     void Remove(Product product);
     Task<Product?> GetByIdUntracked(Guid productId);
     Task<Product?> GetWithDetailsById(Guid productId);

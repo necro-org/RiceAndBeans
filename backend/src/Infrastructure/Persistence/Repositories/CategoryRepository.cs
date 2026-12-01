@@ -26,6 +26,13 @@ public class CategoryRepository(ApplicationDbContext context) : ICategoryReposit
         return await context.Categories.FirstOrDefaultAsync(x => x.Id == categoryId);
     }
 
+    public async Task<List<Category>> GetAllByIds(IEnumerable<Guid> categoryIds)
+    {
+        return await context.Categories
+            .Where(x => categoryIds.Contains(x.Id))
+            .ToListAsync();
+    }
+
     public void Remove(Category category)
     {
         context.Categories.Remove(category);

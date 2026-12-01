@@ -4,7 +4,6 @@ using Application.Common.ServiceHandler;
 using Application.Picturies.CreatePicture;
 using Application.Picturies.GetPictureUrl;
 using Application.Picturies.RemovePicture;
-using Application.Positions.ChangePosition;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -23,8 +22,6 @@ public static class DependencyInjection
             .AsImplementedInterfaces()
             .WithScopedLifetime());
         services.Decorate(typeof(IServiceHandler<,>), typeof(ServiceHandlerDecorator<,>));
-        services.AddScoped(typeof(ChangePositionService<>));
-        services.AddScoped(typeof(IChangePositionService<>), typeof(ChangePositionServiceDecorator<>));
         services.AddScoped<ICreatePictureService, CreatePictureService>();
         services.AddScoped<IRemovePictureService, RemovePictureService>();
         services.AddScoped<IGetPictureUrlService, GetPictureUrlService>();

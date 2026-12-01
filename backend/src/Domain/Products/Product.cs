@@ -1,11 +1,10 @@
 ﻿using Domain.Categories;
 using Domain.Common.Entities;
-using Domain.Common.Positions;
 using Domain.Companies;
 
 namespace Domain.Products;
 
-public class Product : Entity, IPositionable
+public class Product : Entity
 {
     public Guid CompanyId { get; private set; }
     public Guid? CategoryId { get; private set; }

@@ -1,6 +1,7 @@
 ﻿using Api.Controllers.Common;
+using Application.Common.Positions;
 using Application.Common.ServiceHandler;
-using Application.Positions.ChangePosition;
+using Application.Products.ChangeProductsPosition;
 using Application.Products.CreateProduct;
 using Application.Products.GetProduct;
 using Application.Products.ListAllProducts;
@@ -61,10 +62,10 @@ public class ProductsController : ApiController
 
     [HttpPatch("change-position")]
     public async Task<IActionResult> ChangePosition(
-        IChangePositionService<Product> changePositionService,
-        IEnumerable<ChangePositionRequest> request)
+        IServiceHandler<ChangeProductsPositionRequest, ErrorOr<Success>> service,
+        List<PositionRequest> request)
     {
-        var result = await changePositionService.Handler(request);
+        var result = await service.Handler(new ChangeProductsPositionRequest(request));
         return result.Match(
             _ => NoContent(),
             Problem

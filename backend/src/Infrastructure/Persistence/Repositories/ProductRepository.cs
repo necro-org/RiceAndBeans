@@ -52,6 +52,13 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
         return await context.Products.FirstOrDefaultAsync(x => x.Id == productId);
     }
 
+    public async Task<List<Product>> GetAllByIds(IEnumerable<Guid> productIds)
+    {
+        return await context.Products
+            .Where(x => productIds.Contains(x.Id))
+            .ToListAsync();
+    }
+
     public void Remove(Product product)
     {
         context.Products.Remove(product);
