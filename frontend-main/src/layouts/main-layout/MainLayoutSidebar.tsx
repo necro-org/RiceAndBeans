@@ -21,6 +21,7 @@ import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
 import ReceiptRoundedIcon from "@mui/icons-material/ReceiptRounded";
 import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
 import QrCode2RoundedIcon from "@mui/icons-material/QrCode2Rounded";
+import TableRestaurantRoundedIcon from "@mui/icons-material/TableRestaurantRounded";
 import KeyboardDoubleArrowLeftRoundedIcon from "@mui/icons-material/KeyboardDoubleArrowLeftRounded";
 import KeyboardDoubleArrowRightRoundedIcon from "@mui/icons-material/KeyboardDoubleArrowRightRounded";
 
@@ -101,6 +102,11 @@ const NAVIGATION = [
     section: "Configurações",
     items: [
       { title: "Loja", href: paths.loja(), icon: <StorefrontRoundedIcon /> },
+      {
+        title: "Mesas",
+        href: paths.mesas(),
+        icon: <TableRestaurantRoundedIcon />,
+      },
       {
         title: "QR Code",
         href: paths.qrCode(),

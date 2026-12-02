@@ -30,6 +30,9 @@ import AdicionaisForm from "@pages/Adicionais/form";
 import Pedidos from "@pages/Pedidos";
 import Comandas from "@pages/Comandas";
 import Historico from "@pages/Historico";
+import Mesas from "@pages/Mesas";
+import MesasForm from "@pages/Mesas/form";
+import MesasOrdenar from "@pages/Mesas/ordenar";
 import QrCode from "@pages/QrCode";
 
 const router = createBrowserRouter([
@@ -67,6 +70,10 @@ const router = createBrowserRouter([
       { path: paths.pedidos(), Component: Pedidos },
       { path: paths.comandas(), Component: Comandas },
       { path: paths.historico(), Component: Historico },
+      { path: paths.mesas(), Component: Mesas },
+      { path: paths.mesasForm(), Component: MesasForm },
+      { path: paths.mesasOrdenar(), Component: MesasOrdenar },
+      { path: "/mesas/:tableId", Component: MesasForm },
       { path: paths.qrCode(), Component: QrCode },
       { path: "*", element: <Navigate to={paths.painel()} replace /> },
     ],

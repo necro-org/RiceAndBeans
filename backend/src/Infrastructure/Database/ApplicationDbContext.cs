@@ -8,6 +8,7 @@ using Domain.OptionGroups;
 using Domain.Orders;
 using Domain.Picturies;
 using Domain.Products;
+using Domain.Tables;
 using Domain.Tabs;
 using Domain.Users;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +40,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<ProductOptionGroup> ProductOptionGroups { get; set; }
 
     public DbSet<Picture> Pictures { get; set; }
+
+    public DbSet<Table> Tables { get; set; }
 
     public DbSet<Customer> Customers { get; set; }
 

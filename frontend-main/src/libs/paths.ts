@@ -22,5 +22,9 @@ export const paths = {
   pedidos: () => "/pedidos",
   comandas: () => "/comandas",
   historico: () => "/historico",
+  mesas: () => "/mesas",
+  mesasOrdenar: () => "/mesas/ordenar",
+  mesasForm: (tableId?: string) =>
+    tableId ? `/mesas/${tableId}` : "/mesas/novo",
   qrCode: () => "/qrcode",
 };

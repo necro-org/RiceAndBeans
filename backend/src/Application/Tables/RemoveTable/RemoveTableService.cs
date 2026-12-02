@@ -1,0 +1,25 @@
+using Application.Common.ServiceHandler;
+using Contracts.Repositories;
+using Contracts.Services.Authentication;
+using Domain.Common.Errors;
+using ErrorOr;
+
+namespace Application.Tables.RemoveTable;
+
+public class RemoveTableService(
+    IUserAuthenticated userAuthenticated,
+    ITableRepository tableRepository) : IServiceHandler<RemoveTableRequest, ErrorOr<Success>>
+{
+    public async Task<ErrorOr<Success>> Handler(RemoveTableRequest request)
+    {
+        var companyId = userAuthenticated.GetCompanyId();
+
+        var table = await tableRepository.GetByIdAndCompanyId(request.TableId, companyId);
+
+        if (table is null) return Errors.Table.TableNotFound;
+
+        tableRepository.Remove(table);
+
+        return Result.Success;
+    }
+}

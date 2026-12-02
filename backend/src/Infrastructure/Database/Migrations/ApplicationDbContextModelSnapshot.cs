@@ -540,6 +540,36 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("product_option_groups", "public");
                 });
 
+            modelBuilder.Entity("Domain.Tables.Table", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("company_id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.HasKey("Id")
+                        .HasName("pk_tables");
+
+                    b.HasIndex("CompanyId", "Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_tables_company_id_name");
+
+                    b.ToTable("tables", "public");
+                });
+
             modelBuilder.Entity("Domain.Tabs.Tab", b =>
                 {
                     b.Property<Guid>("Id")
@@ -956,6 +986,18 @@ namespace Infrastructure.Database.Migrations
                     b.Navigation("OptionGroup");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Domain.Tables.Table", b =>
+                {
+                    b.HasOne("Domain.Companies.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_tables_companies_company_id");
+
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Domain.Tabs.Tab", b =>
