@@ -18,7 +18,6 @@ public class OptionGroupRepository(ApplicationDbContext context) : IOptionGroupR
             .AsNoTracking()
             .Where(x => x.CompanyId == companyId)
             .OrderBy(x => x.Name)
-            .Include(x => x.Options.OrderBy(o => o.Position))
             .AsSplitQuery()
             .ToListAsync();
     }
@@ -26,7 +25,6 @@ public class OptionGroupRepository(ApplicationDbContext context) : IOptionGroupR
     public async Task<OptionGroup?> GetWithOptionsByIdAndCompanyId(Guid optionGroupId, Guid companyId)
     {
         return await context.OptionGroups
-            .Include(x => x.Options)
             .FirstOrDefaultAsync(x => x.Id == optionGroupId && x.CompanyId == companyId);
     }
 

@@ -10,6 +10,7 @@ namespace Application.Carts.AddCartItem;
 
 public class AddCartItemService(
     ICustomerRepository customerRepository,
+    ICompanyRepository companyRepository,
     IProductRepository productRepository,
     ICartItemRepository cartItemRepository,
     IDateTimeProvider dateTimeProvider) : IServiceHandler<AddCartItemRequest, ErrorOr<Success>>
@@ -19,6 +20,12 @@ public class AddCartItemService(
         var customer = await customerRepository.GetByIdUntracked(request.CustomerId);
 
         if (customer is null) return Errors.Customer.CustomerNotFound;
+
+        var company = await companyRepository.GetByIdUntracked(customer.CompanyId);
+
+        if (company is null) return Errors.Company.CompanyNotFound;
+
+        if (!company.IsOpenAt(dateTimeProvider.BrasiliaNow)) return Errors.Company.StoreClosed;
 
         var product = await productRepository.GetWithDetailsByIdUntracked(request.ProductId);
 

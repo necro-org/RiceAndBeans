@@ -2,11 +2,22 @@ import { ArrowDown, Store } from "lucide-react";
 
 import { primaryButtonClassName } from "@libs/styles";
 
+import type { PaymentMethod } from "../../api/types/PaymentMethod";
+import type { StoreOpeningHourResponse } from "../../api/types/StoreOpeningHourResponse";
+
+import StoreDeliveryInfo from "./components/StoreDeliveryInfo";
+import StoreStatusBadge from "./components/StoreStatusBadge";
+
 interface StoreIntroSlideProps {
   name: string;
   description?: string | null;
   urlImage?: string | null;
   productsCount: number;
+  isOpen: boolean;
+  deliveryEnabled: boolean;
+  deliveryEstimate?: string | null;
+  acceptedPaymentMethods: PaymentMethod[];
+  openingHours: StoreOpeningHourResponse[];
   onClickStart: () => void;
 }
 
@@ -15,6 +26,11 @@ export default function StoreIntroSlide({
   description,
   urlImage,
   productsCount,
+  isOpen,
+  deliveryEnabled,
+  deliveryEstimate,
+  acceptedPaymentMethods,
+  openingHours,
   onClickStart,
 }: StoreIntroSlideProps) {
   return (
@@ -47,12 +63,23 @@ export default function StoreIntroSlide({
           )}
         </div>
 
-        {productsCount > 0 && (
-          <span className="bg-paper/80 text-text-primary ring-divider flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold ring-1">
-            <span className="bg-secondary size-2 rounded-full" />
-            {productsCount} {productsCount === 1 ? "produto" : "produtos"} no
-            cardápio
-          </span>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {deliveryEnabled && <StoreStatusBadge isOpen={isOpen} />}
+          {productsCount > 0 && (
+            <span className="bg-paper/80 text-text-primary ring-divider flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold ring-1">
+              <span className="bg-secondary size-2 rounded-full" />
+              {productsCount} {productsCount === 1 ? "produto" : "produtos"} no
+              cardápio
+            </span>
+          )}
+        </div>
+
+        {deliveryEnabled && (
+          <StoreDeliveryInfo
+            deliveryEstimate={deliveryEstimate}
+            acceptedPaymentMethods={acceptedPaymentMethods}
+            openingHours={openingHours}
+          />
         )}
       </div>
 

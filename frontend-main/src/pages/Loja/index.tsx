@@ -10,6 +10,7 @@ import PageContainer from "@components/PageContainer";
 import SectionCard from "@components/SectionCard";
 import TextField from "@components/TextField";
 
+import DeliverySettingsCard from "./components/DeliverySettingsCard";
 import { useUpdateCompany } from "./mutations/useUpdateCompany";
 import { useUploadCompanyImage } from "./mutations/useUploadCompanyImage";
 import { useCompany } from "./queries/useCompany";
@@ -48,9 +49,9 @@ export default function Loja() {
 
   return (
     <PageContainer title={pageTitle} breadcrumbs={[{ title: pageTitle }]}>
-      <FormProvider {...form}>
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12, md: 8 }}>
+      <Grid container spacing={2}>
+        <Grid size={{ xs: 12, md: 8 }}>
+          <FormProvider {...form}>
             <SectionCard
               title="Dados da loja"
               subtitle="Informações públicas exibidas no cardápio"
@@ -89,20 +90,23 @@ export default function Loja() {
                 </Stack>
               </Stack>
             </SectionCard>
-          </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <SectionCard title="Logo" subtitle="Imagem de destaque da loja">
-              <ImageUpload
-                src={data?.urlImage}
-                alt={data?.name ?? "Logo da loja"}
-                isLoading={isPendingUpload}
-                helperText="Formatos aceitos: JPG, PNG ou WEBP"
-                onChange={uploadAsync}
-              />
-            </SectionCard>
-          </Grid>
+          </FormProvider>
         </Grid>
-      </FormProvider>
+        <Grid size={{ xs: 12, md: 4 }}>
+          <SectionCard title="Logo" subtitle="Imagem de destaque da loja">
+            <ImageUpload
+              src={data?.urlImage}
+              alt={data?.name ?? "Logo da loja"}
+              isLoading={isPendingUpload}
+              helperText="Formatos aceitos: JPG, PNG ou WEBP"
+              onChange={uploadAsync}
+            />
+          </SectionCard>
+        </Grid>
+        <Grid size={{ xs: 12 }}>
+          <DeliverySettingsCard company={data} isFetching={isFetching} />
+        </Grid>
+      </Grid>
     </PageContainer>
   );
 }

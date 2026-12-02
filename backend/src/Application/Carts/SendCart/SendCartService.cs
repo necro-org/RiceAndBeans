@@ -10,6 +10,7 @@ namespace Application.Carts.SendCart;
 
 public class SendCartService(
     ICustomerRepository customerRepository,
+    ICompanyRepository companyRepository,
     ICartItemRepository cartItemRepository,
     ITabRepository tabRepository,
     IOrderRepository orderRepository,
@@ -21,11 +22,17 @@ public class SendCartService(
 
         if (customer is null) return Errors.Customer.CustomerNotFound;
 
+        var company = await companyRepository.GetByIdUntracked(customer.CompanyId);
+
+        if (company is null) return Errors.Company.CompanyNotFound;
+
+        var brasiliaNow = dateTimeProvider.BrasiliaNow;
+
+        if (!company.IsOpenAt(brasiliaNow)) return Errors.Company.StoreClosed;
+
         var cartItems = await cartItemRepository.GetAllWithProductByCustomerId(customer.Id);
 
         if (cartItems.Count == 0) return Errors.Cart.CartIsEmpty;
-
-        var brasiliaNow = dateTimeProvider.BrasiliaNow;
 
         var unavailableProductNames = cartItems
             .Where(x => !x.Product!.IsAvailableAt(brasiliaNow))

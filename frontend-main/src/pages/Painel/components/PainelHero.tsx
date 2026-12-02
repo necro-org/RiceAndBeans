@@ -10,6 +10,7 @@ import { notifySuccess } from "@libs/notification";
 import { paths } from "@libs/paths";
 
 import type { CompanyResponse } from "@pages/Loja/api/types/CompanyResponse";
+import OnlineSalesButton from "@pages/Loja/components/OnlineSalesButton";
 
 interface PainelHeroProps {
   firstName?: string;
@@ -86,6 +87,9 @@ export default function PainelHero({ firstName, company }: PainelHeroProps) {
 
         {storeUrl ? (
           <Stack direction="row" gap={1} flexWrap="wrap" sx={{ flexShrink: 0 }}>
+            {company?.deliveryEnabled ? (
+              <OnlineSalesButton paused={company.onlineSalesPaused} />
+            ) : null}
             <Button
               variant="outlined"
               size="medium"

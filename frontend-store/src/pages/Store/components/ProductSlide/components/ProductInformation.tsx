@@ -9,6 +9,7 @@ interface ProductInformationProps {
   description: string;
   price: number;
   isOpen: boolean;
+  isStoreOpen: boolean;
   canExpand: boolean;
   onToggleOpen: () => void;
   onClickAdd: () => void;
@@ -23,6 +24,7 @@ export default function ProductInformation({
   description,
   price,
   isOpen,
+  isStoreOpen,
   canExpand,
   onToggleOpen,
   onClickAdd,
@@ -89,10 +91,17 @@ export default function ProductInformation({
         <button
           type="button"
           onClick={onClickAdd}
+          disabled={!isStoreOpen}
           className={`${primaryButtonClassName} flex shrink-0 items-center gap-1.5 px-6 text-base`}
         >
-          <Plus strokeWidth={2.75} className="size-5" />
-          Adicionar
+          {isStoreOpen ? (
+            <>
+              <Plus strokeWidth={2.75} className="size-5" />
+              Adicionar
+            </>
+          ) : (
+            "Loja fechada"
+          )}
         </button>
       </div>
     </div>

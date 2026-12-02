@@ -44,6 +44,6 @@ public class GetStoreDataService(
             productsResponse.Add(GetStoreProductResponse.From(product, productUrlImage));
         }
 
-        return GetStoreDataResponse.From(company, urlImage, productsResponse);
+        return GetStoreDataResponse.From(company, urlImage, company.IsOpenAt(brasiliaNow), productsResponse);
     }
 }

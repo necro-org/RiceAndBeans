@@ -42,7 +42,6 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
             .ThenInclude(x => x.Ingredient)
             .Include(x => x.OptionGroups.OrderBy(g => g.Position))
             .ThenInclude(x => x.OptionGroup)
-            .ThenInclude(x => x!.Options.OrderBy(o => o.Position))
             .AsSplitQuery()
             .ToListAsync();
     }
@@ -87,7 +86,6 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
             .ThenInclude(x => x.Ingredient)
             .Include(x => x.OptionGroups.OrderBy(g => g.Position))
             .ThenInclude(x => x.OptionGroup)
-            .ThenInclude(x => x!.Options.OrderBy(o => o.Position))
             .AsSplitQuery()
             .FirstOrDefaultAsync(x => x.Id == productId);
     }

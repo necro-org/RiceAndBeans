@@ -8,6 +8,6 @@ export function useStoreData(companyPath?: string) {
     queryKey: storeDataKeys.detail(companyPath ?? ""),
     queryFn: () => getStoreData(companyPath as string),
     enabled: !!companyPath,
-    staleTime: Infinity,
+    staleTime: 60_000,
   });
 }

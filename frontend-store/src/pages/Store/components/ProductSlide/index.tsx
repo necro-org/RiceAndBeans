@@ -10,6 +10,7 @@ interface ProductSlideProps {
   categoryName: string;
   price: number;
   isOpen: boolean;
+  isStoreOpen: boolean;
   onToggleOpen: () => void;
   onClickCategory: () => void;
   onClickAdd: () => void;
@@ -22,6 +23,7 @@ export default function ProductSlide({
   categoryName,
   price,
   isOpen,
+  isStoreOpen,
   onToggleOpen,
   onClickCategory,
   onClickAdd,
@@ -86,6 +88,7 @@ export default function ProductSlide({
         description={description || ""}
         price={price}
         isOpen={isOpen}
+        isStoreOpen={isStoreOpen}
         canExpand={isOverflowing}
         onToggleOpen={handleToggleOpen}
         onClickAdd={onClickAdd}

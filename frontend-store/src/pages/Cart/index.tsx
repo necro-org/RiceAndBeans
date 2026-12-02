@@ -15,6 +15,7 @@ import { useCart } from "./queries/useCart";
 import { useUpdateCartItem } from "./mutations/useUpdateCartItem";
 import { useRemoveCartItem } from "./mutations/useRemoveCartItem";
 import { useSendCart } from "./mutations/useSendCart";
+import { useStoreData } from "@pages/Store/queries/useStoreData";
 
 import CartItemRow from "./components/CartItemRow";
 
@@ -30,6 +31,9 @@ export default function Cart() {
   const updateCartItem = useUpdateCartItem();
   const removeCartItem = useRemoveCartItem();
   const sendCart = useSendCart();
+
+  const { data: store } = useStoreData(companyPath);
+  const isStoreOpen = store?.isOpen ?? true;
 
   const items = data?.items ?? [];
   const itemsCount = items.reduce((total, item) => total + item.quantity, 0);
@@ -107,14 +111,18 @@ export default function Cart() {
           </div>
           <button
             type="button"
-            disabled={isMutating || isFetching || sendCart.isPending}
+            disabled={
+              !isStoreOpen || isMutating || isFetching || sendCart.isPending
+            }
             onClick={handleSend}
             className={`${primaryButtonClassName} flex items-center justify-center gap-2 text-base`}
           >
             <Send className="size-5" />
-            {sendCart.isPending
-              ? "Enviando..."
-              : "Enviar pedido para a cozinha"}
+            {!isStoreOpen
+              ? "Loja fechada no momento"
+              : sendCart.isPending
+                ? "Enviando..."
+                : "Enviar pedido para a cozinha"}
           </button>
         </footer>
       )}

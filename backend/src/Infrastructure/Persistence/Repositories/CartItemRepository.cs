@@ -38,7 +38,6 @@ public class CartItemRepository(ApplicationDbContext context) : ICartItemReposit
             .Include(x => x.Product)
             .ThenInclude(x => x!.OptionGroups)
             .ThenInclude(x => x.OptionGroup)
-            .ThenInclude(x => x!.Options)
             .AsSplitQuery()
             .ToListAsync();
     }
@@ -57,7 +56,6 @@ public class CartItemRepository(ApplicationDbContext context) : ICartItemReposit
             .Include(x => x.Product)
             .ThenInclude(x => x!.OptionGroups)
             .ThenInclude(x => x.OptionGroup)
-            .ThenInclude(x => x!.Options)
             .AsSplitQuery()
             .ToListAsync();
     }

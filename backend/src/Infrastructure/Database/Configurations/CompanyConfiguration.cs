@@ -15,6 +15,9 @@ internal sealed class CompanyConfiguration : IEntityTypeConfiguration<Company>
         builder.Property(x => x.Name).HasMaxLength(100);
         builder.Property(x => x.Description).HasMaxLength(500);
         builder.Property(x => x.Path).HasMaxLength(150);
+        builder.Property(x => x.DeliveryEstimate).HasMaxLength(50);
+
+        builder.Navigation(x => x.OpeningHours).AutoInclude();
 
         builder.HasOne(x => x.User).WithOne(x => x.Company).HasForeignKey<Company>(x => x.UserId);
     }

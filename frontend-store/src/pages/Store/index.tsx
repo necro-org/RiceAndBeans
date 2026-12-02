@@ -127,6 +127,11 @@ export default function Store() {
                 description={data.description}
                 urlImage={data.urlImage}
                 productsCount={products.length}
+                isOpen={data.isOpen}
+                deliveryEnabled={data.deliveryEnabled}
+                deliveryEstimate={data.deliveryEstimate}
+                acceptedPaymentMethods={data.acceptedPaymentMethods}
+                openingHours={data.openingHours}
                 onClickStart={() => scrollToIndex(categoriesSlideIndex)}
               />
             )}
@@ -151,6 +156,7 @@ export default function Store() {
                   categoryName={product.categoryName}
                   price={product.price}
                   isOpen={isOpen}
+                  isStoreOpen={data?.isOpen ?? true}
                   onToggleOpen={() =>
                     setOpenedIndex(isOpen ? null : slideIndex)
                   }

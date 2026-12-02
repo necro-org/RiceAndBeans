@@ -13,5 +13,7 @@ internal sealed class OptionGroupConfiguration : IEntityTypeConfiguration<Option
         builder.Property(x => x.Name).HasMaxLength(100);
 
         builder.HasOne(x => x.Company).WithMany().HasForeignKey(x => x.CompanyId);
+
+        builder.Navigation(x => x.Options).AutoInclude();
     }
 }

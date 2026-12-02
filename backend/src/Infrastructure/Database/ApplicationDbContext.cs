@@ -22,6 +22,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
 
     public DbSet<Company> Companies { get; set; }
 
+    public DbSet<OpeningHour> OpeningHours { get; set; }
+
     public DbSet<Category> Categories { get; set; }
 
     public DbSet<Product> Products { get; set; }

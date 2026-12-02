@@ -110,6 +110,20 @@ namespace Infrastructure.Database.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.PrimitiveCollection<int[]>("AcceptedPaymentMethods")
+                        .IsRequired()
+                        .HasColumnType("integer[]")
+                        .HasColumnName("accepted_payment_methods");
+
+                    b.Property<bool>("DeliveryEnabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("delivery_enabled");
+
+                    b.Property<string>("DeliveryEstimate")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("delivery_estimate");
+
                     b.Property<string>("Description")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
@@ -120,6 +134,10 @@ namespace Infrastructure.Database.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
+
+                    b.Property<bool>("OnlineSalesPaused")
+                        .HasColumnType("boolean")
+                        .HasColumnName("online_sales_paused");
 
                     b.Property<string>("Path")
                         .IsRequired()
@@ -143,6 +161,39 @@ namespace Infrastructure.Database.Migrations
                         .HasDatabaseName("ix_companies_user_id");
 
                     b.ToTable("companies", "public");
+                });
+
+            modelBuilder.Entity("Domain.Companies.OpeningHour", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<TimeOnly>("ClosesAt")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("closes_at");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("company_id");
+
+                    b.Property<string>("DayOfWeek")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("day_of_week");
+
+                    b.Property<TimeOnly>("OpensAt")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("opens_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_opening_hours");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_opening_hours_company_id");
+
+                    b.ToTable("opening_hours", "public");
                 });
 
             modelBuilder.Entity("Domain.Customers.Customer", b =>
@@ -684,6 +735,16 @@ namespace Infrastructure.Database.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Domain.Companies.OpeningHour", b =>
+                {
+                    b.HasOne("Domain.Companies.Company", null)
+                        .WithMany("OpeningHours")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_opening_hours_companies_company_id");
+                });
+
             modelBuilder.Entity("Domain.Customers.Customer", b =>
                 {
                     b.HasOne("Domain.Companies.Company", "Company")
@@ -916,6 +977,11 @@ namespace Infrastructure.Database.Migrations
                     b.Navigation("Company");
 
                     b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("Domain.Companies.Company", b =>
+                {
+                    b.Navigation("OpeningHours");
                 });
 
             modelBuilder.Entity("Domain.OptionGroups.OptionGroup", b =>
