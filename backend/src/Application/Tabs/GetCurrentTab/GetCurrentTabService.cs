@@ -15,7 +15,7 @@ public class GetCurrentTabService(
 
         if (customer is null) return Errors.Customer.CustomerNotFound;
 
-        var tab = await tabRepository.GetOpenWithOrdersByCustomerIdUntracked(customer.Id);
+        var tab = await tabRepository.GetOpenWithOrdersByCustomerIdAndTableIdUntracked(customer.Id, request.TableId);
 
         if (tab is null) return new CurrentTabResponse(null);
 

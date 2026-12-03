@@ -13,7 +13,12 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import LockRoundedIcon from "@mui/icons-material/LockRounded";
 
 import { confirmAction } from "@libs/alert";
-import { formatCurrency, formatPhone, formatTime } from "@utils/index";
+import {
+  formatCurrency,
+  formatPhone,
+  formatTableName,
+  formatTime,
+} from "@utils/index";
 import type { OpenTabResponse } from "@pages/Comandas/api/types/OpenTabResponse";
 import type { TabSummaryResponse } from "@pages/Comandas/api/types/TabSummaryResponse";
 import { useCloseTab } from "@pages/Comandas/mutations/useCloseTab";
@@ -83,6 +88,7 @@ export default function TabDetailsDrawer({
               </Typography>
               <Typography variant="body2" color="text.secondary">
                 {[
+                  tab.tableName ? formatTableName(tab.tableName) : null,
                   tab.customerPhone ? formatPhone(tab.customerPhone) : null,
                   `aberta às ${formatTime(tab.openedAt)}`,
                 ]

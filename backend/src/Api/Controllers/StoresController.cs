@@ -15,9 +15,10 @@ public class StoresController : ApiController
     [HttpGet("get-store-data")]
     public async Task<IActionResult> GetStoreData(
         IServiceHandler<GetStoreDataRequest, ErrorOr<GetStoreDataResponse>> service,
-        string companyPath)
+        string companyPath,
+        Guid? tableId)
     {
-        var result = await service.Handler(new GetStoreDataRequest(companyPath));
+        var result = await service.Handler(new GetStoreDataRequest(companyPath, tableId));
         return result.Match(
             Ok,
             Problem

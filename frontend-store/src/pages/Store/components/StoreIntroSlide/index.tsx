@@ -7,6 +7,7 @@ import type { StoreOpeningHourResponse } from "../../api/types/StoreOpeningHourR
 
 import StoreDeliveryInfo from "./components/StoreDeliveryInfo";
 import StoreStatusBadge from "./components/StoreStatusBadge";
+import StoreTableBadge from "./components/StoreTableBadge";
 
 interface StoreIntroSlideProps {
   name: string;
@@ -18,6 +19,7 @@ interface StoreIntroSlideProps {
   deliveryEstimate?: string | null;
   acceptedPaymentMethods: PaymentMethod[];
   openingHours: StoreOpeningHourResponse[];
+  tableName?: string | null;
   onClickStart: () => void;
 }
 
@@ -31,8 +33,11 @@ export default function StoreIntroSlide({
   deliveryEstimate,
   acceptedPaymentMethods,
   openingHours,
+  tableName,
   onClickStart,
 }: StoreIntroSlideProps) {
+  const showDeliveryInfo = deliveryEnabled && !tableName;
+
   return (
     <section className="bg-brand-glow relative flex h-full w-full snap-start snap-always flex-col items-center justify-center gap-8 overflow-hidden px-8 text-center">
       <div className="flex flex-col items-center gap-5">
@@ -64,7 +69,8 @@ export default function StoreIntroSlide({
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2">
-          {deliveryEnabled && <StoreStatusBadge isOpen={isOpen} />}
+          {tableName && <StoreTableBadge tableName={tableName} />}
+          {showDeliveryInfo && <StoreStatusBadge isOpen={isOpen} />}
           {productsCount > 0 && (
             <span className="bg-paper/80 text-text-primary ring-divider flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold ring-1">
               <span className="bg-secondary size-2 rounded-full" />
@@ -74,7 +80,7 @@ export default function StoreIntroSlide({
           )}
         </div>
 
-        {deliveryEnabled && (
+        {showDeliveryInfo && (
           <StoreDeliveryInfo
             deliveryEstimate={deliveryEstimate}
             acceptedPaymentMethods={acceptedPaymentMethods}

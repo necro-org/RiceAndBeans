@@ -2,16 +2,19 @@ import { Box, Typography } from "@mui/material";
 import { QRCodeSVG } from "qrcode.react";
 
 import { brand, brandFonts } from "@libs/brand";
+import { formatTableName } from "@utils/index";
 
 interface QrCodeCardProps {
-  storeUrl: string;
+  url: string;
+  tableName: string | null;
   storeName: string;
   logoUrl?: string | null;
   scale: number;
 }
 
 export default function QrCodeCard({
-  storeUrl,
+  url,
+  tableName,
   storeName,
   logoUrl,
   scale,
@@ -24,6 +27,7 @@ export default function QrCodeCard({
     <Box
       sx={{
         height: "100%",
+        minHeight: 0,
         boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
@@ -71,17 +75,37 @@ export default function QrCodeCard({
         >
           {storeName}
         </Typography>
-        <Typography
-          sx={{
-            fontWeight: 800,
-            fontSize: pt(12),
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: brand.tomato,
-          }}
-        >
-          Cardápio digital
-        </Typography>
+        {tableName ? (
+          <Typography
+            sx={{
+              maxWidth: "100%",
+              px: mm(8),
+              py: mm(2),
+              borderRadius: mm(20),
+              backgroundColor: brand.tomato,
+              color: brand.paper,
+              fontFamily: brandFonts.display,
+              fontWeight: 800,
+              fontSize: pt(24),
+              lineHeight: 1.15,
+              wordBreak: "break-word",
+            }}
+          >
+            {formatTableName(tableName)}
+          </Typography>
+        ) : (
+          <Typography
+            sx={{
+              fontWeight: 800,
+              fontSize: pt(12),
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: brand.tomato,
+            }}
+          >
+            Cardápio digital
+          </Typography>
+        )}
       </Box>
 
       <Box
@@ -95,7 +119,7 @@ export default function QrCodeCard({
         }}
       >
         <QRCodeSVG
-          value={storeUrl}
+          value={url}
           level="H"
           marginSize={0}
           fgColor={brand.textPrimary}
@@ -136,17 +160,6 @@ export default function QrCodeCard({
         >
           Veja o cardápio, faça seu pedido e acompanhe a comanda direto pelo
           celular
-        </Typography>
-        <Typography
-          sx={{
-            mt: mm(2),
-            fontSize: pt(9),
-            fontWeight: 700,
-            color: brand.textSecondary,
-            wordBreak: "break-all",
-          }}
-        >
-          {storeUrl.replace(/^https?:\/\//, "")}
         </Typography>
       </Box>
     </Box>

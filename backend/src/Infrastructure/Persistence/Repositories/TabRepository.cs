@@ -20,20 +20,31 @@ public class TabRepository(ApplicationDbContext context) : ITabRepository
             .MaxAsync(x => (int?)x.Number) ?? 0;
     }
 
-    public async Task<Tab?> GetOpenByCustomerIdUntracked(Guid customerId)
+    public async Task<Tab?> GetOpenByCustomerIdAndTableIdUntracked(Guid customerId, Guid? tableId)
     {
         return await context.Tabs
             .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.CustomerId == customerId && x.Status == TabStatus.Open);
+            .FirstOrDefaultAsync(x => x.CustomerId == customerId
+                                      && x.TableId == tableId
+                                      && x.Status == TabStatus.Open);
     }
 
-    public async Task<Tab?> GetOpenWithOrdersByCustomerIdUntracked(Guid customerId)
+    public async Task<bool> ExistsOpenByTableId(Guid tableId)
+    {
+        return await context.Tabs
+            .AsNoTracking()
+            .AnyAsync(x => x.TableId == tableId && x.Status == TabStatus.Open);
+    }
+
+    public async Task<Tab?> GetOpenWithOrdersByCustomerIdAndTableIdUntracked(Guid customerId, Guid? tableId)
     {
         return await context.Tabs
             .AsNoTracking()
             .Include(x => x.Orders.OrderBy(o => o.CreatedAt))
             .ThenInclude(x => x.Items)
-            .FirstOrDefaultAsync(x => x.CustomerId == customerId && x.Status == TabStatus.Open);
+            .FirstOrDefaultAsync(x => x.CustomerId == customerId
+                                      && x.TableId == tableId
+                                      && x.Status == TabStatus.Open);
     }
 
     public async Task<Tab?> GetWithOrdersByIdAndCompanyId(Guid tabId, Guid companyId)

@@ -8,7 +8,8 @@ namespace Application.Tables.RemoveTable;
 
 public class RemoveTableService(
     IUserAuthenticated userAuthenticated,
-    ITableRepository tableRepository) : IServiceHandler<RemoveTableRequest, ErrorOr<Success>>
+    ITableRepository tableRepository,
+    ITabRepository tabRepository) : IServiceHandler<RemoveTableRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(RemoveTableRequest request)
     {
@@ -17,6 +18,8 @@ public class RemoveTableService(
         var table = await tableRepository.GetByIdAndCompanyId(request.TableId, companyId);
 
         if (table is null) return Errors.Table.TableNotFound;
+
+        if (await tabRepository.ExistsOpenByTableId(table.Id)) return Errors.Table.TableHasOpenTab;
 
         tableRepository.Remove(table);
 

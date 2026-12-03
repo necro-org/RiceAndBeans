@@ -65,9 +65,15 @@ export default function Search() {
   );
 
   function changeCategory(category: string) {
-    setSearchParams(category ? { [searchCategoryParam]: category } : {}, {
-      replace: true,
-    });
+    setSearchParams(
+      (currentParams) => {
+        const nextParams = new URLSearchParams(currentParams);
+        if (category) nextParams.set(searchCategoryParam, category);
+        else nextParams.delete(searchCategoryParam);
+        return nextParams;
+      },
+      { replace: true },
+    );
   }
 
   function clearFilters() {

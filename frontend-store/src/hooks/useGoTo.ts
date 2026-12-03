@@ -1,21 +1,28 @@
 import { useNavigate } from "react-router";
 
 import { paths } from "@libs/paths";
+import { withTableParam } from "@libs/tableParam";
+
+import { useTableSession } from "./useTableSession";
 
 export function useGoTo() {
   const navigate = useNavigate();
+  const { tableId } = useTableSession();
+
+  const goToInStore = (path: string) => navigate(withTableParam(path, tableId));
 
   return {
     goToHome: () => navigate(paths.home()),
     goToStore: (companyPath: string, productName?: string) =>
-      navigate(paths.store(companyPath, productName)),
+      goToInStore(paths.store(companyPath, productName)),
     goToSearch: (
       companyPath: string,
       productName?: string,
       category?: string,
-    ) => navigate(paths.search(companyPath, productName, category)),
-    goToCart: (companyPath: string) => navigate(paths.cart(companyPath)),
-    goToTab: (companyPath: string) => navigate(paths.tab(companyPath)),
-    goToProfile: (companyPath: string) => navigate(paths.profile(companyPath)),
+    ) => goToInStore(paths.search(companyPath, productName, category)),
+    goToCart: (companyPath: string) => goToInStore(paths.cart(companyPath)),
+    goToTab: (companyPath: string) => goToInStore(paths.tab(companyPath)),
+    goToProfile: (companyPath: string) =>
+      goToInStore(paths.profile(companyPath)),
   };
 }

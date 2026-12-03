@@ -14,6 +14,7 @@ public class SendCartService(
     ICartItemRepository cartItemRepository,
     ITabRepository tabRepository,
     IOrderRepository orderRepository,
+    ITableRepository tableRepository,
     IDateTimeProvider dateTimeProvider) : IServiceHandler<SendCartRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(SendCartRequest request)
@@ -26,9 +27,13 @@ public class SendCartService(
 
         if (company is null) return Errors.Company.CompanyNotFound;
 
+        var table = request.TableId is { } tableId
+            ? await tableRepository.GetByIdAndCompanyIdUntracked(tableId, customer.CompanyId)
+            : null;
+
         var brasiliaNow = dateTimeProvider.BrasiliaNow;
 
-        if (!company.IsOpenAt(brasiliaNow)) return Errors.Company.StoreClosed;
+        if (table is null && !company.IsOpenAt(brasiliaNow)) return Errors.Company.StoreClosed;
 
         var cartItems = await cartItemRepository.GetAllWithProductByCustomerId(customer.Id);
 
@@ -53,13 +58,13 @@ public class SendCartService(
 
         var now = dateTimeProvider.UtcNow;
 
-        var tab = await tabRepository.GetOpenByCustomerIdUntracked(customer.Id);
+        var tab = await tabRepository.GetOpenByCustomerIdAndTableIdUntracked(customer.Id, table?.Id);
 
         if (tab is null)
         {
             var lastNumber = await tabRepository.GetLastNumberByCompanyIdUntracked(customer.CompanyId);
 
-            tab = new Tab(customer.CompanyId, customer.Id, lastNumber + 1, now);
+            tab = new Tab(customer.CompanyId, customer.Id, lastNumber + 1, now, table);
 
             await tabRepository.Add(tab);
         }

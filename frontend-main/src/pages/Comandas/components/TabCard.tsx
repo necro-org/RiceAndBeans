@@ -9,7 +9,12 @@ import {
 } from "@mui/material";
 import { alpha, useTheme } from "@mui/material/styles";
 
-import { formatCurrency, formatElapsed, formatPhone } from "@utils/index";
+import {
+  formatCurrency,
+  formatElapsed,
+  formatPhone,
+  formatTableName,
+} from "@utils/index";
 
 import type { OpenTabResponse } from "../api/types/OpenTabResponse";
 import { isActiveOrder } from "../utils/isActiveOrder";
@@ -52,9 +57,14 @@ export default function TabCard({ tab, now, onOpen }: TabCardProps) {
                 {tab.customerName}
               </Typography>
               <Typography variant="caption" color="text.secondary" noWrap>
-                {tab.customerPhone
-                  ? formatPhone(tab.customerPhone)
-                  : "Sem telefone"}
+                {[
+                  tab.tableName ? formatTableName(tab.tableName) : null,
+                  tab.customerPhone
+                    ? formatPhone(tab.customerPhone)
+                    : "Sem telefone",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </Typography>
             </Stack>
           </Stack>

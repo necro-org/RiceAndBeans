@@ -3,6 +3,7 @@ import { ImageOff } from "lucide-react";
 
 import { fieldClassName, primaryButtonClassName } from "@libs/styles";
 import QuantityStepper from "@components/QuantityStepper";
+import { useTableSession } from "@hooks/useTableSession";
 import { formatToCurrency } from "@utils/currency";
 
 import { useAddCartItem } from "@pages/Cart/mutations/useAddCartItem";
@@ -35,6 +36,7 @@ export default function AddToCartForm({
   >({});
 
   const { mutateAsync, isPending } = useAddCartItem();
+  const { tableId } = useTableSession();
 
   const optionsPrice = product.optionGroups
     .flatMap((optionGroup) => optionGroup.options)
@@ -92,6 +94,7 @@ export default function AddToCartForm({
       note: note.trim() || null,
       ingredients,
       options,
+      tableId,
     });
     onAdded();
   }

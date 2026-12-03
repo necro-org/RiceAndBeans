@@ -1,5 +1,7 @@
 ﻿using Application.Companies.Common;
+using Application.Tables.Common;
 using Domain.Companies;
+using Domain.Tables;
 
 namespace Application.Stores.GetStoreData;
 
@@ -13,12 +15,14 @@ public record GetStoreDataResponse(
     string? DeliveryEstimate,
     IEnumerable<PaymentMethod> AcceptedPaymentMethods,
     IEnumerable<OpeningHourResponse> OpeningHours,
+    TableResponse? Table,
     IEnumerable<GetStoreProductResponse> Products)
 {
     public static GetStoreDataResponse From(
         Company company,
         string? urlImage,
         bool isOpen,
+        Table? table,
         IEnumerable<GetStoreProductResponse> products)
     {
         return new GetStoreDataResponse(
@@ -36,6 +40,7 @@ public record GetStoreDataResponse(
                     .ThenBy(x => x.OpensAt)
                     .Select(OpeningHourResponse.From)
                 : [],
+            table is not null ? TableResponse.From(table) : null,
             products);
     }
 }

@@ -14,6 +14,7 @@ public class GetStoreDataService(
     ICompanyRepository companyRepository,
     IGetPictureUrlService getPictureUrlService,
     IProductRepository productRepository,
+    ITableRepository tableRepository,
     IFileManagerSettings fileManagerSettings,
     IDateTimeProvider dateTimeProvider) : IServiceHandler<GetStoreDataRequest, ErrorOr<GetStoreDataResponse>>
 {
@@ -44,6 +45,10 @@ public class GetStoreDataService(
             productsResponse.Add(GetStoreProductResponse.From(product, productUrlImage));
         }
 
-        return GetStoreDataResponse.From(company, urlImage, company.IsOpenAt(brasiliaNow), productsResponse);
+        var table = request.TableId is { } tableId
+            ? await tableRepository.GetByIdAndCompanyIdUntracked(tableId, company.Id)
+            : null;
+
+        return GetStoreDataResponse.From(company, urlImage, company.IsOpenAt(brasiliaNow), table, productsResponse);
     }
 }

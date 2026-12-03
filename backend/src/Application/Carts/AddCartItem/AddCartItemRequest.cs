@@ -6,4 +6,5 @@ public record AddCartItemRequest(
     int Quantity,
     string? Note,
     List<AddCartItemIngredientRequest>? Ingredients,
-    List<AddCartItemOptionRequest>? Options);
+    List<AddCartItemOptionRequest>? Options,
+    Guid? TableId);

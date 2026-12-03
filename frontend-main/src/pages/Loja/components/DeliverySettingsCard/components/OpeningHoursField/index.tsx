@@ -30,9 +30,10 @@ export default function OpeningHoursField({ name }: OpeningHoursFieldProps) {
           Horário de funcionamento
         </Typography>
         <Typography variant="caption" color="text.secondary">
-          Fora desses horários a loja aparece como fechada e não recebe
-          pedidos. Horário de Brasília. Se fechar depois da meia-noite (ex.:
-          18:00 às 02:00), o fechamento vale para o dia seguinte.
+          Fora desses horários a loja aparece como fechada e não recebe pedidos
+          de fora. Quem pede pelo QR Code da mesa não é afetado. Horário de
+          Brasília. Se fechar depois da meia-noite (ex.: 18:00 às 02:00), o
+          fechamento vale para o dia seguinte.
         </Typography>
       </Stack>
       <Stack gap={1.5} divider={<Divider flexItem />}>

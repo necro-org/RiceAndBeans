@@ -601,11 +601,23 @@ namespace Infrastructure.Database.Migrations
                         .HasColumnType("text")
                         .HasColumnName("status");
 
+                    b.Property<Guid?>("TableId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("table_id");
+
+                    b.Property<string>("TableName")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("table_name");
+
                     b.HasKey("Id")
                         .HasName("pk_tabs");
 
                     b.HasIndex("CustomerId")
                         .HasDatabaseName("ix_tabs_customer_id");
+
+                    b.HasIndex("TableId")
+                        .HasDatabaseName("ix_tabs_table_id");
 
                     b.HasIndex("CompanyId", "Number")
                         .IsUnique()
@@ -1016,9 +1028,17 @@ namespace Infrastructure.Database.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_tabs_customers_customer_id");
 
+                    b.HasOne("Domain.Tables.Table", "Table")
+                        .WithMany()
+                        .HasForeignKey("TableId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_tabs_tables_table_id");
+
                     b.Navigation("Company");
 
                     b.Navigation("Customer");
+
+                    b.Navigation("Table");
                 });
 
             modelBuilder.Entity("Domain.Companies.Company", b =>

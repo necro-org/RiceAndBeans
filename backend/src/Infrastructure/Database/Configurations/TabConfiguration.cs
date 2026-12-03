@@ -12,8 +12,11 @@ internal sealed class TabConfiguration : IEntityTypeConfiguration<Tab>
 
         builder.HasIndex(x => new { x.CompanyId, x.Number }).IsUnique();
 
+        builder.Property(x => x.TableName).HasMaxLength(50);
+
         builder.HasOne(x => x.Company).WithMany().HasForeignKey(x => x.CompanyId);
         builder.HasOne(x => x.Customer).WithMany().HasForeignKey(x => x.CustomerId);
+        builder.HasOne(x => x.Table).WithMany().HasForeignKey(x => x.TableId).OnDelete(DeleteBehavior.SetNull);
         builder.HasMany(x => x.Orders).WithOne(x => x.Tab).HasForeignKey(x => x.TabId);
     }
 }

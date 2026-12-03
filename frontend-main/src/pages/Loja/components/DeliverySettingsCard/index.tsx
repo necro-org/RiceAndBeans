@@ -185,8 +185,8 @@ export default function DeliverySettingsCard({
         <Stack gap={2.5}>
           {company?.deliveryEnabled && company.onlineSalesPaused ? (
             <Alert severity="warning">
-              As vendas pelo site estão pausadas. Nenhum pedido novo será
-              aceito até você retomar.
+              As vendas pelo site estão pausadas. Nenhum pedido de fora será
+              aceito até você retomar. As mesas continuam pedindo pelo QR Code.
             </Alert>
           ) : null}
           <Controller

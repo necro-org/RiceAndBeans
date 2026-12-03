@@ -16,6 +16,8 @@ import { useUpdateCartItem } from "./mutations/useUpdateCartItem";
 import { useRemoveCartItem } from "./mutations/useRemoveCartItem";
 import { useSendCart } from "./mutations/useSendCart";
 import { useStoreData } from "@pages/Store/queries/useStoreData";
+import { canPlaceOrder } from "@pages/Store/utils/canPlaceOrder";
+import { useTableSession } from "@hooks/useTableSession";
 
 import CartItemRow from "./components/CartItemRow";
 
@@ -32,8 +34,9 @@ export default function Cart() {
   const removeCartItem = useRemoveCartItem();
   const sendCart = useSendCart();
 
+  const { tableId } = useTableSession();
   const { data: store } = useStoreData(companyPath);
-  const isStoreOpen = store?.isOpen ?? true;
+  const isStoreOpen = canPlaceOrder(store);
 
   const items = data?.items ?? [];
   const itemsCount = items.reduce((total, item) => total + item.quantity, 0);
@@ -41,7 +44,7 @@ export default function Cart() {
 
   async function handleSend() {
     if (!customerId) return;
-    await sendCart.mutateAsync(customerId);
+    await sendCart.mutateAsync({ customerId, tableId });
     goToTab(companyPath);
   }
 

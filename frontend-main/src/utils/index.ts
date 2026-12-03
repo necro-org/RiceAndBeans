@@ -133,3 +133,7 @@ export function formatSelectedOptions(options: SelectedOption[]) {
     ([groupName, labels]) => `${groupName}: ${labels.join(", ")}`,
   );
 }
+
+export function formatTableName(name: string) {
+  return /^mesa(\s|$)/i.test(name.trim()) ? name : `Mesa ${name}`;
+}

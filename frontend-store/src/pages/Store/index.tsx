@@ -13,6 +13,7 @@ import { useGoTo } from "@hooks/useGoTo";
 import { useStoreData } from "./queries/useStoreData";
 import { useAddToCartDrawer } from "./hooks/useAddToCartDrawer";
 import { groupProductsByCategory } from "./utils/groupProductsByCategory";
+import { canPlaceOrder } from "./utils/canPlaceOrder";
 
 import AddToCartDrawer from "./components/AddToCartDrawer";
 import CategoriesSlide from "./components/CategoriesSlide";
@@ -132,6 +133,7 @@ export default function Store() {
                 deliveryEstimate={data.deliveryEstimate}
                 acceptedPaymentMethods={data.acceptedPaymentMethods}
                 openingHours={data.openingHours}
+                tableName={data.table?.name}
                 onClickStart={() => scrollToIndex(categoriesSlideIndex)}
               />
             )}
@@ -156,7 +158,7 @@ export default function Store() {
                   categoryName={product.categoryName}
                   price={product.price}
                   isOpen={isOpen}
-                  isStoreOpen={data?.isOpen ?? true}
+                  isStoreOpen={canPlaceOrder(data)}
                   onToggleOpen={() =>
                     setOpenedIndex(isOpen ? null : slideIndex)
                   }

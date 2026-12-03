@@ -10,7 +10,7 @@ export function useSendCart() {
 
   return useMutation({
     mutationFn: sendCart,
-    onSuccess: (_, customerId) => {
+    onSuccess: (_, { customerId }) => {
       queryClient.invalidateQueries({ queryKey: cartKeys.detail(customerId) });
       queryClient.invalidateQueries({ queryKey: tabKeys.current(customerId) });
     },

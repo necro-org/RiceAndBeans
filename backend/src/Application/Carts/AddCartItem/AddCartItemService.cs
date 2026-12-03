@@ -13,6 +13,7 @@ public class AddCartItemService(
     ICompanyRepository companyRepository,
     IProductRepository productRepository,
     ICartItemRepository cartItemRepository,
+    ITableRepository tableRepository,
     IDateTimeProvider dateTimeProvider) : IServiceHandler<AddCartItemRequest, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handler(AddCartItemRequest request)
@@ -25,7 +26,10 @@ public class AddCartItemService(
 
         if (company is null) return Errors.Company.CompanyNotFound;
 
-        if (!company.IsOpenAt(dateTimeProvider.BrasiliaNow)) return Errors.Company.StoreClosed;
+        var isAtTable = request.TableId is { } tableId
+                        && await tableRepository.ExistsByIdAndCompanyId(tableId, customer.CompanyId);
+
+        if (!isAtTable && !company.IsOpenAt(dateTimeProvider.BrasiliaNow)) return Errors.Company.StoreClosed;
 
         var product = await productRepository.GetWithDetailsByIdUntracked(request.ProductId);
 

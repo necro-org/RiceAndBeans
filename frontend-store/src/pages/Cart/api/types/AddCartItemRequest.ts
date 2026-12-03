@@ -8,4 +8,5 @@ export interface AddCartItemRequest {
   note?: string | null;
   ingredients: AddCartItemIngredientRequest[];
   options: AddCartItemOptionRequest[];
+  tableId?: string | null;
 }

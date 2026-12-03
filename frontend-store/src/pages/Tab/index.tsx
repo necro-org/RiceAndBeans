@@ -11,6 +11,7 @@ import EmptyState from "@components/EmptyState";
 import SecondaryButton from "@components/SecondaryButton";
 import { formatToCurrency } from "@utils/currency";
 import { formatToTime } from "@utils/date";
+import { formatTableName } from "@utils/table";
 
 import { useCurrentTab } from "./queries/useCurrentTab";
 import { useCancelOrder } from "./mutations/useCancelOrder";
@@ -75,6 +76,11 @@ export default function Tab() {
                   <span className="font-display text-5xl leading-none font-extrabold tracking-tight tabular-nums">
                     #{tab.number}
                   </span>
+                  {tab.tableName && (
+                    <span className="mt-2 text-sm font-semibold text-white/90">
+                      {formatTableName(tab.tableName)}
+                    </span>
+                  )}
                 </div>
                 <span className="flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm">
                   <span className="bg-accent-light size-1.5 rounded-full" />

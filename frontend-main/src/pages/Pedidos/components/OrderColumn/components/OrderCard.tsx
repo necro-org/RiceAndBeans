@@ -22,6 +22,7 @@ import {
   formatIngredientChanges,
   formatSelectedOptions,
   formatTime,
+  formatTableName,
 } from "@utils/index";
 import { useChangeOrderStatus } from "@pages/Pedidos/mutations/useChangeOrderStatus";
 import type { BoardOrder } from "@pages/Pedidos/types/BoardOrder";
@@ -75,6 +76,15 @@ export default function OrderCard({ order, now }: OrderCardProps) {
               backgroundColor: alpha(theme.palette.primary.main, 0.1),
             }}
           />
+          {order.tableName ? (
+            <Chip
+              label={formatTableName(order.tableName)}
+              size="small"
+              color="secondary"
+              variant="outlined"
+              sx={{ maxWidth: 120 }}
+            />
+          ) : null}
           <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>
             {order.customerName}
           </Typography>

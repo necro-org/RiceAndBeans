@@ -8,6 +8,7 @@ export function toBoardOrders(tabs: OpenTabResponse[]): BoardOrder[] {
       tab.orders.map((order) => ({
         ...order,
         tabNumber: tab.number,
+        tableName: tab.tableName,
         customerName: tab.customerName,
       })),
     )

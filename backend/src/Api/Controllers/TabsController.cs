@@ -17,9 +17,10 @@ public class TabsController : ApiController
     [HttpGet("get-current")]
     public async Task<IActionResult> GetCurrent(
         IServiceHandler<GetCurrentTabRequest, ErrorOr<CurrentTabResponse>> service,
-        Guid customerId)
+        Guid customerId,
+        Guid? tableId)
     {
-        var result = await service.Handler(new GetCurrentTabRequest(customerId));
+        var result = await service.Handler(new GetCurrentTabRequest(customerId, tableId));
         return result.Match(
             Ok,
             Problem

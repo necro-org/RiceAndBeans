@@ -120,6 +120,20 @@ export default function Historico() {
               ),
             },
             {
+              field: "tableName",
+              headerName: "Mesa",
+              width: 130,
+              renderCell: ({ value }) => (
+                <Typography
+                  variant="body2"
+                  color={value ? "text.primary" : "text.secondary"}
+                  noWrap
+                >
+                  {value ?? "—"}
+                </Typography>
+              ),
+            },
+            {
               field: "customerName",
               headerName: "Cliente",
               flex: 1,

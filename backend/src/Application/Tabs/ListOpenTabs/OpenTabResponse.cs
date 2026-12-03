@@ -6,6 +6,7 @@ namespace Application.Tabs.ListOpenTabs;
 public record OpenTabResponse(
     Guid Id,
     int Number,
+    string? TableName,
     string CustomerName,
     string? CustomerPhone,
     DateTime OpenedAt,
@@ -17,6 +18,7 @@ public record OpenTabResponse(
         return new OpenTabResponse(
             tab.Id,
             tab.Number,
+            tab.TableName,
             tab.Customer!.Name,
             tab.Customer.Phone,
             tab.OpenedAt,

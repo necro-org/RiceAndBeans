@@ -26,6 +26,20 @@ public class TableRepository(ApplicationDbContext context) : ITableRepository
         return await context.Tables.FirstOrDefaultAsync(x => x.Id == tableId && x.CompanyId == companyId);
     }
 
+    public async Task<Table?> GetByIdAndCompanyIdUntracked(Guid tableId, Guid companyId)
+    {
+        return await context.Tables
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == tableId && x.CompanyId == companyId);
+    }
+
+    public async Task<bool> ExistsByIdAndCompanyId(Guid tableId, Guid companyId)
+    {
+        return await context.Tables
+            .AsNoTracking()
+            .AnyAsync(x => x.Id == tableId && x.CompanyId == companyId);
+    }
+
     public async Task<List<Table>> GetAllByIdsAndCompanyId(IEnumerable<Guid> tableIds, Guid companyId)
     {
         return await context.Tables

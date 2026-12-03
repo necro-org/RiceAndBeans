@@ -1,6 +1,7 @@
 import type { GetStoreProductResponse } from "./GetStoreProductResponse";
 import type { PaymentMethod } from "./PaymentMethod";
 import type { StoreOpeningHourResponse } from "./StoreOpeningHourResponse";
+import type { StoreTableResponse } from "./StoreTableResponse";
 
 export interface GetStoreDataResponse {
   id: string;
@@ -12,5 +13,6 @@ export interface GetStoreDataResponse {
   deliveryEstimate?: string | null;
   acceptedPaymentMethods: PaymentMethod[];
   openingHours: StoreOpeningHourResponse[];
+  table?: StoreTableResponse | null;
   products: GetStoreProductResponse[];
 }

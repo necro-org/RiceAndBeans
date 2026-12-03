@@ -20,7 +20,7 @@ export default function OnlineSalesButton({ paused }: OnlineSalesButtonProps) {
   function pauseSales() {
     confirmAction(async () => await mutateAsync({ paused: true }), {
       title: "Pausar vendas pelo site?",
-      text: "Os clientes não conseguirão fazer novos pedidos pelo site até você retomar as vendas.",
+      text: "Os clientes de fora não conseguirão fazer novos pedidos até você retomar as vendas. As mesas continuam pedindo pelo QR Code.",
       confirmButtonText: "Pausar vendas",
       danger: true,
     });
